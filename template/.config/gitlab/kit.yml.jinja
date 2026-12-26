@@ -4,7 +4,7 @@
 lint:
   stage: test
   # The mise of min_version in kit.toml; the image has git and no entrypoint.
-  image: ghcr.io/jdx/mise:2026.12.15-debian
+  image: ghcr.io/jdx/mise:2026.12.19-debian
   interruptible: true  # a newer pipeline may cancel it
   variables:
     GIT_DEPTH: "0"  # betterleaks scans the whole history
@@ -42,7 +42,7 @@ renovate:
   script:
 {%- if meta %}
     # This repository and those of [bootstrap.repos] on the same GitLab.
-    - install-tool mise 2026.12.15
+    - install-tool mise 2026.12.19
     - |
       RENOVATE_REPOSITORIES=$(mise bootstrap repos status --json | jq --raw-output '
         [env.CI_PROJECT_PATH] + [.repos[].url

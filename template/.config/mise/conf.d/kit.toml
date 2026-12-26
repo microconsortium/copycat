@@ -4,7 +4,7 @@
 
 # After a change here, run `mise lock` and commit the lock files.
 
-min_version = "2026.12.15"  # older mise refuses this file
+min_version = "2026.12.19"  # older mise refuses this file
 
 # Mask sensitive values in task output and `mise set`.
 redactions = [
@@ -108,6 +108,10 @@ logs = true
 # The tools here come from the locks; only `mise lock` changes them.
 [tool_config]
 locked = true
+
+# A task sees no tool of your global config: others may not have it.
+[task_config]
+project_tools_only = true
 
 # After `mise install`.
 [hooks]

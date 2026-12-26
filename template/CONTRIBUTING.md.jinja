@@ -88,6 +88,10 @@ commands, flags, tools and tasks.
 Your own settings of mise go to `mise.local.toml`. git ignores every local
 config of mise, `*.local.toml`, such as `.config/mise/config.local.toml`.
 
+Tasks do not see the tools of your global config, by `project_tools_only` of
+`kit.toml`. A tool that a task needs goes to `[tools]` of `.mise.toml`, or only
+for you to `mise.local.toml`.
+
 `mise lsp` is a language server for the mise configs and no other TOML file.
 An editor that runs it for TOML marks unknown keys, wrong values, unknown tasks
 and cycles as you type, and completes keys and tool names. Leave the format to
