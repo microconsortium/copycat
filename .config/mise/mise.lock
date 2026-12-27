@@ -264,113 +264,113 @@ url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.84.0/oxfmt-
 url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/917447114"
 
 [[tools."aqua:rvben/rumdl"]]
-version = "0.4.3"
+version = "0.4.4"
 backend = "aqua:rvben/rumdl"
-specifiers = ["0.4.3"]
+specifiers = ["0.4.4"]
 
 [tools."aqua:rvben/rumdl"."platforms.linux-arm64"]
-checksum = "sha256:e36c7b60619cffade798fffa6deb19178f7e47ea635348edef90c5c1ffa38515"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591471"
+checksum = "sha256:3da7d55102f93641d27953b262a2f8dd4a7b6b56101744d5cad55d0bf80cb9a9"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.4/rumdl-v0.4.4-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/930763903"
 provenance = "github-attestations"
 
 [tools."aqua:rvben/rumdl"."platforms.linux-x64"]
-checksum = "sha256:324f025216ca806d52e7e72cd82651f6794a4c083d1908cd93457f13fbb8e756"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591463"
+checksum = "sha256:ca0b6e1508e57ff0dfb370ac6567e08a969a8e89354b31ab41bbf3554e68388e"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.4/rumdl-v0.4.4-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/930763908"
 provenance = "github-attestations"
 
 [tools."aqua:rvben/rumdl"."platforms.macos-arm64"]
-checksum = "sha256:86e9f88c5790d9569b60808532c972774b19a7231435871f63a0bfefc8890fe6"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591473"
+checksum = "sha256:6ee1a1063538cc8d999634d050540ce52f9dc4b166fc667d140d5703bfd0ff92"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.4/rumdl-v0.4.4-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/930763905"
 provenance = "github-attestations"
 
 [tools."aqua:rvben/rumdl"."platforms.macos-x64"]
-checksum = "sha256:27a943b7cf315b14e51465149217817dafb3d745b891779bba1ede5317396576"
-url = "https://github.com/rvben/rumdl/releases/download/v0.4.3/rumdl-v0.4.3-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/912591466"
+checksum = "sha256:56e8dadf905bc879b30fc38e6efe728409d7bb26b6170622dd9ffb75d0b5e202"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.4/rumdl-v0.4.4-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/930763896"
 provenance = "github-attestations"
 
 [[tools."aqua:tombi-toml/tombi"]]
-version = "1.12.1"
+version = "1.12.8"
 backend = "aqua:tombi-toml/tombi"
-specifiers = ["1.12.1"]
+specifiers = ["1.12.8"]
 
 [tools."aqua:tombi-toml/tombi"."platforms.linux-arm64"]
-checksum = "sha256:44cb07157f8638423b6c3f78f5f7c99286cbc2ff7c70d0de12f68039c4a63d61"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.1/tombi-cli-1.12.1-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/904645841"
+checksum = "sha256:0ff1a0ca40e0f8abfcec5f548af92d569210088338f786f90ab1930949d28b05"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/946418643"
 provenance = "github-attestations"
 
 [tools."aqua:tombi-toml/tombi"."platforms.linux-x64"]
-checksum = "sha256:d7b4d8e8934e28fce9675e6bab8208c0f640867c1fffc32f611da0203c6b3f3c"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.1/tombi-cli-1.12.1-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/904645938"
+checksum = "sha256:d44543644993567702348fb0014339e4c134f48b203abd419893bb3c34adb902"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/946418823"
 provenance = "github-attestations"
 
 [tools."aqua:tombi-toml/tombi"."platforms.macos-arm64"]
-checksum = "sha256:1ca8be7d5be04c18287559d5021056e85669e36d3e770e65eff5b1674bbbf21e"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.1/tombi-cli-1.12.1-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/904645847"
+checksum = "sha256:757f955e427e08597b269a676654bea835d09e77f66a8937ebe98baaa2eea474"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/946418651"
 provenance = "github-attestations"
 
 [tools."aqua:tombi-toml/tombi"."platforms.macos-x64"]
-checksum = "sha256:cc4bcc81229226cf8be9ced9125718211232799ff577563fb68b63f29c92fd29"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.1/tombi-cli-1.12.1-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/904645850"
+checksum = "sha256:d0cbcf3910e91596e32556d60ff3744d207ea557479f270dbe309234b014fa5a"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/946418644"
 provenance = "github-attestations"
 
 [[tools."aqua:vale-cli/vale"]]
-version = "3.32.0"
+version = "3.33.1"
 backend = "aqua:vale-cli/vale"
-specifiers = ["3.32.0"]
+specifiers = ["3.33.1"]
 
 [tools."aqua:vale-cli/vale"."platforms.linux-arm64"]
-checksum = "sha256:5c51964e2cdac552a960603a66f08a9bc117843761dbafc579aa701390bfe7f3"
+checksum = "sha256:5b1f5264c0062dbeda43b1e8ed05d7217089082c1789117652f5804775eb0e7b"
 checksum_source = "mise-versions"
-url = "https://github.com/vale-cli/vale/releases/download/v3.32.0/vale_3.32.0_Linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/887422969"
+url = "https://github.com/vale-cli/vale/releases/download/v3.33.1/vale_3.33.1_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/924166055"
 
 [tools."aqua:vale-cli/vale"."platforms.linux-x64"]
-checksum = "sha256:2ef171fe912ba94b3d0c41460920140484704c78d5fcb21207b7279938124252"
+checksum = "sha256:72ea3b5b3fd73a06c036e30327feba0d0f90b76bb0921164be389f3feeea6bf1"
 checksum_source = "mise-versions"
-url = "https://github.com/vale-cli/vale/releases/download/v3.32.0/vale_3.32.0_Linux_64-bit.tar.gz"
-url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/887423066"
+url = "https://github.com/vale-cli/vale/releases/download/v3.33.1/vale_3.33.1_Linux_64-bit.tar.gz"
+url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/924165903"
 
 [tools."aqua:vale-cli/vale"."platforms.macos-arm64"]
-checksum = "sha256:890a9d03d22e3552f5086f456f6f9e87dd4d50ffb77619a113fe3410c32be260"
+checksum = "sha256:1fb26df729afdce1c932b22bcbaea08bedbec8d81d45dbf7760ffe371f8366c8"
 checksum_source = "mise-versions"
-url = "https://github.com/vale-cli/vale/releases/download/v3.32.0/vale_3.32.0_macOS_arm64.tar.gz"
-url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/887422966"
+url = "https://github.com/vale-cli/vale/releases/download/v3.33.1/vale_3.33.1_macOS_arm64.tar.gz"
+url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/924166132"
 
 [tools."aqua:vale-cli/vale"."platforms.macos-x64"]
-checksum = "sha256:5d4532d2b4c8afa52631c51b4609683a64f4eef6d5890db809cc0d3dc8d650f5"
+checksum = "sha256:c82f9397090f03bb37576cca4230a83a993921df443622169518501cc5d83b4d"
 checksum_source = "mise-versions"
-url = "https://github.com/vale-cli/vale/releases/download/v3.32.0/vale_3.32.0_macOS_64-bit.tar.gz"
-url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/887422967"
+url = "https://github.com/vale-cli/vale/releases/download/v3.33.1/vale_3.33.1_macOS_64-bit.tar.gz"
+url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/924165905"
 
 [[tools."github:agent-sh/agnix"]]
-version = "0.66.2"
+version = "0.67.1"
 backend = "github:agent-sh/agnix"
-specifiers = ["0.66.2"]
+specifiers = ["0.67.1"]
 
 [tools."github:agent-sh/agnix"."platforms.linux-arm64"]
-checksum = "sha256:7a14d073bf241c35b97d3b28e295faa31c0f834e78927236bcfd826fe4b9f016"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.66.2/agnix-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/901846098"
+checksum = "sha256:c190461489c1d1880941a4465e4c847aa6dea7b6eb4ddb578c164bfd1498e730"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.67.1/agnix-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/941545133"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.linux-x64"]
-checksum = "sha256:d70ee23c2be12a78137d8ba8bf6188e2deaf1cef44abb3a8d87236932a7772c3"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.66.2/agnix-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/901846093"
+checksum = "sha256:743ebfc3c9686ce192c35669d526365c2a19d73de1d4d4e99d78b0a567e0cddb"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.67.1/agnix-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/941545175"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.macos-arm64"]
-checksum = "sha256:9f67316d5c54c15bc18fe2ecd37e4ad49bf53a427f76413c8bf1bb68dc66b9b8"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.66.2/agnix-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/901846076"
+checksum = "sha256:2ad94d6aa3e8e63602b06a21c64313c7aa6cced76ff17608615fbfd29869016c"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.67.1/agnix-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/941545127"
 provenance = "github-attestations"
 
 [[tools."github:betterleaks/betterleaks"]]
@@ -432,29 +432,29 @@ url_api = "https://api.github.com/repos/joshrotenberg/adrs/releases/assets/90872
 provenance = "github-attestations"
 
 [[tools."gitlab:gitlab-org/cli"]]
-version = "1.140.0"
+version = "1.141.0"
 backend = "gitlab:gitlab-org/cli"
-specifiers = ["1.140.0"]
+specifiers = ["1.141.0"]
 
 [tools."gitlab:gitlab-org/cli"."platforms.linux-arm64"]
-checksum = "sha256:1ba946e3599f9a32ffde4726c11aa9a24e7640ae80c6933a03e754e5600767b5"
-url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.140.0/downloads/glab_1.140.0_linux_arm64.tar.gz"
-url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E140%2E0/glab_1%2E140%2E0_linux_arm64%2Etar%2Egz"
+checksum = "sha256:0ecd71faac5a744fbf0abd35224d2bda3a008f6211effd7190020c1f461d0e5e"
+url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.141.0/downloads/glab_1.141.0_linux_arm64.tar.gz"
+url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E141%2E0/glab_1%2E141%2E0_linux_arm64%2Etar%2Egz"
 
 [tools."gitlab:gitlab-org/cli"."platforms.linux-x64"]
-checksum = "sha256:122d79b077a23cebe169e9fc529b2fb94dcb7591babf9dfd6ece0ef32ef12b3c"
-url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.140.0/downloads/glab_1.140.0_linux_amd64.tar.gz"
-url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E140%2E0/glab_1%2E140%2E0_linux_amd64%2Etar%2Egz"
+checksum = "sha256:0147da1669cc0833533cc31d444294a9cac14577637eb181a327383c7a063893"
+url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.141.0/downloads/glab_1.141.0_linux_amd64.tar.gz"
+url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E141%2E0/glab_1%2E141%2E0_linux_amd64%2Etar%2Egz"
 
 [tools."gitlab:gitlab-org/cli"."platforms.macos-arm64"]
-checksum = "sha256:e463d3e3323ad8c6e47f9e912ed6d540dd1b847de68db8735511ab4105ab11da"
-url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.140.0/downloads/glab_1.140.0_darwin_arm64.tar.gz"
-url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E140%2E0/glab_1%2E140%2E0_darwin_arm64%2Etar%2Egz"
+checksum = "sha256:e2329708f9879a893ade8c74f77c5ad016f3699d8a10832d6d2cfe368c276a01"
+url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.141.0/downloads/glab_1.141.0_darwin_arm64.tar.gz"
+url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E141%2E0/glab_1%2E141%2E0_darwin_arm64%2Etar%2Egz"
 
 [tools."gitlab:gitlab-org/cli"."platforms.macos-x64"]
-checksum = "sha256:33dadc388df24208e5f2366d1886d098ee1e5c679dd48d33f013336ed3c590b7"
-url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.140.0/downloads/glab_1.140.0_darwin_amd64.tar.gz"
-url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E140%2E0/glab_1%2E140%2E0_darwin_amd64%2Etar%2Egz"
+checksum = "sha256:d8b08fddac6a0e5b64af8a850fdc48bf02c770eb5ab2a1bbaea35e4b55735fb4"
+url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.141.0/downloads/glab_1.141.0_darwin_amd64.tar.gz"
+url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E141%2E0/glab_1%2E141%2E0_darwin_amd64%2Etar%2Egz"
 
 [[tools."pypi:copier"]]
 version = "9.19.2"
