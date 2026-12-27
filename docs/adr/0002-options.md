@@ -1,4 +1,4 @@
-# 0002. Options are questions of the template
+# 0002. Options are template questions
 
 Date: 2026-11-29
 
@@ -8,21 +8,23 @@ Accepted
 
 ## Context
 
-Projects differ in parts that every template could ship, such as a license or
-architecture decision records. A separate template for each combination would
-copy the shared files and drift apart, as tpl-project did from kit.
+Projects differ in parts that every template could ship. Examples are a license
+and architecture decision records. A separate template for each combination would
+copy the shared files. The copies would drift apart, as tpl-project did from kit.
 
 ## Decision
 
-An option of a project is a question in `copier.yml` of the same template,
-with a default. The files of the option stay in `template/`, and an `_exclude`
-entry leaves them out without the answer; text of the option goes under
-`{% if %}` in the template file. The default keeps what projects had before the
-question. A question is renamed or removed only with `!` and a migration of the
-answers.
+An option of a project is a question in `copier.yml` of the same template. It has
+a default, which keeps what projects had before the question.
+
+The files of the option stay in `template/`. An `_exclude` entry leaves them out
+without the answer. Text of the option goes under `{% if %}` in the template
+file.
+
+A question is renamed or removed only with `!` and a migration of the answers.
 
 ## Consequences
 
-`copier update --defaults` changes nothing in a project when a question
-appears, and a project turns an option on or off with `--data`. The names,
-types and defaults of the questions are public API.
+`copier update --defaults` changes nothing in a project when a question appears.
+A project turns an option on or off with `--data`. The names, types and defaults
+of the questions are public API.
