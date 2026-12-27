@@ -2,7 +2,7 @@
 cc503f7fc3cda1aa1cc98b1c08da6107eb4ff91d21d6b72bd55a779b1a26724a  .config/agents/forbidden
 4c5791a9d1792ccb3bb28dcf0ce641e42c734855afc1bc21669b4c102b296401  .config/betterleaks/kit.toml
 8d834407ceae5dd6831d357c7dd1d9ae37e0c96a41d3328ebb8c22b51d01c983  .config/lefthook/kit.yml
-d3d14e2b8a1ef99ce9d091bc230e4e178293c53a69c7ce7ad7054ab308519e5c  .config/mise/conf.d/kit.toml
+3a9ace887a4b733f199cb048419b269b01c6d37c1b792424d11e0bfebab2f8f2  .config/mise/conf.d/kit.toml
 6ea7e7947431294d9a0a2a8c963920f1c0ec471f66b15c9f2c0a365e47554700  .config/mise/conf.d/release-age.toml
 909bb850f85fd3af048815abda7b2171c133e41ab256cb7a151588f649408a8d  .config/mise/tasks/lint/betterleaks.sh
 64421140b0ceec8b798c449390f6dca31baea5c73a2ba4ce90b3fa372336f92d  .config/mise/tasks/lint/commits.sh
