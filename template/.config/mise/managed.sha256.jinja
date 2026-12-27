@@ -11,7 +11,7 @@
 cc503f7fc3cda1aa1cc98b1c08da6107eb4ff91d21d6b72bd55a779b1a26724a  .config/agents/forbidden
 4c5791a9d1792ccb3bb28dcf0ce641e42c734855afc1bc21669b4c102b296401  .config/betterleaks/kit.toml
 8d834407ceae5dd6831d357c7dd1d9ae37e0c96a41d3328ebb8c22b51d01c983  .config/lefthook/kit.yml
-c28c0f86d6e6c0ded6940dd77359f9c94bbd0261d07340949089001d548bc8c0  .config/mise/conf.d/kit.toml
+d3d14e2b8a1ef99ce9d091bc230e4e178293c53a69c7ce7ad7054ab308519e5c  .config/mise/conf.d/kit.toml
 {{ rendered('.config/mise/conf.d/release-age.toml') }}
 909bb850f85fd3af048815abda7b2171c133e41ab256cb7a151588f649408a8d  .config/mise/tasks/lint/betterleaks.sh
 64421140b0ceec8b798c449390f6dca31baea5c73a2ba4ce90b3fa372336f92d  .config/mise/tasks/lint/commits.sh
@@ -84,7 +84,7 @@ f135da28771f07793f175c0cd79bda3ed9130df4e6a36de1bbf53cdb849bc480  repos/.gitigno
 {{ rendered('.config/ruff/kit.toml') }}
 {%- endif %}
 {%- if has_typescript %}
-d14b5f2bc93bf7621664b979c89d1287374f5afdfd602c572fc58f331a93db59  .config/mise/conf.d/typescript.toml
+57dc5f3d69cebfee85f802aef5b66e1032a3724a0f51d2f354b806df3d3bb51a  .config/mise/conf.d/typescript.toml
 6e115f6df05365898f648ad13b81db7bc33d747f11f7ef4cd63107d18a614a88  .config/oxlint/kit.jsonc
 1e55e9e8ac38863d0473d16684f79ff693208f235b8d755b1874068ab883dc9a  .config/typescript/kit.json
 {%- endif %}
@@ -94,7 +94,7 @@ d14b5f2bc93bf7621664b979c89d1287374f5afdfd602c572fc58f331a93db59  .config/mise/c
 {%- endif %}
 {%- if git_host == 'gitlab' %}
 {{ rendered('.config/gitlab/kit.yml') }}
-2d7d4e0fb40b01e4ce82b0a0f21751e494d54e737582a0be82e174e974b522b6  .config/mise/conf.d/gitlab.toml
+d853e362518632d8310bc000c6c4beda4946311317ce6cfad1953b0044b3cb17  .config/mise/conf.d/gitlab.toml
 ca590ab0ca4af507347951b739b8d391e466801a8cf83a7753e38edc88cbe4a9  .gitlab/merge_request_templates/Default.md
 {%- if renovate %}
 {{ rendered('.config/renovate/kit.json5') }}
