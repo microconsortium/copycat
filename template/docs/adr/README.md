@@ -9,5 +9,5 @@ mise x -- adrs status 1 superseded --by 2
 mise x -- adrs doctor --warnings-as-errors
 ```
 
-A change to a recorded decision comes with an update of its ADR, so that it
-states only the decision in force. A new ADR is for a new decision.
+A change to a recorded decision comes with an update of its ADR. The ADR states
+only the decision in force. A new ADR is for a new decision.

@@ -1,4 +1,4 @@
-# 0006. Shared external content is referenced
+# 0006. Reference shared external content
 
 Date: 2026-11-29
 
@@ -14,10 +14,9 @@ its own versioning and an explicit compatibility policy.
 
 ## Decision
 
-Content that a tool loads by reference lives in an external versioned
-artifact. A project keeps only the thin reference. Content moves to such an
-artifact when it has a second consumer, such as a stack. Consumers update the
-reference version by hand.
+Content that a tool loads by reference lives in an external versioned artifact. A
+project keeps only the thin reference. Content moves there when it has a second
+consumer, such as a stack. Consumers update the reference version by hand.
 
 ## Consequences
 

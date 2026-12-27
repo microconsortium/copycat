@@ -1,4 +1,4 @@
-# 0009. Change project-owned files through migrations
+# 0009. Migrate files the project owns
 
 Date: 2026-11-29
 
@@ -8,19 +8,20 @@ Accepted
 
 ## Context
 
-Files such as package.json, .typos.toml and .gitignore cannot be split into
-independent template and project parts. Rendering them again can overwrite
-project edits or conflict with them, while never changing them prevents the
-template from evolving their initial content.
+Some files cannot be split into independent template and project parts. Examples
+are package.json, .typos.toml and .gitignore. Rendering them again can overwrite
+project edits or conflict with them. Without changes, their initial content could
+never evolve.
 
 ## Decision
 
-These files are migrated: the project owns them after creation, Copier excludes
-them during update, and the template changes them only through versioned,
-idempotent migrations using the Python standard library. Migrations preserve
-JSON formatting and make line-oriented TOML and gitignore changes. Updates run
-with `--trust` and `--conflict rej`; the pre-commit hook rejects unresolved
-rejected hunks and conflict markers.
+These files are migrated. The project owns them after creation, and Copier
+excludes them during update. The template changes them only through versioned,
+idempotent migrations with the Python standard library.
+
+Migrations preserve JSON formatting and make line-oriented TOML and gitignore
+changes. Updates run with `--trust` and `--conflict rej`. The pre-commit hook
+rejects unresolved rejected hunks and conflict markers.
 
 ## Consequences
 

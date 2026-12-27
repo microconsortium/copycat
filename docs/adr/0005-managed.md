@@ -15,15 +15,16 @@ explicit customization points for real project differences.
 ## Decision
 
 The template owns every managed file as a whole. Where the format allows
-comments, the file carries the header `Managed by kit: change it
-there`. Customization uses a question or a project-owned override file, not a
-local edit. `lint:managed` checks the hashes of `.config/mise/managed.sha256`
-offline in `pre-commit` with `sha256sum --check`, `lint:template` diffs against
-the template repository, and `CODEOWNERS` assigns all managed paths to the
-template maintainers.
+comments, the file carries the header `Managed by kit: change it there`.
+Customization uses a question or a project-owned override file, not a local edit.
+
+- `lint:managed` checks the hashes of `.config/mise/managed.sha256` offline in
+  `pre-commit`, with `sha256sum --check`.
+- `lint:template` diffs against the template repository.
+- `CODEOWNERS` assigns all managed paths to the template maintainers.
 
 ## Consequences
 
-A local edit of a managed file fails `lint:managed` immediately on commit and
-shows its diff in `lint:template`. Managed changes arrive through a template
-release and `copier update`.
+A local edit of a managed file fails `lint:managed` on commit. `lint:template`
+shows its diff. Managed changes arrive through a template release and
+`copier update`.

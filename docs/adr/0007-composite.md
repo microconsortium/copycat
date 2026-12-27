@@ -1,4 +1,4 @@
-# 0007. Split base and project configs by tool mechanisms
+# 0007. Split base and project configs
 
 Date: 2026-11-30
 
@@ -15,17 +15,20 @@ file.
 
 ## Decision
 
-Where a tool supports `conf.d` or `extends`, the template stores its `managed`
-base in `.config/<tool>/kit.*`, and the project owns the root config file
-as a `seed` that inherits from it. Where a tool splits rules across directories,
-the template owns a `Base` (`managed`) folder and the project owns a `Project`
-(`seed`) folder. Formats without includes use markers in a `composite` file:
-`## Project` in `AGENTS.md` and `CONTRIBUTING.md`, and `# Project` /
-`# Managed by kit` in `CODEOWNERS`.
+The mechanism of the tool decides:
+
+- **`conf.d` or `extends`**: the template stores its `managed` base in
+  `.config/<tool>/kit.*`. The project owns the root config, a `seed` that
+  inherits from it.
+- **Rules in directories**: the template owns a `Base` (`managed`) folder, the
+  project a `Project` (`seed`) folder.
+- **No includes**: a `composite` file has markers between the two parts.
+
+The marker is `## Project` in `AGENTS.md` and `CONTRIBUTING.md`. `CODEOWNERS` has
+`# Project` and `# Managed by kit`.
 
 ## Consequences
 
-Projects edit familiar root config files and can override base settings, while
-template updates update `.config/<tool>/kit.*` without overwriting project
-extensions. Edits too close to a marker in `composite` files can still
-conflict.
+Projects edit familiar root config files and can override base settings. Template
+updates change `.config/<tool>/kit.*` and leave the project extensions alone.
+Edits too close to a marker in `composite` files can still conflict.

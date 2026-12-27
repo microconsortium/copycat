@@ -1,32 +1,32 @@
 # Options
 
-Where a new setting of a project goes: a question of `copier.yml`, a config of
-kit or a config of the project. How to add a question:
-[CONTRIBUTING.md](../CONTRIBUTING.md#options).
+A new setting is a question, a config of kit or one of the project. How to add a
+question to `copier.yml`: [CONTRIBUTING.md](../CONTRIBUTING.md#options).
 
 ## Choose the place
 
-A question costs every user a decision. Its answer also stays in the project,
-so a new default of kit no longer reaches it, while a change of a managed file
-does. Take the first place that fits:
+A question costs every user a decision. Its answer stays in the project, where a
+new default of kit cannot reach it. A change of a managed file does.
+
+Take the first place that fits:
 
 1. **Derive it** when other data gives it, as the folder gives `project_slug`.
-   A condition that many files test is a computed question with `when: false`,
-   as `has_python`. `_exclude` cannot use it: an update applies the list to the
-   old version too, which may not compute it.
-2. **Ask** when it describes the project or decides which files it gets, such
-   as `license`, `agents` or `languages`.
-3. **Set it in a managed base** when the tool can extend a config, as Ruff
-   does. The project overrides it in its own file.
+2. **Ask** when it describes the project or picks its files, as `license` does.
+3. **Set it in a managed base** when the tool can extend a config, like Ruff. The
+   project overrides it in its own file.
 4. **Set it in a seed** when the tool reads only one file, as ty does. The
    project owns the value from then on.
-5. **Hide the question** with `ask: false` when managed files need the value
-   and no file of the project can override it, as with `line_length`.
+5. **Hide the question** with `ask: false`, as `line_length`. Then managed files
+   need the value, and the project cannot override it.
+
+A condition that many files test is a computed question with `when: false`, as
+`has_python`. `_exclude` cannot use it. An update applies the list to the old
+version too, which may not compute it.
 
 ## Share a value between tools
 
-The configs of several tools repeat these settings. An answer sets the ones
-that a project may change, so that the tools cannot disagree:
+The configs of several tools repeat these settings. An answer sets the ones that
+a project may change, so the tools cannot disagree:
 
 | Setting | Where | Set by |
 | --- | --- | --- |
@@ -39,20 +39,22 @@ that a project may change, so that the tools cannot disagree:
 | double quotes | ryl, tombi, Ruff, oxfmt | kit, fixed |
 | LF line ends | `.editorconfig`, `.gitattributes`, yamlfmt, tombi, oxfmt, Ruff | kit, fixed |
 
-Such a value becomes a question only when the files of kit pass the lint with
-each value that the validator allows. `lint:manifest` checks both ends of
-`line_length` and `release_age_hours`; `test:project` runs Vale at the least
-limits, which are the defaults. The fixed ones fail this: with an indent of 4, single quotes or
-CRLF, the lint of a new project fails on the YAML and TOML of kit itself.
+Such a setting is a question only if kit passes lint with every allowed value.
+
+- `lint:manifest` checks both ends of `line_length` and `release_age_hours`;
+- `test:project` runs Vale at the least limits, which are the defaults.
+
+The fixed ones fail this. The YAML and TOML of kit fail with 4 spaces, single quotes
+or CRLF.
 
 ## Choose the value
 
-Set the strictest value that stays practical. Rules and thresholds of a tool
-are never a visible question. Nor is there a choice between a strict and a
-relaxed profile, which would double the renders to test. A project relaxes a
-rule in its own file.
+Set the strictest value that stays practical. A project relaxes a rule in its
+own file.
 
-Code from before kit keeps the strict rules too. It records what fails today
-and fixes it over time, as `Python code from before kit`,
-`TypeScript code from before kit` and `CSS code from before kit` of
-[the template](../template/CONTRIBUTING.md.jinja) show.
+Rules and thresholds of a tool are never a visible question. Nor is a strict or
+a relaxed profile: it would double the renders to test.
+
+Code from before kit keeps the strict rules too. It records what fails today and
+fixes it over time. [The template](../template/CONTRIBUTING.md.jinja) has a
+section for each language, such as `Python code from before kit`.
