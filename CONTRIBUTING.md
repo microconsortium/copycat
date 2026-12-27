@@ -76,6 +76,10 @@ commands, flags, tools and tasks.
 Your own settings of mise go to `mise.local.toml`. git ignores every local
 config of mise, `*.local.toml`, such as `.config/mise/config.local.toml`.
 
+Tasks do not see the tools of your global config, by `project_tools_only` of
+`kit.toml`. A tool that a task needs goes to `[tools]` of `.mise.toml`, or only
+for you to `mise.local.toml`.
+
 `mise lsp` is a language server for the mise configs and no other TOML file.
 An editor that runs it for TOML marks unknown keys, wrong values, unknown tasks
 and cycles as you type, and completes keys and tool names. Leave the format to
@@ -289,12 +293,15 @@ a grammar go unchecked.
 | Block comment or docstring | 15 lines |
 | Comment paragraph | 30 words |
 | Comment sentence | 20 words |
-| Markdown paragraph | 100 words |
-| Markdown sentence | 30 words |
-| List item | 50 words |
-| Table cell | 30 words |
-| Heading | 60 characters |
-| Document | 5000 words |
+| Markdown paragraph | 40 words |
+| Markdown sentence | 15 words |
+| List item | 25 words |
+| Table cell | 12 words |
+| Heading | 40 characters |
+| Document | 800 words |
+
+The files with text of the template, such as this one and `AGENTS.md`, have
+fixed Markdown limits: 100, 30, 50, 30, 60 and 5000.
 
 A `TODO` names its issue: `TODO(#123):`, `TODO(group/project#123):` or
 `TODO(KEY-123):`. `FIXME`, `XXX`, `HACK` and `KLUDGE` fail, as do wordy phrases
@@ -304,10 +311,10 @@ and banner lines only warn.
 
 Comments at the ends of adjacent lines, aligned in one column, read as one
 comment; a blank line splits them. A file has no exceptions: shorten the
-text or move the details to the docs. The comment limits are the `comment_*`
-answers of Copier: `copier update --data comment_width=100` changes one, for
-the whole project. The first `vale sync` downloads the code grammars of this
-Vale version from its release.
+text or move the details to the docs. The limits are the `comment_*` and
+`markdown_*` answers of Copier: `copier update --data comment_width=100`
+changes one, for the whole project. The first `vale sync` downloads the code
+grammars of this Vale version from its release.
 
 ## Template updates
 

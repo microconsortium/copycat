@@ -1,10 +1,10 @@
 ---
 # Managed by kit: change it there. .gitlab-ci.yml includes this lint job.
-# Commits of a bot or of the web editor run no git hooks: only it checks them.
+# Only it checks commits of bots and the web editor: they run no hooks.
 lint:
   stage: test
   # The mise of min_version in kit.toml; the image has git and no entrypoint.
-  image: ghcr.io/jdx/mise:2026.12.15-debian
+  image: ghcr.io/jdx/mise:2026.12.19-debian
   interruptible: true  # a newer pipeline may cancel it
   variables:
     GIT_DEPTH: "0"  # betterleaks scans the whole history

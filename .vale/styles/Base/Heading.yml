@@ -1,18 +1,19 @@
 ---
 # Managed by kit: change it there.
+# The limit is the answer markdown_heading_width of Copier.
 extends: existence
-message: "Heading over 60 characters: shorten it."
+message: "Heading over 40 characters: shorten it."
 level: error
 scope: heading
 nonword: true
 raw:
-  - ^[^\n]{61,}$
+  - ^[^\n]{41,}$
 tests:
-  - name: a long heading fires
+  - name: a heading over the limit fires
     input: |
-      # This heading keeps going with words until it is past sixty chars
+      # xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
     contains: Base.Heading
-  - name: a short heading is clean
+  - name: a heading at the limit is clean
     input: |
-      # A short heading
+      # xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
     absent: Base.Heading

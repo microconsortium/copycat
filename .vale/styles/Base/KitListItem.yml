@@ -1,0 +1,32 @@
+---
+# Managed by kit: change it there.
+# For the files with text of kit, such as AGENTS.md: a fixed limit.
+extends: occurrence
+message: "List item of %d words: keep it to 50 or make it a paragraph."
+level: error
+scope: list
+max: 50
+token: "[^\\s]*[\\p{L}\\p{N}_][^\\s]*"
+tests:
+  - name: a long item fires
+    input: |
+      - word word word word word word word word word word word word
+        word word word word word word word word word word word word
+        word word word word word word word word word word word word
+        word word word word word word word word word word word word
+        word word word word word word word
+    contains: Base.KitListItem
+  - name: short items are clean
+    input: |
+      - word word word word word word word word word word word word
+        word word word word word word word word word word word word
+        word word word word word word
+      - word word word word word word word word word word word word
+        word word word word word word word word word word word word
+        word word word word word word
+    absent: Base.KitListItem
+  - name: Cyrillic words count
+    input: |
+      - я я я я я я я я я я я я я я я я я я я я я я я я я
+        я я я я я я я я я я я я я я я я я я я я я я я я я я
+    contains: Base.KitListItem

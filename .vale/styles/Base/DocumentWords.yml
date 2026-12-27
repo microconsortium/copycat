@@ -1,266 +1,176 @@
 ---
 # Managed by kit: change it there.
+# The limit is the answer markdown_document_words of Copier.
 extends: metric
-message: "Document of %s words: keep it to 5000 or split it."
+message: "Document of %s words: keep it to 800 or split it."
 level: error
 formula: words
-condition: "> 5000"
+condition: "> 800"
 tests:
-  - name: a long document fires
+  - name: a document over the limit fires
     input: |
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
-      word word word word word word word word word word word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word
     contains: Base.DocumentWords
-  - name: a short document is clean
+  - name: a document at the limit is clean
     input: |
-      A short document.
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
+      word word word word word word word word word word
     absent: Base.DocumentWords

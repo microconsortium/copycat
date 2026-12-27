@@ -1,5 +1,5 @@
 # Changed only by copier update.
-_commit: v0.2.30
+_commit: v0.3.2
 _src_path: git@gitlab.com:microconsortium/kit.git
 adr: true
 agents:
@@ -16,6 +16,12 @@ git_host: gitlab
 languages: []
 license: Apache-2.0
 line_length: 120
+markdown_cell_words: 12
+markdown_document_words: 800
+markdown_heading_width: 40
+markdown_item_words: 25
+markdown_paragraph_words: 40
+markdown_sentence_words: 15
 meta: false
 owner_team: '@microconsortium'
 project_description: ''
