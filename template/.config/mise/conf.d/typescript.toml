@@ -83,9 +83,11 @@ vars.cmd = "bun run tsc --noEmit"
 vars.sources = "{**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,astro,vue,svelte,json},bun.lock}"
 run = "test -z \"$(git ls-files -- {{ vars.files }})\" || { {{ vars.cmd }}; }"
 
-# .knip.jsonc has the rules. knip reads the configs of many tools.
+# .knip.jsonc has the rules. knip reads the configs of many tools. Its raw
+# transfer reserves 6 GiB at once: a small CI runner refuses.
 [tasks."lint:knip"]
 description = "Lint unused files, exports and dependencies with knip"
 extends = "cached"
+env = { KNIP_DISABLE_RAW_TRANSFER = "1" }
 vars = { sources = "**" }
 run = "knip --no-progress"
