@@ -2,7 +2,7 @@
 
 The kit logo: a kitten peeks out from behind three tiles. kit means a set of tools, and a kitten.
 
-The logo follows version 2.4 of the microconsortium design system. It has tiles on a grid, square corners and a 45° cut.
+The logo follows version 3.0 of the microconsortium design system. It has tiles on a grid, square corners and a 45° cut.
 
 The name is always lowercase, "kit", like microconsortium. This holds in titles and at the start of a sentence too. With
 the organization, it is "kit by microconsortium". The titles, alt text and metadata of these files carry it.
@@ -43,7 +43,7 @@ band.
 
 | Token | Color |
 | --- | --- |
-| `ink` | `#161513`, in the dark theme `#f8f6f4` |
+| `ink` | `#161513`, on a dark ground `#f8f6f4` |
 | `lime` | `#beec6b` |
 | `teal` | `#3dc2b3` |
 | `cobalt` | `#2f5bff` |
@@ -51,7 +51,7 @@ band.
 The tiles are three of the five equal members of the system. `ochre` and `berry` stay out of the mark. There is no
 gradient inside it.
 
-On a dark ground, the kitten takes the light `ink` of the dark theme. Its eyes take the color of the ground.
+On a dark ground, the kitten is light. Its eyes take the color of the ground.
 
 In color, the mark reads on white and on `bg`, since lime holds by hue. In grayscale and in print, use the one-color
 mark.
@@ -88,8 +88,7 @@ once. The curve is `ease-out`, with no overshoot. The reveal is the one staged m
 
 ## Banner and cards
 
-- **Ground**: flat and dark, no texture, with the cast scene on the right.
-- **Member band**: five members in hard steps from left to right, never a smooth gradient. It runs under the command or
-  along the foot.
-- **Titles of the cards**: Geologica 600 with sharp terminals, `SHRP` 100. The facts above them are in Onest, with no
-  capitals.
+- **Ground**: `#0c0c0b`, the dark `bg` of the system, with no texture. The cast scene stands on the right.
+- **Member band**: five members in hard steps from left to right, never a smooth gradient. It runs along the foot alone.
+- **Command**: a bar with a radius of 20 px and no band under it.
+- **Titles of the cards**: Onest 450. The facts above them are in Onest too, with no capitals.
