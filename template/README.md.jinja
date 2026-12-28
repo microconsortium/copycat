@@ -31,6 +31,24 @@ Claude Code in the clones.
 - `mise run repos:lint` lints all of them; `-c` goes on after a failure.
 - `mise run repos:audit` checks the tools everywhere for known vulnerabilities.
 {%- endif %}
+{%- if mono %}
+
+## Projects
+
+The projects of this monorepo are in `apps/` and `packages/`. Each has its own
+tools and tasks in a `.mise.toml`:
+
+```bash
+mise trust && mise install --monorepo
+mise tasks --all
+```
+
+- `mise run //packages/<name>:<task>` runs a task of a project from any folder.
+- `mise run '//...:test'` runs `test` in every project.
+- `mise run --affected test` runs it only where a change reaches.
+
+How to add a project: [CONTRIBUTING.md](CONTRIBUTING.md#projects).
+{%- endif %}
 
 ## Template updates
 

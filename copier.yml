@@ -28,6 +28,8 @@ _exclude:
   - "{% if meta is not defined or not meta %}/repos{% endif %}"
   - "{% if meta is not defined or not meta %}/.config/mise/conf.d/meta.toml{% endif %}"
   - "{% if meta is not defined or not meta %}/.config/mise/tasks/repos/claude-excludes.sh{% endif %}"
+  # Without mono, no config of the projects; the same guard.
+  - "{% if mono is not defined or not mono %}/.config/mise/conf.d/workspace.toml{% endif %}"
   # Only the files of the git host of the answer; the same guard.
   - "{% if git_host is not defined or git_host != 'gitlab' %}/.gitlab{% endif %}"
   - "{% if git_host is not defined or git_host != 'gitlab' %}/.gitlab-ci.yml{% endif %}"
@@ -158,6 +160,16 @@ meta:
     A meta-repository: mise clones the repositories of .mise.toml into repos/
     and runs their tasks from here
   default: false  # --defaults makes no existing project a meta-repository
+mono:
+  type: bool
+  help: >-
+    A monorepo: each project in apps/ and packages/ has its own tools and tasks
+    of mise, and one command reaches all of them
+  default: false  # --defaults makes no existing project a monorepo
+  # mise has one lock layout for a root. The shared lock of a monorepo would
+  # take the locks out of the clones of a meta-repository.
+  when: "{{ not meta }}"
+  validator: "{% if mono and meta %}A meta-repository cannot be a monorepo: a clone in repos/ can{% endif %}"
 git_host:
   type: str
   help: >-

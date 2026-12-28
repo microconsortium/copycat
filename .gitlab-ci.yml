@@ -66,17 +66,20 @@ renovate-config:
     # In CI, mise trusts the config without a prompt.
     - mise install --locked aqua:orhun/git-cliff gitlab:gitlab-org/cli
 
-# A new project at work. Only this job runs the hooks and tasks of template/,
-# so it finds a tool that no longer fits them.
+# A new project at work, as a meta-repository and a monorepo. Only this job runs
+# the hooks and tasks of template/: it finds a tool that no longer fits.
 project:
   extends: .mise
   stage: test
   interruptible: true
   needs: []  # at once, and without the artifact of prepare in the checkout
+  parallel:
+    matrix:
+      - LAYOUT: [meta, mono]
   before_script:
     - mise install --locked
   script:
-    - mise run test:project
+    - mise run test:project "$LAYOUT"
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
       changes:

@@ -1,0 +1,48 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Managed by kit: change it there. The tasks of a monorepo, whose projects are
+# in config_roots of .mise.toml.
+
+# mise merges these files by name and the last one wins. A mono.toml would come
+# before python.toml and typescript.toml and could not change their tasks.
+
+# `mise run --affected` takes a file outside the projects for a change of all.
+# These change none.
+[monorepo]
+affected_ignore = ["/*.md", "/docs/**", "/CODEOWNERS", "/LICENSE"]
+
+# The lint and fmt of the projects run with those of the root. `//...` would be
+# a cycle here: it takes the root too.
+[tasks."lint:projects"]
+description = "Lint the projects with lint tasks of their own"
+depends = [
+  { task = "./apps/...:lint", optional = true },
+  { task = "./packages/...:lint", optional = true },
+]
+
+[tasks."fmt:projects"]
+description = "Fix the projects with fmt tasks of their own"
+depends = [
+  { task = "./apps/...:fmt", optional = true },
+  { task = "./packages/...:fmt", optional = true },
+]
+{%- if has_python %}
+
+# The root of the uv workspace has no packages: ty needs those of the projects.
+# deptry runs in each project.
+[tasks."lint:ty"]
+vars.cmd = "uv run --locked --all-packages ty check"
+
+[tasks."lint:deptry"]
+vars.files = "'*/pyproject.toml' ':!:.mise/locks/'"
+{%- endif %}
+{%- if has_typescript %}
+
+# Each tsconfig.json has the paths of its own project.
+[tasks."lint:tsc"]
+vars.cmd = "git ls-files -z -- '*tsconfig.json' | xargs -0 -n 1 bun run tsc --noEmit --project"
+{%- endif %}
+
+[doctor.checks.projects]
+description = "The tools of every project are installed"
+run = 'test -z "$(mise ls --monorepo --missing --no-header)"'
+hint = "run: mise install --monorepo"

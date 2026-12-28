@@ -144,9 +144,10 @@ a change to either mise config, run `mise lock` and commit its locks.
 `lint` does not see what only a project gets: files ending in `.jinja`, the git
 hooks and the linters of the languages. `mise run test:project` creates a
 project with every option that brings tools, then commits, pushes, lints and
-formats it. It takes about two minutes and needs the network and a commit of
-your changes. The `project` job of GitLab CI runs it for a change to the
-template.
+formats it. It is a meta-repository; `mise run test:project mono` creates
+a monorepo with projects and runs their tests too. Each takes about two minutes
+and needs the network and a commit of your changes. The `project` job of GitLab
+CI runs both for a change to the template.
 
 For another set of answers, create a trial project by hand. It takes
 `.config/mise/mise.lock` and `.config/mise/locks/` from here:

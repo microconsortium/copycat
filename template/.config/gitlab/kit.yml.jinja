@@ -13,7 +13,7 @@ lint:
     GIT_CONFIG_KEY_0: url.https://gitlab.com/.insteadOf
     GIT_CONFIG_VALUE_0: "git@gitlab.com:"
   script:
-    - mise install --locked
+    - mise install --locked{% if mono %} --monorepo{% endif %}
     - mise run -c lint
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"

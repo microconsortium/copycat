@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
-#MISE description="Create a project from the template, commit it and lint it"
+#MISE description="Create a project from the template and lint it"
+#USAGE arg "[layout]" default="meta" {
+#USAGE   choices "meta" "mono"
+#USAGE }
 
 # A task of kit only: lint reads the template, this runs its hooks and tasks.
 # The answers bring in every tool but gh.
 set -euo pipefail
 
+layout=${usage_layout:?}
 changes=$(git status --porcelain)
 if [[ -n ${changes} ]]; then
   echo "test:project: commit your changes first: it renders the last commit" >&2
@@ -25,17 +29,25 @@ git clone --quiet . "${work}/kit"
 git -C "${work}/kit" tag v99.0.0
 
 copier copy --quiet --defaults --trust \
-  --data adr=true --data meta=true --data git_host=gitlab --data renovate=true \
-  --data 'languages=[python,typescript,css]' \
+  --data "${layout}=true" --data adr=true --data git_host=gitlab \
+  --data renovate=true --data 'languages=[python,typescript,css]' \
   "${work}/kit" "${project}"
-# Only what differs from the locks of kit is resolved anew.
-cp .config/mise/mise.lock "${project}/.config/mise/"
-cp -R .config/mise/locks "${project}/.config/mise/"
+# Only what differs from the locks of kit is resolved anew. A monorepo keeps
+# one lock in its root, where the graphs have another path.
+if [[ ${layout} == mono ]]; then
+  mkdir "${project}/.mise"
+  sed 's|"locks/|".mise/locks/|' .config/mise/mise.lock > "${project}/mise.lock"
+  cp -R .config/mise/locks "${project}/.mise/"
+else
+  cp .config/mise/mise.lock "${project}/.config/mise/"
+  cp -R .config/mise/locks "${project}/.config/mise/"
+fi
 cd "${project}"
 
-# Without a file of its language, a linter does not start.
-mkdir src
-cat > src/app.py << 'FILE'
+# sources <dir>: without a file of its language, a linter does not start.
+sources() {
+  mkdir -p "$1"
+  cat > "$1/app.py" << 'FILE'
 """The greeting of the app."""
 
 
@@ -43,10 +55,10 @@ def greet(name: str) -> str:
     """Return the greeting for a name."""
     return f"Hello, {name}"
 FILE
-cat > src/index.ts << 'FILE'
+  cat > "$1/index.ts" << 'FILE'
 export const greet = (name: string): string => `Hello, ${name}`;
 FILE
-cat > src/index.test.ts << 'FILE'
+  cat > "$1/index.test.ts" << 'FILE'
 import { expect, test } from "bun:test";
 
 import { greet } from "./index";
@@ -55,15 +67,120 @@ test("greets by name", () => {
   expect(greet("kit")).toBe("Hello, kit");
 });
 FILE
-cat > src/app.css << 'FILE'
+  cat > "$1/app.css" << 'FILE'
 .app {
   display: grid;
 }
 FILE
+}
+
+# projects: a library of each language and a project that uses it. The last one
+# has only a tool and tasks of mise.
+projects() {
+  local name
+  mkdir -p packages/{lib,api}/src apps/{ui,web}/src packages/deploy
+  sources packages/lib/src/acme_lib
+  mv packages/lib/src/acme_lib/{index.ts,index.test.ts,app.css} apps/ui/src/
+  mkdir packages/api/src/acme_api
+  cat > packages/api/src/acme_api/app.py << 'FILE'
+"""The greeting of the API."""
+
+from acme_lib.app import greet
+
+
+def welcome() -> str:
+    """Return the greeting of the API."""
+    return greet("api")
+FILE
+  for name in lib api; do
+    echo "\"\"\"The package ${name}.\"\"\"" > "packages/${name}/src/acme_${name}/__init__.py"
+    cat > "packages/${name}/pyproject.toml" << FILE
+[project]
+name = "acme-${name}"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.14,<0.15"]
+build-backend = "uv_build"
+FILE
+    cat > "packages/${name}/.mise.toml" << FILE
+[tasks.test]
+run = "uv run --locked python -m acme_${name}.app"
+FILE
+  done
+  sed -i.bak 's/^dependencies = \[\]/dependencies = ["acme-lib"]/' packages/api/pyproject.toml
+  printf '\n[tool.uv.sources]\nacme-lib = { workspace = true }\n' >> packages/api/pyproject.toml
+  sed -i.bak 's|^members = \[\]|members = ["packages/api", "packages/lib"]|' pyproject.toml
+  rm pyproject.toml.bak packages/api/pyproject.toml.bak
+
+  cat > apps/web/src/index.ts << 'FILE'
+import { greet } from "@acme/ui";
+
+import { loud } from "@/loud";
+
+export const title = loud(greet("web"));
+FILE
+  cat > apps/web/src/index.test.ts << 'FILE'
+import { expect, test } from "bun:test";
+
+import { title } from "./index";
+
+test("greets through the library", () => {
+  expect(title).toBe("HELLO, WEB");
+});
+FILE
+  cat > apps/web/src/loud.ts << 'FILE'
+export const loud = (text: string): string => text.toUpperCase();
+FILE
+  for name in ui web; do
+    cat > "apps/${name}/package.json" << FILE
+{
+  "name": "@acme/${name}",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts"
+}
+FILE
+    cat > "apps/${name}/tsconfig.json" << 'FILE'
+{
+  "$schema": "https://www.schemastore.org/tsconfig.json",
+  "extends": "../../.config/typescript/kit.json",
+  "compilerOptions": {
+    "paths": { "@/*": ["./src/*"] },
+    "types": ["bun"]
+  },
+  "include": ["**/*"],
+  "exclude": ["dist", "node_modules"]
+}
+FILE
+    cat > "apps/${name}/.mise.toml" << 'FILE'
+[tasks.test]
+run = "bun test"
+FILE
+  done
+  jq '.dependencies = { "@acme/ui": "workspace:*" }' apps/web/package.json > web.json
+  mv web.json apps/web/package.json
+
+  cat > packages/deploy/.mise.toml << 'FILE'
+[tools]
+"aqua:jqlang/jq" = "1.7.1"
+
+[tool_config]
+locked = true
+
+[tasks.lint]
+run = "test \"$(jq --version)\" = jq-1.7.1"
+FILE
+}
+
+if [[ ${layout} == mono ]]; then projects; else sources src; fi
 
 # The steps of README.md for a new project.
 mise lock
-mise install
+if [[ ${layout} == mono ]]; then mise install --monorepo; else mise install; fi
 mise x -- uv lock
 mise x -- bun install
 git config user.name kit
@@ -77,3 +194,16 @@ mise run -c lint
 # The fixers have flags of their own; a new project has nothing to fix.
 mise run fmt
 git diff --exit-code
+
+if [[ ${layout} == mono ]]; then
+  mise run '//...:test'
+  # A change of the library reaches the project that uses it, and no other. In
+  # CI, mise would take the commits of kit from the variables of GitLab.
+  export MISE_AFFECTED_BASE=HEAD MISE_AFFECTED_HEAD=HEAD
+  echo >> packages/lib/src/acme_lib/app.py
+  affected=$(mise run --affected --affected-uncommitted --affected-json test | jq -r '[.tasks[].name] | sort | join(" ")')
+  if [[ ${affected} != "//packages/api:test //packages/lib:test" ]]; then
+    echo "test:project: a change of packages/lib affects: ${affected}" >&2
+    exit 1
+  fi
+fi

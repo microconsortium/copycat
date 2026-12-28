@@ -129,7 +129,7 @@
       matchFileNames: [
         ".config/gitlab/kit.yml",
         ".config/mise/conf.d/**",
-        // It stays the same, but .config/mise/mise.lock gets the new patches.
+        // It stays the same, but {% if not mono %}.config/mise/{% endif %}mise.lock gets the new patches.
         "!.config/mise/conf.d/python-version.toml",
       ],
       enabled: false,

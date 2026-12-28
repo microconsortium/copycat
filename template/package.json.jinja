@@ -1,8 +1,16 @@
 {
+{%- if mono %}
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+{%- else %}
   "name": "{{ project_slug }}",
   "version": "0.1.0",
   "private": true,
   "description": {{ project_description | tojson }},
+{%- endif %}
   "type": "module",
 {%- if has_typescript %}
   "scripts": {

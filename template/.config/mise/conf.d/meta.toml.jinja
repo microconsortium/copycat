@@ -3,8 +3,10 @@
 monorepo_root = true
 
 [monorepo]
-config_roots = ["repos/*"]  # every clone; a new one needs no change here
-lockfile = false            # each clone keeps the lock files of its own repository
+# Every clone, and the projects of a clone that is a monorepo.
+config_roots = ["repos/*", "repos/*/apps/*", "repos/*/packages/*"]
+# The shared lock would take the lock files out of the clones.
+lockfile = false
 
 [tasks."repos:status"]
 description = "Show the repositories that differ from [bootstrap.repos]"

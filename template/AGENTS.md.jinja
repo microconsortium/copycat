@@ -8,12 +8,18 @@ never shows a value. What mise does here needs no other version manager,
 `.envrc` or Makefile.
 
 `mise` pins the base tools in `.config/mise/conf.d/kit.toml`; a project
-configures its own in `.mise.toml`. First-time setup is `mise install`: it
+configures its own in `.mise.toml`. {% if mono %}First-time setup is
+`mise install --monorepo`: it installs the tools of every project, the Vale
+packages and the git hooks; `mise doctor project` checks them and names the
+command for what is amiss. In a new repository and after a change to any config,
+run `mise lock` in the root and commit `mise.lock` and `.mise/locks/`.
+{%- else %}First-time setup is `mise install`: it
 installs the tools, the Vale packages and the git hooks;
 `mise doctor project` checks them and names the command for what is amiss. In
 a new repository and after a change to either config, run `mise lock` and
 commit `.config/mise/mise.lock` and `.config/mise/locks/`, and `mise.lock` and
 `.mise/locks/` if they exist.
+{%- endif %}
 
 The `pre-commit` hook checks the locks, the mise configs, the jobs of
 `.lefthook.yml` and rejected update hunks, lints the agent files with agnix
@@ -132,6 +138,31 @@ for known vulnerabilities. A clone on a branch missing on origin stops
 so search a clone by its path. Keep the linked worktrees of a clone outside
 `repos/`. Do not run `mise bootstrap` alone: it also applies the global config
 of the machine.
+{%- endif %}
+{%- if mono %}
+
+## Monorepo
+
+The projects are the folders in `apps/` and `packages/` with a `.mise.toml` of
+their own, by `config_roots` of `.mise.toml` in the root. A project takes the
+tools, `[env]` and task templates of the root and overrides them in its config.
+How to add one: [CONTRIBUTING.md](CONTRIBUTING.md#projects).
+
+Every task has the path of its project, from any folder:
+
+- `mise run //packages/<name>:<task>` runs one task;
+- `mise run '//...:test'` runs `test` everywhere;
+- `mise run --affected test` runs it only in the projects that your change
+  reaches; `--affected-explain --dry-run` says why;
+- `mise tasks --all` lists the tasks, `mise tasks graph` the dependencies.
+
+In the folder of a project, a bare name is a task of that project: `lint` and
+`fmt` of the root are `//:lint` and `//:fmt` there. Both check every tracked
+file and run `lint` and `fmt` of the projects too.
+
+`lint:mise` checks the configs of the projects. A project with `[tools]` sets
+`locked = true` in `[tool_config]`: the policy of the root does not reach it,
+and a task would write a new version to `mise.lock`.
 {%- endif %}
 {%- if git_host == 'gitlab' %}
 

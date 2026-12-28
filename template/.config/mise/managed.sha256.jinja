@@ -10,13 +10,13 @@
 {{ rendered('.agnix.toml') }}
 cc503f7fc3cda1aa1cc98b1c08da6107eb4ff91d21d6b72bd55a779b1a26724a  .config/agents/forbidden
 4c5791a9d1792ccb3bb28dcf0ce641e42c734855afc1bc21669b4c102b296401  .config/betterleaks/kit.toml
-8d834407ceae5dd6831d357c7dd1d9ae37e0c96a41d3328ebb8c22b51d01c983  .config/lefthook/kit.yml
+840a08acf227a240523984da3b4e9668bac94b604465ed7808551fc8ee7d427e  .config/lefthook/kit.yml
 3a9ace887a4b733f199cb048419b269b01c6d37c1b792424d11e0bfebab2f8f2  .config/mise/conf.d/kit.toml
 {{ rendered('.config/mise/conf.d/release-age.toml') }}
 909bb850f85fd3af048815abda7b2171c133e41ab256cb7a151588f649408a8d  .config/mise/tasks/lint/betterleaks.sh
 64421140b0ceec8b798c449390f6dca31baea5c73a2ba4ce90b3fa372336f92d  .config/mise/tasks/lint/commits.sh
 a39cda85d1389c2360fcf8f81a43e878e3c9430dc029fd82d2c3a84e9acd7b14  .config/mise/tasks/lint/lefthook.sh
-b244c7ea41d9ab015fad8b22a14b51d70c2f60182d2bfe234fd973e363479204  .config/mise/tasks/lint/mise.sh
+37430ff75266bba0b3c79ad0e00cddafffe4c053497a8e97e844c3690265199a  .config/mise/tasks/lint/mise.sh
 fc9e9b81e123a3170ed64d19fd9755272bf0b01e8a1f5317aebe64c5e1243a8e  .config/mise/tasks/lint/skills.sh
 5cbb50f35d0293ab5a850977f3fe7364d99b3d906865b5492caa20bc2d224dc5  .config/mise/tasks/lint/template.sh
 {{ rendered('.editorconfig') }}
@@ -78,8 +78,11 @@ b59aa132ab9e6790fe50755be3e19d91fd29eec35060b6c9804585c9b47dd177  .claude/settin
 {%- endif %}
 f135da28771f07793f175c0cd79bda3ed9130df4e6a36de1bbf53cdb849bc480  repos/.gitignore
 {%- endif %}
+{%- if mono %}
+{{ rendered('.config/mise/conf.d/workspace.toml') }}
+{%- endif %}
 {%- if has_python %}
-14a3f4b794d4acebc7781da8293e96de7e1ddbc68b8cfd1e4e09c131bb1de46f  .config/mise/conf.d/python.toml
+c2dfe1cd28a7752f499a37d05792568f1c8caacaeae6960e32775db771ae306c  .config/mise/conf.d/python.toml
 {{ rendered('.config/mise/conf.d/python-version.toml') }}
 {{ rendered('.config/ruff/kit.toml') }}
 {%- endif %}

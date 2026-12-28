@@ -76,16 +76,24 @@ vars = { sources = "{**/*.py,tach.toml,**/tach.domain.toml}" }
 run = "tach check"
 
 # deptry reads the packages in .venv, so uv adds it there, pinned by --with.
-# With src as a second root, it finds the project.
+# It runs beside pyproject.toml, with src as a second root.
 [tasks."lint:deptry"]
 description = "Lint the Python dependencies against the imports with deptry"
 extends = "cached"
-vars = { sources = "{**/*.py,pyproject.toml,uv.lock}" }
-run = "uv run --locked --exclude-newer-package deptry={{ vars.kit_release_age }} --with deptry==0.25.1 deptry . $(test ! -d src || echo src)"
+vars.files = "pyproject.toml"
+vars.sources = "{**/*.py,**/pyproject.toml,uv.lock}"
+vars.cmd = "uv run --locked --all-packages --exclude-newer-package deptry={{ vars.kit_release_age }} --with deptry==0.25.1 deptry ."
+# A POSIX shell: cmd, the Windows default, cannot run the quotes.
+shell = "sh -o errexit -c"
+run = '''
+git ls-files -z -- {{ vars.files }} | xargs -0 -r -n 1 sh -c '
+  cd "$(dirname "$1")" && {{ vars.cmd }} $(test ! -d src || echo src)
+' sh
+'''
 
 # With a current uv.lock it needs no network.
 [tasks."lint:uv"]
 description = "Lint uv.lock against pyproject.toml and uv.toml with uv"
 extends = "cached"
-vars = { sources = "{pyproject.toml,uv.toml,uv.lock}" }
+vars = { sources = "{**/pyproject.toml,uv.toml,uv.lock}" }
 run = "uv lock --check"

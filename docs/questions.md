@@ -14,8 +14,16 @@ that you already have, see [Change an answer](answers.md).
 | `license` | `Apache-2.0` | `Apache-2.0`, `MIT`, or `none` for no license file |
 | `adr` | `false` | records of architecture decisions in `docs/adr/` |
 | `meta` | `false` | a meta-repository, which clones other repositories |
+| `mono` | `false` | a monorepo, which holds several projects |
 
-A meta-repository clones the others into `repos/` and runs their tasks.
+- **A meta-repository** clones the others into `repos/` and runs their tasks.
+  Each keeps its own history, rules and releases.
+- **A monorepo** holds the projects itself, in `apps/` and `packages/`. They share
+  the history, the lint and one lock. Each has its own tools and tasks.
+
+Copier asks `mono` only without `meta`: mise has one lock layout for a root. The
+shared lock of a monorepo would take the locks out of the clones. A repository in
+`repos/` can be a monorepo.
 
 ## Git host and update bot
 

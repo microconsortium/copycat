@@ -44,20 +44,28 @@ before these rules, push once with `LEFTHOOK_EXCLUDE=commits`.
 
 [mise](https://mise.jdx.dev) pins the base tools in
 `.config/mise/conf.d/kit.toml`, which comes from the template, and installs
+{%- if mono %}
+them only from `mise.lock`. Project tools and tasks go to `.mise.toml`. After
+a change to any config, `mise lock` in the root writes the locks.
+`mise install --monorepo` installs the tools of every project, the Vale packages
+and the git hooks. Commit `mise.lock` and `.mise/locks/`, which holds the PyPI
+and npm tools:
+{%- else %}
 them only from `.config/mise/mise.lock`. Project tools and tasks go to
 `.mise.toml`. In a new project, and after a change to either config, `mise lock`
 writes the locks. `mise install` installs the tools, the Vale packages and
 the git hooks. Commit `.config/mise/mise.lock`, `.config/mise/locks/` and, when
 `.mise.toml` adds tools or skills, `mise.lock`, and `.mise/locks/` for its PyPI
 and npm tools:
+{%- endif %}
 
 ```bash
 mise lock  # in a new project or after a change to a mise config
-mise install
+mise install{% if mono %} --monorepo{% endif %}
 ```
 
 `mise lock` also locks Copier and its Python dependencies in
-`.config/mise/locks/`. Copier runs on its own Python of mise, outside the
+`{% if mono %}.mise{% else %}.config/mise{% endif %}/locks/`. Copier runs on its own Python of mise, outside the
 shell. `mise lock` can write that graph only once this Python is installed:
 when it says the graph is unavailable, run `mise install` and `mise lock`
 again.
@@ -151,7 +159,8 @@ skills an upgrade would move, and `mise skills upgrade` moves them, by default
 to a release or commit older than {{ release_age_hours }} hours; commit
 `mise.lock` after it.
 
-`mise audit --no-global` checks the tools of the configs here, without your
+{% if mono %}`mise audit --monorepo --no-global` checks the tools of every project, without
+your{% else %}`mise audit --no-global` checks the tools of the configs here, without your{% endif %}
 global ones, against the known vulnerabilities in OSV.dev. It needs the
 network and fails on any advisory, also one that no version fixes yet.
 
@@ -561,6 +570,96 @@ Turn these rules off, with `null`, in an entry of `overrides` in
 `.stylelintrc.yml`, with `files` of the old folders only. New folders keep every
 rule. Delete the rules from the list one by one.
 {%- endif %}
+{%- if mono %}
+
+## Projects
+
+A project is a folder in `apps/` or `packages/` with a `.mise.toml`, however
+short. `config_roots` of the `.mise.toml` in the root picks the folders. The
+project takes the tools, `[env]`, `[vars]` and `[task_templates]` of the root,
+and its own config wins:
+
+```toml
+[tools]
+"aqua:jqlang/jq" = "1.7.1"
+
+[tool_config]
+locked = true
+
+[tasks.test]
+description = "Test the scripts"
+run = "./test.sh"
+
+[tasks.build]
+depends = ["//packages/schema:build"]
+run = "./build.sh"
+```
+
+- **Tools**: list only what differs from the root. `mise lock` in the root
+  writes the tools of every project to one `mise.lock`. With `[tools]`, a
+  project needs `locked = true`: the policy of the root does not reach it, and a
+  task would write a new version to the lock.
+- **Tasks**: the lint of kit checks every tracked file from the root. A project
+  adds only what is its own; its `lint` and `fmt` run with those of the root.
+  Give the same task the same name everywhere, so `//...:test` finds it.
+- **Another folder**, such as `services/`: add `services/*` to `config_roots`.
+  For its `lint` and `fmt`, copy `lint:projects` and `fmt:projects` from
+  `.config/mise/conf.d/workspace.toml` to `.mise.toml` and add
+  `{ task = "./services/...:lint", optional = true }`. `lint:mise` fails on
+  a config that mise does not see and on a `lint` or `fmt` left out.
+{%- if has_python %}
+- **Python**: `uv init --package --no-pin-python packages/<name>` creates the
+  project and adds it to `members` of the `pyproject.toml` in the root. The
+  version of Python stays in the root. One `uv.lock` and one `.venv` serve all
+  projects; another one is a dependency with `workspace = true` in
+  `[tool.uv.sources]`. deptry checks each one alone.
+{%- endif %}
+{%- if has_typescript %}
+- **TypeScript**: each project has a `package.json` with a `name` and a copy of
+  the `tsconfig.json` in the root, without `files`, `apps` and `packages`. It
+  extends `../../.config/typescript/kit.json`. `bun install` in the root links
+  the projects: another one is a dependency with the version `workspace:*`.
+{%- endif %}
+
+`mise tasks graph` shows the dependencies between the projects, which mise reads
+from the workspaces of uv, Bun, Cargo, Go and Gradle. Name a project without
+such a manifest in `.mise.toml`, or a change of it reaches every project:
+
+```toml
+[monorepo.projects."custom:docs"]
+root = "packages/docs"
+```
+
+`mise run --affected test` runs `test` in the projects that a change touches and
+in those that depend on them. A change outside the projects reaches all of them,
+except of the files in `affected_ignore`.
+{%- if has_python or has_typescript or has_css %} Give the root no `name` in
+{%- if has_python and (has_typescript or has_css) %}
+`pyproject.toml` and `package.json`
+{%- elif has_python %}
+`pyproject.toml`
+{%- else %}
+`package.json`
+{%- endif %}: it would take these changes for itself.
+{%- endif %}
+{%- if git_host == 'gitlab' %}
+
+In CI, mise compares with the target branch. The job takes the image and the
+full clone of `lint`:
+
+```yaml
+test:
+  extends: lint
+  script:
+    - mise install --locked --monorepo
+    - mise run -c --affected test
+```
+{%- endif %}
+
+A monorepo cannot also be a meta-repository, the answer `meta` of Copier: mise
+would take the locks out of the clones. A clone of a meta-repository can be
+a monorepo.
+{%- endif %}
 
 ## Template updates
 {%- if git_host == 'gitlab' %}
@@ -608,7 +707,7 @@ project owns them, and template changes arrive only through migrations.
 ### Python version
 
 The answer `python_version` of Copier sets the minor version of Python in
-`.config/mise/conf.d/python-version.toml`, and `.config/mise/mise.lock` pins its
+`.config/mise/conf.d/python-version.toml`, and `{% if not mono %}.config/mise/{% endif %}mise.lock` pins its
 patch.
 {%- if git_host == 'gitlab' and renovate and 'dependencies' in renovate_updates %}
 Renovate brings new patches, but never a new minor version.

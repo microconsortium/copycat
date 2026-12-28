@@ -1,5 +1,9 @@
 // Options of TypeScript, owned by the project. The strict base of kit comes
 // first; never relax it here.
+{%- if mono %}
+// Only for the files outside the projects: each project has a tsconfig.json of
+// its own, which extends ../../.config/typescript/kit.json.
+{%- endif %}
 {
   "$schema": "https://www.schemastore.org/tsconfig.json",
   "extends": "./.config/typescript/kit.json",
@@ -9,6 +13,9 @@
     // The globals of the packages in node_modules/@types.
     "types": ["bun"]
   },
+{%- if mono %}
+  "files": [], // no error while no file is outside the projects
+{%- endif %}
   "include": ["**/*"],
-  "exclude": ["dist", "node_modules"{% if meta %}, "repos"{% endif %}]
+  "exclude": ["dist", "node_modules"{% if meta %}, "repos"{% elif mono %}, "apps", "packages"{% endif %}]
 }

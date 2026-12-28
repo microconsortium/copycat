@@ -1,3 +1,18 @@
+{% if mono -%}
+# The uv workspace of the Python projects. kit created this file, and the
+# project owns it. Each tool keeps its rules in its own file.
+
+# Packages for development only, such as pytest: `uv add --dev`.
+[dependency-groups]
+dev = []
+
+# Keep the root without [project]: it would hide shared files from
+# `mise run --affected`.
+[tool.uv.workspace]
+# Each Python project by its path, such as "packages/api". A glob fails on a
+# folder without a pyproject.toml.
+members = []
+{%- else -%}
 # The Python project: its metadata and dependencies. kit created this file,
 # and the project owns it. Each tool keeps its rules in its own file.
 [project]
@@ -14,3 +29,4 @@ dependencies = []
 # Packages for development only, such as pytest: `uv add --dev`.
 [dependency-groups]
 dev = []
+{%- endif %}

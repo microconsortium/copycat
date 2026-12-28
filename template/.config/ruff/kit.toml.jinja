@@ -4,6 +4,10 @@
 
 # The answer line_length of Copier.
 line-length = {{ line_length }}
+{%- if mono %}
+# The answer python_version: the root has no requires-python to read.
+target-version = "py{{ python_version | replace('.', '') }}"
+{%- endif %}
 # The excludes hold for the files that a task names too.
 force-exclude = true
 

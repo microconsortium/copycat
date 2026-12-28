@@ -44,6 +44,9 @@
 {%- if has_typescript %}
 /.config/mise/conf.d/typescript.toml @microconsortium
 {%- endif %}
+{%- if mono %}
+/.config/mise/conf.d/workspace.toml @microconsortium
+{%- endif %}
 /.config/mise/managed.sha256 @microconsortium
 /.config/mise/tasks/lint/betterleaks.sh @microconsortium
 /.config/mise/tasks/lint/commits.sh @microconsortium

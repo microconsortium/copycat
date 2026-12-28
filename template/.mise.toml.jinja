@@ -1,5 +1,20 @@
 # Tools and tasks of this project: they win over the base of kit. After a
 # change, run `mise lock` and commit mise.lock.
+{%- if mono %}
+
+# A folder here with a .mise.toml is a project. For another folder, see the
+# section Projects of CONTRIBUTING.md.
+monorepo_root = true
+
+# Renovate reads these keys only in this file, not in conf.d.
+[monorepo]
+config_roots = ["apps/*", "packages/*"]
+lockfile = true                          # mise.lock has the tools of every project
+
+# Projects without a manifest of uv or Bun: `mise tasks graph` shows the rest.
+# [monorepo.projects."custom:docs"]
+# root = "packages/docs"
+{% endif %}
 [tools]
 {%- if has_typescript or has_css %}
 # Bun installs the packages and runs the scripts and tests. Node.js runs the

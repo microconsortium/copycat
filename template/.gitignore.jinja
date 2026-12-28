@@ -37,7 +37,7 @@ dist/
 .claude/settings.local.json
 .claude/worktrees/
 # The skill links of mise for Claude Code, untracked in a linked worktree too.
-/.claude/skills
+{% if mono %}**{% endif %}/.claude/skills
 {%- endif %}
 # The state of the skill links of mise, untracked in a linked worktree too.
 .mise-skills.json

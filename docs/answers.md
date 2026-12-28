@@ -19,6 +19,7 @@ An update never creates the files that are yours: only a recopy does. These
 answers need one:
 
 - `adr=true`;
+- `mono=true`;
 - `git_host=gitlab`, for `.gitlab-ci.yml`;
 - an agent that you add to `agents`;
 - a language that you add to `languages`.
@@ -56,6 +57,19 @@ version.
 
 `meta=true` needs your repositories in `[bootstrap.repos]` of `.mise.toml`,
 added by hand.
+
+## Monorepo
+
+`mono=true` needs a recopy. It writes the list of the projects to `.mise.toml`
+and makes workspaces of the language manifests. Take your lines back from
+`git diff`. Then:
+
+1. Move the code to a project in `apps/` or `packages/`, as `Projects` in
+   `CONTRIBUTING.md` of the project says.
+2. Run `mise lock` and delete `.config/mise/mise.lock` and `.config/mise/locks/`:
+   every tool is now in the `mise.lock` of the root.
+
+It also needs `meta=false`: a repository is one or the other.
 
 ## Update bot
 
