@@ -28,8 +28,8 @@ the organization, it is "kit by microconsortium". The titles, alt text and metad
 | `png/social-1280x640.png`, `png/og-1200x630.png` | Social and Open Graph cards, with the kitten in tiles |
 | `png/kit-logo*.png`, `png/kit-mark*-512.png` | For places that take no SVG |
 
-The SVG favicon turns light in a dark browser theme. The banner has its own dark ground, the glass scene and the member
-band.
+The SVG favicon turns light in a dark browser theme. The banner has its own dark ground, the kitten in tiles and the
+member band.
 
 ## Mark
 
@@ -78,8 +78,7 @@ Onest is under the SIL Open Font License 1.1.
 
 Only the tiles are glass: the kitten behind them stays matte. Glass never replaces the logo.
 
-The cast scene is `KitScene` of the design system. It is for covers from 320 px wide. Use one per cover, with
-no text over it.
+The cast scene, `KitScene` of the design system, is for presentations. No file here has it.
 
 ## Motion
 
@@ -89,8 +88,7 @@ once. The curve is `ease-out`, with no overshoot. The reveal is the one staged m
 ## Banner and cards
 
 - **Ground**: `#0c0c0b`, the dark `bg` of the system, with no texture.
-- **Picture**: it stands on the right. The banner has the cast scene. The cards have the kitten in tiles, as on the
-  site.
+- **Picture**: the kitten in tiles stands on the right, as on the site. Its tiles are the grid of the mark.
 - **Member band**: five members in hard steps from left to right, never a smooth gradient. It runs along the foot alone.
 - **Command**: a bar with a radius of 20 px and no band under it.
 - **Titles of the cards**: Onest 450. The facts above them are in Onest too, with no capitals.
