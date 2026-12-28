@@ -85,8 +85,8 @@ The next run closes the untouched merge requests of what you turned off. With
 repository of the bot also needs two settings of GitLab. They are under
 `Update bot` in `CONTRIBUTING.md` of the project.
 
-Releases of kit and major versions always wait for a person. So do minor ones
-before 1.0.
+Patches of kit merge too: they need no manual work. Its other releases and
+major versions always wait for a person. So do minor ones before 1.0.
 
 ## Agents
 

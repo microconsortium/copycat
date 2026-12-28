@@ -681,6 +681,10 @@ what it leaves open.
 {%- if renovate_automerge == 'minor' %}, minor versions
   from 1.0 on and the weekly lock files
 {%- endif %}.
+{%- if 'template' in renovate_updates %}
+- So do the patches of kit: they need no manual work. A person merges its other
+  releases.
+{%- endif %}
 - Such a merge needs tests in the pipeline: the lint does not see a version
   that breaks the project. `automerge: false` in the `packageRules` of a
   repository leaves a package to a person.

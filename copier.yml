@@ -190,8 +190,8 @@ renovate_updates:
 renovate_automerge:
   type: str
   help: >-
-    New versions of the dependencies that merge by themselves once CI passes;
-    major versions, minor ones before 1.0 and releases of kit always wait for you
+    New versions that merge by themselves once CI passes, patches of kit too;
+    its other releases, major versions and minor ones before 1.0 wait for you
   default: none  # --defaults merges nothing in a project with a bot
   choices:
     None, a person merges everything: none

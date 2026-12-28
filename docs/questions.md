@@ -37,7 +37,7 @@ versions in this repository. With `meta`, it also does so in the repositories of
 - `renovate_updates`: `template` follows the releases of kit, `dependencies`
   those of the project.
 - `renovate_automerge`: the bot merges only once CI passes. `minor` includes the
-  patches and the weekly lock files.
+  patches and the weekly lock files. Both include the patches of kit.
 - `renovate_major`: `false` keeps each major version in the Dependency Dashboard
   until a tick there.
 

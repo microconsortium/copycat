@@ -88,7 +88,8 @@ There is no `CHANGELOG.md`: the notes are in the releases.
 ### Update of the root
 
 After every release, Renovate opens a separate merge request titled
-`chore: update the root from kit vX.Y.Z`, with fresh locks. The same by hand:
+`chore: update the root from kit vX.Y.Z`, with fresh locks. That of a patch
+merges by itself once the pipeline passes. The same by hand:
 
 ```bash
 mise x -- copier update --trust --defaults --conflict rej

@@ -191,7 +191,7 @@
       matchManagers: ["copier"],
       matchDepNames: ["/[/:]microconsortium/kit(\\.git)?$/"],
       minimumReleaseAge: null,
-      // A person reads every release of kit: it may bring a migration.
+      // A person reads a release of kit that may need manual work.
       automerge: false,
       dependencyDashboardApproval: false,
       // Last: an error of Copier on a fresh release ends the run. No
@@ -226,6 +226,16 @@
         installTools: { mise: {} },
       },
     },
+{%- if renovate_automerge != 'none' %}
+    {
+      // The answer renovate_automerge of Copier. No patch of kit breaks: before
+      // 1.0, a breaking release is a minor version.
+      matchManagers: ["copier"],
+      matchDepNames: ["/[/:]microconsortium/kit(\\.git)?$/"],
+      matchUpdateTypes: ["patch"],
+      automerge: true,
+    },
+{%- endif %}
 {%- endif %}
   ],
 }
