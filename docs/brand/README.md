@@ -25,7 +25,7 @@ the organization, it is "kit by microconsortium". The titles, alt text and metad
 | `png/apple-touch-icon.png` | iOS home screen, 180 px |
 | `png/icon-192.png`, `png/icon-512.png`, `png/icon-maskable-512.png` | Web app icons, the glass kitten on a plate |
 | `png/gitlab-avatar-192.png` | The project avatar on GitLab, the glass kitten |
-| `png/social-1280x640.png`, `png/og-1200x630.png` | Social and Open Graph cards, with the glass scene |
+| `png/social-1280x640.png`, `png/og-1200x630.png` | Social and Open Graph cards, with the kitten in tiles |
 | `png/kit-logo*.png`, `png/kit-mark*-512.png` | For places that take no SVG |
 
 The SVG favicon turns light in a dark browser theme. The banner has its own dark ground, the glass scene and the member
@@ -88,7 +88,9 @@ once. The curve is `ease-out`, with no overshoot. The reveal is the one staged m
 
 ## Banner and cards
 
-- **Ground**: `#0c0c0b`, the dark `bg` of the system, with no texture. The cast scene stands on the right.
+- **Ground**: `#0c0c0b`, the dark `bg` of the system, with no texture.
+- **Picture**: it stands on the right. The banner has the cast scene. The cards have the kitten in tiles, as on the
+  site.
 - **Member band**: five members in hard steps from left to right, never a smooth gradient. It runs along the foot alone.
 - **Command**: a bar with a radius of 20 px and no band under it.
 - **Titles of the cards**: Onest 450. The facts above them are in Onest too, with no capitals.
