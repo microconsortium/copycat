@@ -61,6 +61,29 @@ variable "SOURCE_DATE_EPOCH" {
   description = "Time of the commit, which makes the images reproducible"
 }
 
+# try() below hides a misspelled field or purpose, so this variable finds both.
+# Bake checks variables before it knows the functions. Never set it.
+variable "UNKNOWN" {
+  default = flatten([
+    for name, image in images : concat(
+      [for field in keys(image) : "${name}.${field}" if !contains([
+        "args", "context", "contexts", "description", "dockerfile",
+        "entitlements", "extra-hosts", "network", "no-cache-filter", "path",
+        "platforms", "purposes", "resources", "secret", "shm-size", "ssh",
+        "ulimits",
+      ], field)],
+      [for purpose in try(image.purposes, []) : "${name}.purposes.${purpose}"
+      if !contains(["dev", "test", "release", "export"], purpose)]
+    )
+  ])
+  description = "Misspelled fields and purposes of the images; always empty"
+
+  validation {
+    condition     = length(UNKNOWN) == 0
+    error_message = "images has unknown fields or purposes: ${join(", ", UNKNOWN)}."
+  }
+}
+
 function "ref" {
   params = [name, tag]
   result = "${REGISTRY == "" ? "" : "${REGISTRY}/"}${name}:${tag}"

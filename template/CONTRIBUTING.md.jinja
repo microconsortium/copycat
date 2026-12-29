@@ -607,7 +607,8 @@ repository, also for an image in a folder.
 These fields of an image go to Bake as they are: `context`, `contexts`,
 `dockerfile`, `args`, `secret`, `ssh`, `network`, `extra-hosts`,
 `entitlements`, `resources`, `shm-size`, `ulimits` and `no-cache-filter`.
-`platforms` holds for `release`, and `description` goes to the labels.
+`platforms` holds for `release`, and `description` goes to the labels. Any
+other field and an unknown purpose fail the build and `lint:bake`.
 
 - **More than fields**: a block of `docker-bake.hcl` with the name of a target,
   as `target "app-dev"`, merges with the one of kit. New targets and groups work
