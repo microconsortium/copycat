@@ -1,12 +1,12 @@
 #:schema https://mise.jdx.dev/schema/mise.json
-# Managed by kit: change it there. Lint tasks for the answer css of `languages`.
-# Bun and Node.js come from .mise.toml.
+# Managed by the template: change it there. Lint tasks for the answer css of
+# `languages`. Bun and Node.js come from .mise.toml.
 
 # Stylelint and its plugins come from package.json: a plugin loads only from the
 # project.
 
-# mise merges these files by name and the last one wins. A css.toml would come
-# before kit.toml and could not change its oxfmt tasks.
+# mise merges these files by name and the last one wins. Only a file after
+# base.toml can change its oxfmt tasks.
 
 # As in typescript.toml, for a project without it.
 [deps.bun]
@@ -23,14 +23,14 @@ run = [
   "bun install --frozen-lockfile --dry-run",
 ]
 
-# .stylelintrc.yml extends .config/stylelint/kit.yml. A framework adds its
+# .stylelintrc.yml extends .config/stylelint/base.yml. A framework adds its
 # files in vars.files; vars.sources has them already.
 [tasks."lint:stylelint"]
 description = "Lint CSS and SCSS with Stylelint"
 extends = "cached"
 vars.files = "'*.css' '*.scss'"
 vars.cmd = "bun run stylelint"
-vars.sources = "{**/*.{css,scss,astro,vue,svelte},**/.stylelintrc.yml,.config/stylelint/kit.yml,package.json,bun.lock}"
+vars.sources = "{**/*.{css,scss,astro,vue,svelte},**/.stylelintrc.yml,.config/stylelint/base.yml,package.json,bun.lock}"
 
 # What is left to fix by hand fails lint:stylelint, not this task.
 [tasks."fmt:stylelint"]
@@ -40,7 +40,7 @@ vars.files = "'*.css' '*.scss'"
 vars.cmd = "bun run stylelint --fix"
 run = "git ls-files -z -- {{ vars.files }} | xargs -0 -r {{ vars.cmd }} || true"
 
-# oxfmt of kit.toml takes the styles too.
+# oxfmt of base.toml takes the styles too.
 [tasks."lint:oxfmt"]
 description = "Lint the formatting of styles and JSON with oxfmt"
 vars.files = "'*.json' '*.css' '*.scss' '*.less' ':!:.mise/locks/' ':!:.config/mise/locks/'"

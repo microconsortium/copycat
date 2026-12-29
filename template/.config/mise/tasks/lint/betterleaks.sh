@@ -3,8 +3,8 @@
 #MISE tags=["offline"]
 #USAGE flag "--staged" help="Staged changes only"
 
-# Managed by kit: change it there. Never add -v: it sends the secrets it finds
-# to their providers.
+# Managed by the template: change it there. Never add -v: it sends the secrets
+# it finds to their providers.
 set -euo pipefail
 
 options=(--no-banner --redact --confidence low --config .betterleaks.toml)

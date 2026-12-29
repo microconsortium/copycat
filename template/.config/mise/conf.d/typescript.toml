@@ -1,8 +1,8 @@
 #:schema https://mise.jdx.dev/schema/mise.json
-# Managed by kit: change it there. Lint tools and tasks for TypeScript. Its
-# version is in package.json: the frameworks limit it.
+# Managed by the template: change it there. Lint tools and tasks for TypeScript.
+# Its version is in package.json: the frameworks limit it.
 
-# The list of kit.toml and npm. A project that sets its own list keeps npm.
+# The list of base.toml and npm. A project that sets its own list keeps npm.
 [settings]
 enable_backends = [
   "core",
@@ -16,7 +16,7 @@ enable_backends = [
 
 # Exact versions. The npm tools run on Node.js, outside node_modules.
 [tools]
-"aqua:oxc-project/oxc/oxlint" = "1.99.0"  # lint; oxfmt of kit.toml formats
+"aqua:oxc-project/oxc/oxlint" = "1.99.0"  # lint; oxfmt of base.toml formats
 "npm:tsrs" = "7.1.0"                      # the types for oxlint
 "npm:knip" = "6.58.0"                     # unused code and dependencies
 
@@ -36,14 +36,14 @@ run = [
   "bun install --frozen-lockfile --dry-run",
 ]
 
-# .oxlintrc.jsonc extends .config/oxlint/kit.jsonc. The path keeps oxlint from
+# .oxlintrc.jsonc extends .config/oxlint/base.jsonc. The path keeps oxlint from
 # a type checker of another version in node_modules.
 [tasks."lint:oxlint"]
 description = "Lint TypeScript and JavaScript with oxlint"
 extends = "cached"
 vars.files = "'*.js' '*.mjs' '*.cjs' '*.jsx' '*.ts' '*.mts' '*.cts' '*.tsx' '*.astro' '*.vue' '*.svelte'"
 vars.cmd = "oxlint --no-error-on-unmatched-pattern"
-vars.sources = "{**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,astro,vue,svelte},**/.oxlintrc.jsonc,.config/oxlint/kit.jsonc,**/tsconfig*.json,.config/typescript/kit.json,**/package.json,bun.lock}"
+vars.sources = "{**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,astro,vue,svelte},**/.oxlintrc.jsonc,.config/oxlint/base.jsonc,**/tsconfig*.json,.config/typescript/base.json,**/package.json,bun.lock}"
 run = '''
 export OXLINT_TSGOLINT_PATH="$(mise which tsrs-lint)"
 git ls-files -z -- {{ vars.files }} | xargs -0 -r {{ vars.cmd }}
@@ -62,7 +62,7 @@ export OXLINT_TSGOLINT_PATH="$(mise which tsrs-lint)"
 git ls-files -z -- {{ vars.files }} | xargs -0 -r {{ vars.cmd }} || true
 '''
 
-# oxfmt of kit.toml takes the code and the styles too.
+# oxfmt of base.toml takes the code and the styles too.
 [tasks."lint:oxfmt"]
 description = "Lint the formatting of code, styles and JSON with oxfmt"
 vars.files = "'*.js' '*.mjs' '*.cjs' '*.jsx' '*.ts' '*.mts' '*.cts' '*.tsx' '*.json' '*.jsonc' '*.css' '*.scss' '*.less' ':!:.mise/locks/' ':!:.config/mise/locks/'"

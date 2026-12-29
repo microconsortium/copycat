@@ -1,5 +1,5 @@
 ---
-# Managed by kit: change it there.
+# Managed by the template: change it there.
 # The types of CONTRIBUTING.md, in place of the list of Commitlint.Type. The
 # lookahead ignores case, so that `FIX:` is left to Commitlint.TypeCase.
 extends: existence

@@ -2,8 +2,8 @@
 #MISE description="Exclude root CLAUDE.md and AGENTS.md from cloned repos"
 #MISE hide=true
 
-# Managed by kit: change it there. Keep CLAUDE.md and AGENTS.md of this folder
-# out of its clones. Claude Code reads those of every parent folder.
+# Managed by the template: change it there. Keep CLAUDE.md and AGENTS.md of
+# this folder out of its clones. Claude Code reads those of parent folders.
 set -euo pipefail
 shopt -s nullglob
 

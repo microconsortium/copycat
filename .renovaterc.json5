@@ -1,5 +1,5 @@
 // The rules of Renovate for kit alone: the versions in template/. The bot and
-// its rules for every repository are in kit.json5.jinja of
+// its rules for every repository are in base.json5.jinja of
 // template/.config/renovate/.
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
@@ -41,8 +41,8 @@
       // The oldest mise that reads the config, and the mise of CI with it.
       customType: "regex",
       managerFilePatterns: [
-        "/^template/\\.config/mise/conf\\.d/kit\\.toml$/",
-        "/^template/\\.config/gitlab/kit\\.yml\\.jinja$/",
+        "/^template/\\.config/mise/conf\\.d/base\\.toml$/",
+        "/^template/\\.config/gitlab/base\\.yml\\.jinja$/",
         "/^\\.gitlab-ci\\.yml$/",
       ],
       matchStrings: [
@@ -59,7 +59,7 @@
       // The image of the bot. Docker Hub has the same one and, unlike ghcr.io,
       // the date of each tag, which the release age needs.
       customType: "regex",
-      managerFilePatterns: ["/^template/\\.config/gitlab/kit\\.yml\\.jinja$/", "/^\\.gitlab-ci\\.yml$/"],
+      managerFilePatterns: ["/^template/\\.config/gitlab/base\\.yml\\.jinja$/", "/^\\.gitlab-ci\\.yml$/"],
       matchStrings: [
         "ghcr\\.io/renovatebot/renovate:(?<currentValue>[\\d.]+)@(?<currentDigest>sha256:[a-f0-9]+)",
       ],
@@ -77,7 +77,7 @@
     {
       // Versions that the configs of the tools repeat.
       customType: "regex",
-      managerFilePatterns: ["/^template/\\.config/lefthook/kit\\.yml$/"],
+      managerFilePatterns: ["/^template/\\.config/lefthook/base\\.yml$/"],
       matchStrings: ["(?:^|\\n)min_version: (?<currentValue>\\S+)"],
       depNameTemplate: "aqua:evilmartians/lefthook",
       packageNameTemplate: "evilmartians/lefthook",
@@ -86,7 +86,7 @@
     },
     {
       customType: "regex",
-      managerFilePatterns: ["/^template/\\.config/betterleaks/kit\\.toml$/"],
+      managerFilePatterns: ["/^template/\\.config/betterleaks/base\\.toml$/"],
       matchStrings: ['minVersion = "(?<currentValue>[^"]+)"'],
       depNameTemplate: "github:betterleaks/betterleaks",
       packageNameTemplate: "betterleaks/betterleaks",
@@ -98,7 +98,7 @@
       managerFilePatterns: [
         "/^template/\\.oxfmtrc\\.json\\.jinja$/",
         "/^template/\\.oxlintrc\\.jsonc$/",
-        "/^template/\\.config/oxlint/kit\\.jsonc$/",
+        "/^template/\\.config/oxlint/base\\.jsonc$/",
       ],
       matchStrings: ["oxc-project/oxc/refs/tags/(?<depName>oxfmt|oxlint)_v(?<currentValue>[^/]+)/"],
       packageNameTemplate: "oxc-project/oxc",

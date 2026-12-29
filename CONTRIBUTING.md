@@ -398,20 +398,21 @@ one class ([ADR 0004](docs/adr/0004-manifest.md)):
 
 | Class | Who changes it | In kit |
 | --- | --- | --- |
-| [managed](docs/adr/0005-managed.md) | the template, on every update | a hash in `managed.sha256.jinja`, a line in `CODEOWNERS.jinja`, the header `Managed by kit: change it there` |
+| [managed](docs/adr/0005-managed.md) | the template, on every update | a hash in `managed.sha256.jinja`, a line in `CODEOWNERS.jinja`, the header `Managed by the template: change it there` |
 | [composite](docs/adr/0007-composite.md) | the template above the `Project` marker, the project below | `AGENTS.md`, `CONTRIBUTING.md`, `CODEOWNERS` |
 | [seed](docs/adr/0008-seed.md) | the project; the template creates it once | an `_exclude` entry for `_copier_operation == 'update'` |
-| [migrated](docs/adr/0009-migrated.md) | the project, and the template by migrations | the same entry: `.mise.toml`, `.typos.toml`, `.gitignore`, `.lefthook.yml` |
+| [migrated](docs/adr/0009-migrated.md) | the project, and the template by migrations | the same entry: `.mise.toml`, `.typos.toml`, `.gitignore`, `.gitlab-ci.yml` and the root configs that extend a `base.*` |
 | [reference](docs/adr/0006-reference.md) | an external artifact with its own versions | none yet |
 
 - **Hashes**: `mise run fmt:manifest` writes them. A path of only some answers
   stands under `{% if %}`, and `rendered()` hashes a file with an answer in it. The Vale rules with a
   `comment_*` or `markdown_*` answer have no hash: only `lint:template` checks them.
 - **Includes before markers**: when a tool can extend a config, the base is a
-  managed `.config/<tool>/kit.*` and the root config a seed. Template text next
-  to a marker can conflict with the part of the project.
+  managed `.config/<tool>/base.*` and the root config is migrated. Template text
+  next to a marker can conflict with the part of the project.
+- **Names**: no managed path holds the name of kit, so a new name changes no project.
 - **Locks**: kit ships none; `mise lock` writes them in the project.
-- **CI**: a project on GitLab gets the `lint` job, a managed `.config/gitlab/kit.yml`, and `.gitlab-ci.yml`, a seed that
+- **CI**: a project on GitLab gets the `lint` job, a managed `.config/gitlab/base.yml`, and `.gitlab-ci.yml`, which
   includes it. With `renovate`, the same file has the job of the bot. Other hosts get no CI config. What belongs to one
   git host comes only with its `git_host` answer.
 
@@ -424,8 +425,7 @@ one class ([ADR 0004](docs/adr/0004-manifest.md)):
 - uses only the Python standard library;
 - takes any state of the files and runs twice without harm: it adds what is
   missing, and where the content differs, it warns on stderr and passes;
-- changes `.mise.toml`, `.typos.toml`, `.gitignore` and `.lefthook.yml` line by
-  line, never as a whole;
+- changes a migrated file line by line, never as a whole;
 - lives until the next breaking release. That release deletes it, passes the
   newest deleted version to `required_stop.py` and names this stop in its
   `BREAKING CHANGE:` footer ([ADR 0010](docs/adr/0010-migration-lifetime.md)).
@@ -441,7 +441,7 @@ The lint here does not see what only a project gets, such as `.jinja` files:
 - **Pairs**: each `fmt:<tool>` has a `lint:<tool>` that fails on what it would
   change.
 - **Description**: `<Lint|Fix> <what> with <tool>`.
-- **Templates**: an offline lint extends `cached` of `kit.toml`, a fix extends
+- **Templates**: an offline lint extends `cached` of `base.toml`, a fix extends
   `tracked`. A lint has the tag `offline`, or a `timeout` when it needs the
   network.
 - **Hooks**: a job has the name of its tool. In `pre-commit` the jobs run at
@@ -460,12 +460,12 @@ details. Beyond them:
   their majors. New versions bring new findings: add `mise run fmt` and the
   fixes to its branch. `pyproject.toml` pins Copier and ryl a second time.
 - **Rules of Renovate**: those of every project are in
-  `template/.config/renovate/kit.json5.jinja`, by the
+  `template/.config/renovate/base.json5.jinja`, by the
   `renovate_*` answers; `renovate-config` of GitLab CI validates each render.
   Those of kit alone, for the versions in `template/`, are in
   `.renovaterc.json5`. The bot runs in the meta-repository, so a new rule for
   all works there after its update.
-- **Bumps by hand**: Renovate does not see the Python of Copier in `kit.toml`.
+- **Bumps by hand**: Renovate does not see the Python of Copier in `base.toml`.
 - **Python**: Ruff extends a managed base. ty, complexipy and tach read one
   file, a seed, so a change of their rules reaches only new projects. deptry
   reads only `pyproject.toml`, which holds no tool settings, and keeps its
@@ -484,7 +484,7 @@ details. Beyond them:
 - **Vale**: each rule of `Base/` has test cases, and `lint:vale` fails on a
   rule that fires in none. A new file type goes to the comment section of
   `.vale.ini` and to a view: without a view, Vale reads every line as prose.
-- **Text of kit**: a Markdown file with it goes to the section of the `Kit*`
+- **Text of kit**: a Markdown file with it goes to the section of the `Template*`
   rules, whose limits no answer changes.
 
 ### Merge requests

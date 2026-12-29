@@ -1,5 +1,5 @@
 #:schema https://mise.jdx.dev/schema/mise.json
-# Managed by kit: change it there.
+# Managed by the template: change it there.
 # Base tools, settings and tasks of mise; the project's go to .mise.toml.
 
 # After a change here, run `mise lock` and commit the lock files.
@@ -73,7 +73,7 @@ attestations_since = "1.2.0"
 [tools."pypi:copier"]
 version = "9.19.2"
 python = "3.13.18"
-minimum_release_age = "{{ vars.kit_release_age }}"  # of release-age.toml
+minimum_release_age = "{{ vars.base_release_age }}"  # of release-age.toml
 
 [settings]
 lockfile = true                                                                # versions and checksums go to the lock file
@@ -126,7 +126,7 @@ postinstall = [
 # skips it. A failed sync stops nothing: the next command tries again.
 [deps.vale]
 auto = true
-sources = [".vale.ini", ".config/mise/conf.d/kit.toml"]
+sources = [".vale.ini", ".config/mise/conf.d/base.toml"]
 outputs = [".vale/styles/.synced"]
 run = '''
 if vale --no-global sync > /dev/null; then
@@ -211,7 +211,7 @@ shell = "sh -o errexit -c"
 run = '''
 if command -v sha256sum > /dev/null; then sum=sha256sum; else sum="shasum -a 256"; fi
 $sum --check --quiet --strict .config/mise/managed.sha256 || {
-  echo "lint:managed: kit owns these files: change them there or run copier update" >&2
+  echo "lint:managed: the template owns these files: change them there or run copier update" >&2
   exit 1
 }
 '''

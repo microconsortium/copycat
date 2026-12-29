@@ -1,13 +1,13 @@
 # Who approves changes.
 
 # Base patterns of kit stay above the Project marker.
-# Add patterns of this project between # Project and # Managed by kit.
+# Add patterns of this project between # Project and # Managed by the template.
 
 # The last matching pattern wins.
 * {{ owner_team }}
 # Project
 
-# Managed by kit: requires template maintainer approval.
+# Managed by the template: requires template maintainer approval.
 /.agnix.toml @microconsortium
 {%- if has_claude %}
 /.claude/hooks/mise-env.sh @microconsortium
@@ -18,9 +18,9 @@
 /.config/bake/ @microconsortium
 {%- endif %}
 {%- if git_host == 'gitlab' %}
-/.config/gitlab/kit.yml @microconsortium
+/.config/gitlab/base.yml @microconsortium
 {%- endif %}
-/.config/lefthook/kit.yml @microconsortium
+/.config/lefthook/base.yml @microconsortium
 {%- if adr %}
 /.config/mise/conf.d/adrs.toml @microconsortium
 {%- endif %}
@@ -32,7 +32,7 @@
 {%- elif git_host == 'gitlab' %}
 /.config/mise/conf.d/gitlab.toml @microconsortium
 {%- endif %}
-/.config/mise/conf.d/kit.toml @microconsortium
+/.config/mise/conf.d/base.toml @microconsortium
 {%- if meta %}
 /.config/mise/conf.d/meta.toml @microconsortium
 {%- endif %}
@@ -64,17 +64,17 @@
 /.config/mise/tasks/repos/claude-excludes.sh @microconsortium
 {%- endif %}
 {%- if has_python %}
-/.config/ruff/kit.toml @microconsortium
+/.config/ruff/base.toml @microconsortium
 {%- endif %}
 {%- if has_typescript %}
-/.config/oxlint/kit.jsonc @microconsortium
-/.config/typescript/kit.json @microconsortium
+/.config/oxlint/base.jsonc @microconsortium
+/.config/typescript/base.json @microconsortium
 {%- endif %}
 {%- if has_css %}
-/.config/stylelint/kit.yml @microconsortium
+/.config/stylelint/base.yml @microconsortium
 {%- endif %}
 {%- if git_host == 'gitlab' and renovate %}
-/.config/renovate/kit.json5 @microconsortium
+/.config/renovate/base.json5 @microconsortium
 {%- endif %}
 /.ryl.toml @microconsortium
 /.editorconfig @microconsortium

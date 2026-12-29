@@ -32,7 +32,7 @@ renovate-render:
         shift
         mise x --no-deps -- copier copy --quiet --defaults --skip-tasks --vcs-ref HEAD \
           --data git_host=gitlab --data renovate=true "$@" . "$work/$name"
-        cp "$work/$name/.config/renovate/kit.json5" "renovate/$name.json5"
+        cp "$work/$name/.config/renovate/base.json5" "renovate/$name.json5"
       }
       render defaults
       render template --data 'renovate_updates=[template]'
@@ -44,7 +44,7 @@ renovate-render:
     paths: [renovate/]
   rules: &renovate-rules
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-      changes: [copier.yml, template/.config/renovate/kit.json5.jinja, .renovaterc.json5, .gitlab-ci.yml]
+      changes: [copier.yml, template/.config/renovate/base.json5.jinja, .renovaterc.json5, .gitlab-ci.yml]
 
 # The rules of the bot reach every project: a mistake in them shows here first.
 renovate-config:

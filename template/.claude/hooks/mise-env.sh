@@ -1,5 +1,5 @@
 #!/bin/sh
-# Managed by kit: change it there.
+# Managed by the template: change it there.
 # Expose mise tools and [env] to Claude Code non-interactive Bash commands.
 
 [ -n "${CLAUDE_ENV_FILE}" ] || exit 0

@@ -1,5 +1,5 @@
-// Managed by kit: change it there. The update bot and its rules for every
-// repository. A repository adds its own rules in .renovaterc.json5.
+// Managed by the template: change it there. The update bot and its rules for
+// every repository. A repository adds its own rules in .renovaterc.json5.
 {
   $schema: "https://docs.renovatebot.com/renovate-global-schema.json",
 
@@ -142,7 +142,7 @@
       // Only a release of kit changes these files. ignorePaths is too weak:
       // Renovate follows the include of .gitlab-ci.yml.
       matchFileNames: [
-        ".config/gitlab/kit.yml",
+        ".config/gitlab/base.yml",
         ".config/mise/conf.d/**",
         // It stays the same, but {% if not mono %}.config/mise/{% endif %}mise.lock gets the new patches.
         "!.config/mise/conf.d/python-version.toml",
@@ -194,17 +194,19 @@
       groupName: "bun",
     },
 {%- if 'template' in renovate_updates %}
+{%- for name in ['kit', 'copycat'] %}
     {
       // Renovate cannot read the short address of Copier.
       matchManagers: ["copier"],
-      matchDepNames: ["gl:microconsortium/kit"],
-      overridePackageName: "https://gitlab.com/microconsortium/kit.git",
+      matchDepNames: ["gl:microconsortium/{{ name }}"],
+      overridePackageName: "https://gitlab.com/microconsortium/{{ name }}.git",
     },
+{%- endfor %}
     {
       // A release of kit with fresh locks: mise lock needs uv for the PyPI
       // tools. Git tags have no date to wait for.
       matchManagers: ["copier"],
-      matchDepNames: ["/[/:]microconsortium/kit(\\.git)?$/"],
+      matchDepNames: ["/[/:]microconsortium/(kit|copycat)(\\.git)?$/"],
       minimumReleaseAge: null,
       // A person reads a release of kit that may need manual work.
       automerge: false,
@@ -217,7 +219,7 @@
       prHourlyLimit: 0,
       ignoreScripts: false, // --trust: Copier refuses the migrations without it
       separateMajorMinor: false,
-      branchTopic: "kit",
+      branchTopic: "template",
       semanticCommitType: "chore",
       semanticCommitScope: null,
       commitMessageAction: "update",
@@ -246,7 +248,7 @@
       // The answer renovate_automerge of Copier. No patch of kit breaks: before
       // 1.0, a breaking release is a minor version.
       matchManagers: ["copier"],
-      matchDepNames: ["/[/:]microconsortium/kit(\\.git)?$/"],
+      matchDepNames: ["/[/:]microconsortium/(kit|copycat)(\\.git)?$/"],
       matchUpdateTypes: ["patch"],
       automerge: true,
     },

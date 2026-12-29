@@ -2,11 +2,11 @@
 #MISE description="Lint .lefthook.yml: it keeps the base hooks of kit"
 #MISE tags=["offline"]
 
-# Managed by kit: change it there. lefthook merges a job of .lefthook.yml into
-# the base job of its name. It could switch that check off.
+# Managed by the template: change it there. A job of .lefthook.yml merges
+# into the base job of its name. It can switch that off.
 set -euo pipefail
 
-base=.config/lefthook/kit.yml
+base=.config/lefthook/base.yml
 config=.lefthook.yml
 work=$(mktemp -d)
 trap 'rm -rf "${work}"' EXIT

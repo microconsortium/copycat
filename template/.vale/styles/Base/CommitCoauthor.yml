@@ -1,5 +1,5 @@
 ---
-# Managed by kit: change it there.
+# Managed by the template: change it there.
 # No co-author trailers, also one glued to the body.
 extends: existence
 message: "No co-author trailers: '%s'."

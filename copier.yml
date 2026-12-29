@@ -45,7 +45,7 @@ _exclude:
   - "{% if git_host is not defined or git_host != 'github' %}/.github{% endif %}"
   - "{% if git_host is not defined or git_host != 'github' %}/.config/mise/conf.d/github.toml{% endif %}"
   # Without renovate, no rules of the bot; the same guard. The other jobs of
-  # .config/gitlab/kit.yml stay.
+  # .config/gitlab/base.yml stay.
   - "{% if renovate is not defined or not renovate or git_host != 'gitlab' %}/.config/renovate{% endif %}"
   # Only the files of the agents of the answer. The guard is the opposite: a
   # project from before the question has the files of every agent.
@@ -114,6 +114,9 @@ _exclude:
 _migrations:
   - when: "{{ _stage == 'before' }}"
     command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/required_stop.py v0.2.27"
+  - version: v0.4.0
+    when: "{{ _stage == 'after' }}"
+    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/neutral_base_names.py"
 
 # A new project gets its own git repository: the hooks and the lint need one.
 # Not inside another repository. Tasks need --trust; lint:template skips them.

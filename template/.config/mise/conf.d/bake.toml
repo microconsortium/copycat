@@ -1,5 +1,5 @@
 #:schema https://mise.jdx.dev/schema/mise.json
-# Managed by kit: change it there. Bake, which builds the images of
+# Managed by the template: change it there. Bake, which builds the images of
 # docker-bake.hcl.
 
 [tools]
@@ -14,7 +14,7 @@
 # The base of kit, the images of the project, then your own changes. git
 # ignores the last file.
 [env]
-BUILDX_BAKE_FILE = "{{ config_root }}/.config/bake/kit.hcl:{{ config_root }}/docker-bake.hcl{% if (config_root ~ '/docker-bake.override.hcl') is exists %}:{{ config_root }}/docker-bake.override.hcl{% endif %}"
+BUILDX_BAKE_FILE = "{{ config_root }}/.config/bake/base.hcl:{{ config_root }}/docker-bake.hcl{% if (config_root ~ '/docker-bake.override.hcl') is exists %}:{{ config_root }}/docker-bake.override.hcl{% endif %}"
 
 [doctor.checks.docker]
 description = "Docker runs, which builds the images"
@@ -39,8 +39,8 @@ flag "--print" help="Show the build and run nothing"
 [tasks."lint:bake"]
 description = "Lint docker-bake.hcl with Bake"
 extends = "cached"
-vars = { sources = "{docker-bake.hcl,.config/bake/kit.hcl}" }
-env = { BUILDX_BAKE_FILE = "{{ config_root }}/.config/bake/kit.hcl:{{ config_root }}/docker-bake.hcl" }
+vars = { sources = "{docker-bake.hcl,.config/bake/base.hcl}" }
+env = { BUILDX_BAKE_FILE = "{{ config_root }}/.config/bake/base.hcl:{{ config_root }}/docker-bake.hcl" }
 shell = "sh -o errexit -c"
 run = '''
 targets=$(docker-cli-plugin-docker-buildx bake --progress=quiet --list=type=targets,format=json)

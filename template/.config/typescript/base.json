@@ -1,5 +1,5 @@
-// Managed by kit: change it there. Base options of TypeScript: every strict
-// check. tsconfig.json of the project extends this file.
+// Managed by the template: change it there. Base options of TypeScript: every
+// strict check. tsconfig.json of the project extends this file.
 {
   "$schema": "https://www.schemastore.org/tsconfig.json",
   "compilerOptions": {

@@ -33,7 +33,7 @@ a project may change, so the tools cannot disagree:
 | line length | `.editorconfig`, Ruff, rumdl, ryl, tombi, oxfmt | `line_length` |
 | comment limits | the Vale rules, `AGENTS.md`, `CONTRIBUTING.md` | `comment_*` |
 | Markdown limits | the Vale rules, `CONTRIBUTING.md` | `markdown_*` |
-| age of a new release | `release-age.toml` of mise, `uv.toml`, `bunfig.toml`, `kit.json5` of Renovate | `release_age_hours` |
+| age of a new release | `release-age.toml` of mise, `uv.toml`, `bunfig.toml`, `base.json5` of Renovate | `release_age_hours` |
 | Python version | `python-version.toml` of mise, `pyproject.toml`; from there Ruff, ty and uv | `python_version` |
 | indent of 2 spaces | `.editorconfig`, ryl, yamlfmt, tombi, oxfmt, shfmt | kit, fixed |
 | double quotes | ryl, tombi, Ruff, oxfmt | kit, fixed |

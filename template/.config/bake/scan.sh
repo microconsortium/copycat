@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Managed by kit: change it there. `mise run bake scan` builds the release
-# images as <image>:scan. Trivy scans them.
+# Managed by the template: change it there. `mise run bake scan` builds the
+# release images as <image>:scan. Trivy scans them.
 set -euo pipefail
 
 buildx=docker-cli-plugin-docker-buildx

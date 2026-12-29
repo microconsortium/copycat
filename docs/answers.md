@@ -76,7 +76,7 @@ It also needs `meta=false`: a repository is one or the other.
 
 `renovate=true` needs two steps by hand:
 
-1. Add `.config/gitlab/kit.yml` to the `include` of your `.gitlab-ci.yml`.
+1. Add `.config/gitlab/base.yml` to the `include` of your `.gitlab-ci.yml`.
 2. Create the accounts and the schedule of `Update bot` in `CONTRIBUTING.md` of
    the project.
 

@@ -1,5 +1,5 @@
 ---
-# Managed by kit: change it there.
+# Managed by the template: change it there.
 # Only what no one writes by hand: citation marks and a model's own name.
 extends: existence
 message: "Remove '%s': a chatbot left it behind."

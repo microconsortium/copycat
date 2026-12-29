@@ -1,6 +1,6 @@
 #:schema https://mise.jdx.dev/schema/mise.json
-# Managed by kit: change it there. Python of the `languages` answer: the
-# lint tools and their tasks. uv comes from kit.toml, Python from
+# Managed by the template: change it there. Python of the `languages` answer:
+# the lint tools and their tasks. uv comes from base.toml, Python from
 # python-version.toml.
 
 # Exact versions.
@@ -12,12 +12,12 @@
 [tools."pypi:complexipy"]  # cognitive complexity of functions
 version = "9.0.0"
 python = "3.13.18"
-minimum_release_age = "{{ vars.kit_release_age }}"
+minimum_release_age = "{{ vars.base_release_age }}"
 
 [tools."pypi:tach"]  # module boundaries
 version = "0.35.3"
 python = "3.13.18"
-minimum_release_age = "{{ vars.kit_release_age }}"
+minimum_release_age = "{{ vars.base_release_age }}"
 
 # For mise run, mise x and a shell with mise. No __pycache__, output line by
 # line, no uv warning about a cache on another disk.
@@ -29,13 +29,13 @@ UV_LINK_MODE = "copy"
 UV_PYTHON_DOWNLOADS = "never"
 UV_PYTHON_PREFERENCE = "only-system"
 
-# .ruff.toml extends .config/ruff/kit.toml; requires-python of pyproject.toml
+# .ruff.toml extends .config/ruff/base.toml; requires-python of pyproject.toml
 # sets the target version of Ruff and ty.
 [tasks."lint:ruff"]
 description = "Lint Python and its formatting with Ruff"
 extends = "cached"
 vars.files = "'*.py' '*.pyi'"
-vars.sources = "{**/*.py,**/*.pyi,**/.ruff.toml,**/ruff.toml,**/pyproject.toml,.config/ruff/kit.toml}"
+vars.sources = "{**/*.py,**/*.pyi,**/.ruff.toml,**/ruff.toml,**/pyproject.toml,.config/ruff/base.toml}"
 run = [
   "git ls-files -z -- {{ vars.files }} | xargs -0 -r ruff check",
   "git ls-files -z -- {{ vars.files }} | xargs -0 -r ruff format --check",
@@ -82,7 +82,7 @@ description = "Lint the Python dependencies against the imports with deptry"
 extends = "cached"
 vars.files = "pyproject.toml"
 vars.sources = "{**/*.py,**/pyproject.toml,uv.lock}"
-vars.cmd = "uv run --locked --all-packages --exclude-newer-package deptry={{ vars.kit_release_age }} --with deptry==0.25.1 deptry ."
+vars.cmd = "uv run --locked --all-packages --exclude-newer-package deptry={{ vars.base_release_age }} --with deptry==0.25.1 deptry ."
 # A POSIX shell: cmd, the Windows default, cannot run the quotes.
 shell = "sh -o errexit -c"
 run = '''
