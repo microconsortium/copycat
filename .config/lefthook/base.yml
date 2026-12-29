@@ -1,5 +1,5 @@
 ---
-# Managed by kit: change it there. Base git hooks of lefthook.
+# Managed by the template: change it there. Base git hooks of lefthook.
 # Project jobs go to .lefthook.yml, local overrides to .lefthook-local.yml.
 min_version: 2.3.3
 # A hook fails instead of passing silently when lefthook is missing.
@@ -76,8 +76,40 @@ pre-commit:
       run: mise run --no-deps lint:adrs
       skip:
         - run: test ! -f adrs.toml
+    # The images of the bake answer, skipped without it: every target of
+    # docker-bake.hcl resolves.
+    - name: bake
+      glob: [docker-bake.hcl, .config/bake/*.hcl]
+      run: mise run --no-deps lint:bake
+      skip:
+        - run: test ! -f .config/mise/conf.d/bake.toml
+    # The layout of HCL.
+    - name: hcledit
+      glob: "*.hcl"
+      run: mise run --no-deps lint:hcledit
+      skip:
+        - run: test ! -f .config/mise/conf.d/bake.toml
+    # The rules of hadolint and dockerfmt: lint:hadolint runs lint:dockerfmt
+    # first.
+    - name: hadolint
+      glob: ["*Dockerfile", .hadolint.yaml]
+      run: mise run --no-deps lint:hadolint
+      skip:
+        - run: test ! -f .config/mise/conf.d/bake.toml
+    # The rules that hadolint lacks.
+    - name: droast
+      glob: ["*Dockerfile", "*droast.toml"]
+      run: mise run --no-deps lint:droast
+      skip:
+        - run: test ! -f .config/mise/conf.d/bake.toml
+    # Every base image has a digest.
+    - name: dockerfile-pin
+      glob: ["*Dockerfile", .dockerfile-pin.yaml]
+      run: mise run --no-deps lint:dockerfile-pin
+      skip:
+        - run: test ! -f .config/mise/conf.d/bake.toml
     # Python of the languages answer, skipped without it. The rules of
-    # .config/ruff/kit.toml, which .ruff.toml extends.
+    # .config/ruff/base.toml, which .ruff.toml extends.
     - name: ruff
       glob: ["*.{py,pyi}", "*ruff.toml", "*pyproject.toml", .config/ruff/*.toml]
       run: mise run --no-deps lint:ruff
@@ -118,7 +150,7 @@ pre-commit:
       skip:
         - run: test ! -f .config/mise/conf.d/python.toml
     # TypeScript of the languages answer, skipped without it. The rules of
-    # .config/oxlint/kit.jsonc, which .oxlintrc.jsonc extends.
+    # .config/oxlint/base.jsonc, which .oxlintrc.jsonc extends.
     - name: oxlint
       glob:
         - "*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,astro,vue,svelte}"
@@ -153,7 +185,7 @@ pre-commit:
             test ! -f .config/mise/conf.d/typescript.toml
             && test ! -f .config/mise/conf.d/scss.toml
     # CSS and SCSS of the languages answer, skipped without them. The rules of
-    # .config/stylelint/kit.yml, which .stylelintrc.yml extends.
+    # .config/stylelint/base.yml, which .stylelintrc.yml extends.
     - name: stylelint
       glob:
         - "*.{css,scss,astro,vue,svelte}"
@@ -216,7 +248,7 @@ pre-push:
     # {files} keeps lefthook from skipping a push that changes no file.
     - name: commits
       use_stdin: true
-      files: echo .config/lefthook/kit.yml
+      files: echo .config/lefthook/base.yml
       run: >-
         : {files};
         awk '$2 !~ /^0+$/ { print $2 }' | xargs -r mise run lint:commits

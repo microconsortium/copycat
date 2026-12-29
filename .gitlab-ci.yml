@@ -4,7 +4,7 @@
 stages: [prepare, test, release]
 
 include:
-  - local: .config/gitlab/kit.yml
+  - local: .config/gitlab/base.yml
 
 variables:
   GIT_DEPTH: "0"  # a full clone: git-cliff reads the whole history and the tags

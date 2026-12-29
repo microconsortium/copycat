@@ -7,7 +7,7 @@ names of the `[env]` variables, and says what is missing. It only reads and
 never shows a value. What mise does here needs no other version manager,
 `.envrc` or Makefile.
 
-`mise` pins the base tools in `.config/mise/conf.d/kit.toml`; a project
+`mise` pins the base tools in `.config/mise/conf.d/base.toml`; a project
 configures its own in `.mise.toml`. First-time setup is `mise install`: it
 installs the tools, the Vale packages and the git hooks;
 `mise doctor project` checks them and names the command for what is amiss. In

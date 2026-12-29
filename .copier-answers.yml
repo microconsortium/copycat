@@ -1,5 +1,5 @@
 # Changed only by copier update.
-_commit: v0.3.6
+_commit: v0.4.0
 _src_path: git@gitlab.com:microconsortium/kit.git
 adr: true
 agents:
@@ -7,6 +7,7 @@ agents:
 - codex
 - opencode
 - antigravity
+bake: false
 comment_block_lines: 15
 comment_lines: 4
 comment_sentence_words: 20

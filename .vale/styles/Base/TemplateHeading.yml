@@ -1,5 +1,5 @@
 ---
-# Managed by kit: change it there.
+# Managed by the template: change it there.
 # For the files with text of kit, such as AGENTS.md: a fixed limit.
 extends: existence
 message: "Heading over 60 characters: shorten it."
@@ -12,8 +12,8 @@ tests:
   - name: a long heading fires
     input: |
       # This heading keeps going with words until it is past sixty chars
-    contains: Base.KitHeading
+    contains: Base.TemplateHeading
   - name: a short heading is clean
     input: |
       # A short heading
-    absent: Base.KitHeading
+    absent: Base.TemplateHeading

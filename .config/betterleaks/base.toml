@@ -1,4 +1,4 @@
-# Managed by kit: change it there. Base secret rules of betterleaks.
+# Managed by the template: change it there. Base secret rules of betterleaks.
 # Project allowlists and custom rules go to .betterleaks.toml.
 
 title = "kit betterleaks config"

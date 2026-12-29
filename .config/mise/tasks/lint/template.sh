@@ -2,7 +2,7 @@
 #MISE description="Lint managed files against the pinned template with Copier"
 #MISE timeout="5m"
 
-# Managed by kit: change it there. Renders the template version of
+# Managed by the template: change it there. Renders the template version of
 # .copier-answers.yml and diffs the managed files of this project.
 set -euo pipefail
 

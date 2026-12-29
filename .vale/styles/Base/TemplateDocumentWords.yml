@@ -1,5 +1,5 @@
 ---
-# Managed by kit: change it there.
+# Managed by the template: change it there.
 # For the files with text of kit, such as AGENTS.md: a fixed limit.
 extends: metric
 message: "Document of %s words: keep it to 5000 or split it."
@@ -260,8 +260,8 @@ tests:
       word word word word word word word word word word word word word word word word word word word word
       word word word word word word word word word word word word word word word word word word word word
       word word word word word word word word word word word word word word word word word word word word
-    contains: Base.KitDocumentWords
+    contains: Base.TemplateDocumentWords
   - name: a short document is clean
     input: |
       A short document.
-    absent: Base.KitDocumentWords
+    absent: Base.TemplateDocumentWords

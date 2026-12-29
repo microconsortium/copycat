@@ -1,22 +1,22 @@
 # Who approves changes.
 
 # Base patterns of kit stay above the Project marker.
-# Add patterns of this project between # Project and # Managed by kit.
+# Add patterns of this project between # Project and # Managed by the template.
 
 # The last matching pattern wins.
 * @microconsortium
 # Project
 
-# Managed by kit: requires template maintainer approval.
+# Managed by the template: requires template maintainer approval.
 /.agnix.toml @microconsortium
 /.claude/hooks/mise-env.sh @microconsortium
 /.claude/settings.json @microconsortium
 /.config/agents/forbidden @microconsortium
-/.config/gitlab/kit.yml @microconsortium
-/.config/lefthook/kit.yml @microconsortium
+/.config/gitlab/base.yml @microconsortium
+/.config/lefthook/base.yml @microconsortium
 /.config/mise/conf.d/adrs.toml @microconsortium
 /.config/mise/conf.d/gitlab.toml @microconsortium
-/.config/mise/conf.d/kit.toml @microconsortium
+/.config/mise/conf.d/base.toml @microconsortium
 /.config/mise/conf.d/release-age.toml @microconsortium
 /.config/mise/conf.d/skills-claude.toml @microconsortium
 /.config/mise/managed.sha256 @microconsortium

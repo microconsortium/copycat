@@ -1,4 +1,4 @@
-# Tools and tasks of this project, merged over conf.d/kit.toml.
+# Tools and tasks of this project, merged over conf.d/base.toml.
 # After a change, run `mise lock` and commit mise.lock too.
 [tools]
 "core:python" = "3.13"             # runs ryl; Copier has its own

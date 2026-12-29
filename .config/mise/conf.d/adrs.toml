@@ -1,4 +1,4 @@
-# Managed by kit: change it there. ADR tool and tasks.
+# Managed by the template: change it there. ADR tool and tasks.
 [tools]
 "github:joshrotenberg/adrs" = "0.15.0"  # creates, manages and lints ADRs
 

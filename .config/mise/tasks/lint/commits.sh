@@ -2,8 +2,8 @@
 #MISE description="Lint the messages of unpushed commits with Vale and typos"
 #MISE tags=["offline"]
 
-# Managed by kit: change it there. A rebase skips the commit-msg hook, so the
-# push checks the messages again.
+# Managed by the template: change it there. A rebase skips the commit-msg hook,
+# so the push checks the messages again.
 
 # Arguments: the commits to push, HEAD by default.
 set -euo pipefail

@@ -38,7 +38,7 @@ before these rules, push once with `LEFTHOOK_EXCLUDE=commits`.
 ## Setup
 
 [mise](https://mise.jdx.dev) pins the base tools in
-`.config/mise/conf.d/kit.toml`, which comes from the template, and installs
+`.config/mise/conf.d/base.toml`, which comes from the template, and installs
 them only from `.config/mise/mise.lock`. Project tools and tasks go to
 `.mise.toml`. In a new project, and after a change to either config, `mise lock`
 writes the locks. `mise install` installs the tools, the Vale packages and
@@ -77,7 +77,7 @@ Your own settings of mise go to `mise.local.toml`. git ignores every local
 config of mise, `*.local.toml`, such as `.config/mise/config.local.toml`.
 
 Tasks do not see the tools of your global config, by `project_tools_only` of
-`kit.toml`. A tool that a task needs goes to `[tools]` of `.mise.toml`, or only
+`base.toml`. A tool that a task needs goes to `[tools]` of `.mise.toml`, or only
 for you to `mise.local.toml`.
 
 `mise lsp` is a language server for the mise configs and no other TOML file.
@@ -87,18 +87,18 @@ tombi: `mise lsp` formats in the style of `mise fmt`, which differs from tombi
 and reorders keys.
 
 mise installs tools only through the backends in `enable_backends` of
-`kit.toml`. A project that needs another backend, such as `npm`, sets the
+`base.toml`. A project that needs another backend, such as `npm`, sets the
 whole list in `[settings]` of `.mise.toml`: its list replaces the base one.
 
 mise checks every download against the checksum in the lock. When the release
 of a tool, such as uv or rumdl, has attestations, mise checks them on every
-download too: `locked_verify_provenance` in `kit.toml`. Without it, mise
+download too: `locked_verify_provenance` in `base.toml`. Without it, mise
 trusts a lock entry that records them, and an edited lock could swap the tool.
 A tool without attestations has only its checksum: in a lock diff, check where
 its URL points.
 
 `mise run` and `mise x` download the Vale packages again when `.vale.ini` or
-`kit.toml` change: the `[deps]` provider `vale` of `kit.toml`, which
+`base.toml` change: the `[deps]` provider `vale` of `base.toml`, which
 `mise deps --list` shows. It runs in CI too; a job that does not need it passes
 `--no-deps`. A failed `vale sync` stops nothing, and the next mise command
 tries again.
@@ -154,7 +154,7 @@ git runs a hook with the `PATH` of its caller, such as an editor or an agent of
 another folder. So `lefthook: mise exec -- lefthook` in `.lefthook.yml` picks
 the lefthook of this checkout. lefthook reads this key from no extended file.
 
-lefthook merges `.config/lefthook/kit.yml` over `.lefthook.yml`, field by
+lefthook merges `.config/lefthook/base.yml` over `.lefthook.yml`, field by
 field. A job of `.lefthook.yml` named like a base job can add fields, such as
 `skip` or `exclude`, but the `glob` and `run` of the base win. Only
 `.lefthook-local.yml` overrides both. So the glob of a base job takes every
@@ -226,7 +226,7 @@ once; `mise run fmt` then rewraps the files, and long lines of YAML are by hand.
   `[skills]` of `.mise.toml`, on an entry with another path and on `[skills]`
   in another config.
 - **Git hooks**: lefthook merges a job of `.lefthook.yml` into the base job
-  of `.config/lefthook/kit.yml` with its name. `lint:lefthook` fails on such a
+  of `.config/lefthook/base.yml` with its name. `lint:lefthook` fails on such a
   job, on a setting that changes a base hook and without the key that runs the
   lefthook of mise; changes for one machine go to `.lefthook-local.yml`.
 - **Commit messages**: `lint:commits` checks the messages of the commits that
@@ -264,7 +264,7 @@ outputs = []
 ```
 
 A lint task of the project that needs no network takes `tags = ["offline"]`;
-one that extends the `cached` template of `kit.toml` has the tag already.
+one that extends the `cached` template of `base.toml` has the tag already.
 
 ### Comments
 
@@ -318,7 +318,7 @@ grammars of this Vale version from its release.
 
 ## Template updates
 
-The `lint` job of `.config/gitlab/kit.yml` runs `mise run -c lint` in every
+The `lint` job of `.config/gitlab/base.yml` runs `mise run -c lint` in every
 merge request. `.gitlab-ci.yml` includes it and belongs to the project.
 
 Copier generates this project. Only `copier update` changes
@@ -338,7 +338,7 @@ tracked or staged `.rej` files and conflict markers.
 
 `AGENTS.md` and this file end with a part of the project, under the comment of
 the `Project` heading. `CODEOWNERS` has the same rule between `# Project` and
-`# Managed by kit`.
+`# Managed by the template`.
 Project mise settings go to `.mise.toml`, lefthook jobs to `.lefthook.yml`,
 commit message rules to `.vale/styles/Project/`, and Vale words to the
 Project vocabulary. `README.md`, `DEVELOPMENT.md`,

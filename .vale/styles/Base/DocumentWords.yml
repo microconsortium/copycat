@@ -1,5 +1,5 @@
 ---
-# Managed by kit: change it there.
+# Managed by the template: change it there.
 # The limit is the answer markdown_document_words of Copier.
 extends: metric
 message: "Document of %s words: keep it to 800 or split it."

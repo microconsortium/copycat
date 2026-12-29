@@ -2,8 +2,8 @@
 #MISE description="Lint the tasks and config keys of mise with mise"
 #MISE tags=["offline"]
 
-# Managed by kit: change it there. Lint the tasks and config keys of mise of
-# this repository. Warnings fail too, as in every lint task.
+# Managed by the template: change it there. Lint the tasks and config keys of
+# mise in this repository. Warnings fail, as in every lint task.
 set -euo pipefail
 
 work=$(mktemp -d)
@@ -124,7 +124,7 @@ while IFS= read -r dir; do
   lint_configs "${dir}"
 done < "${work}/projects"
 
-# The policy of kit.toml holds only for the root. A project without its own
+# The policy of base.toml holds only for the root. A project without its own
 # writes a new version to mise.lock when a task runs.
 while IFS= read -r path; do
   value tools "${path}"
