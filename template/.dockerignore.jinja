@@ -1,0 +1,29 @@
+# What the builds do not see. The project owns this file.
+.git
+# Secrets go in by `secret` of docker-bake.hcl.
+**/.env*
+!**/.env.example
+**/*.key
+**/*.pem
+**/id_ed25519
+**/id_rsa
+# The configs of the tools and the agents.
+.agents
+.claude
+.codex
+.config
+{%- if has_typescript %}
+# The base of tsconfig.json.
+!.config/typescript
+{%- endif %}
+.mise
+.vale
+# What the builds make anew.
+**/.venv
+**/__pycache__
+**/node_modules
+**/dist
+# Files that change no image.
+docs
+**/Dockerfile
+docker-bake*.hcl

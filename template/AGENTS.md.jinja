@@ -164,6 +164,30 @@ file and run `lint` and `fmt` of the projects too.
 `locked = true` in `[tool_config]`: the policy of the root does not reach it,
 and a task would write a new version to `mise.lock`.
 {%- endif %}
+{%- if bake %}
+
+## Images
+
+Docker Bake builds the images. `docker-bake.hcl` lists them, and
+`.config/bake/kit.hcl` gives each one a target for every purpose, such as
+`<image>-dev`. A purpose has the name of its stage in the `Dockerfile`.
+
+- `mise run bake` builds the images for local work, `mise run bake dev <image>`
+  only one of them;
+- `mise run bake test` runs the tests in a build and leaves no image;
+- `mise run bake release` builds what goes to a registry; `--push` sends it:
+  only when the user asks;
+- `mise run bake check` checks the Dockerfiles, `mise run bake list` shows the
+  targets and the variables;
+- `mise run bake scan` builds the release images and scans them with Trivy for
+  vulnerabilities, secrets and unsafe settings.
+
+The policy of kit allows a base image only with a digest, as in
+`alpine:3.25@sha256:…`. `mise run fmt:dockerfile-pin` adds it to a Dockerfile.
+Keep `.config/bake/policy.rego` as it is. Pass a secret with the field `secret`
+of the image, not through `ARG`, `ENV` or a layer. The fields of an image:
+[CONTRIBUTING.md](CONTRIBUTING.md#images).
+{%- endif %}
 {%- if git_host == 'gitlab' %}
 
 ## GitLab

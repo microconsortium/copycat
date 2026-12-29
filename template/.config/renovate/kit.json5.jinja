@@ -95,6 +95,21 @@
     "**/.mise/locks/**",
     "**/.config/mise/locks/**",
   ],
+{%- if bake and 'dependencies' in renovate_updates %}
+  customManagers: [
+    {
+      // The images of Bake. Renovate reads those of a Dockerfile itself.
+      customType: "regex",
+      managerFilePatterns: ["/(^|/)docker-bake\\.hcl$/"],
+      matchStrings: [
+        'docker-image://(?<depName>[^:@"\\s]+)(?::(?<currentValue>[^@"\\s]+))?(?:@(?<currentDigest>sha256:[a-f0-9]+))?',
+      ],
+      datasourceTemplate: "docker",
+      // Without newDigest here, it would never add the first digest.
+      autoReplaceStringTemplate: "{% raw %}docker-image://{{{depName}}}{{#if newValue}}:{{{newValue}}}{{/if}}{{#if newDigest}}@{{{newDigest}}}{{/if}}{% endraw %}",
+    },
+  ],
+{%- endif %}
   packageRules: [
 {%- if renovate_automerge != 'none' %}
     {

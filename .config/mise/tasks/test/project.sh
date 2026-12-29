@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #MISE description="Create a project from the template and lint it"
 #USAGE arg "[layout]" default="meta" {
-#USAGE   choices "meta" "mono"
+#USAGE   choices "meta" "mono" "bake"
 #USAGE }
 
 # A task of kit only: lint reads the template, this runs its hooks and tasks.
@@ -28,9 +28,14 @@ project=${work}/project
 git clone --quiet . "${work}/kit"
 git -C "${work}/kit" tag v99.0.0
 
+# A Dockerfile comes with its commands only for one language.
+languages='[python,typescript,css]'
+if [[ ${layout} == bake ]]; then languages='[typescript]'; fi
+bake=true
+if [[ ${layout} == meta ]]; then bake=false; fi
 copier copy --quiet --defaults --trust \
   --data "${layout}=true" --data adr=true --data git_host=gitlab \
-  --data renovate=true --data 'languages=[python,typescript,css]' \
+  --data renovate=true --data "bake=${bake}" --data "languages=${languages}" \
   "${work}/kit" "${project}"
 # Only what differs from the locks of kit is resolved anew. A monorepo keeps
 # one lock in its root, where the graphs have another path.
@@ -164,6 +169,15 @@ FILE
   jq '.dependencies = { "@acme/ui": "workspace:*" }' apps/web/package.json > web.json
   mv web.json apps/web/package.json
 
+  # Two images: only one of them has the library acme-lib.
+  echo "FROM scratch AS dev" | tee packages/api/Dockerfile > apps/web/Dockerfile
+  cat > docker-bake.hcl << 'FILE'
+images = {
+  api = { path = "packages/api", purposes = ["dev"] }
+  web = { path = "apps/web", purposes = ["dev"] }
+}
+FILE
+
   cat > packages/deploy/.mise.toml << 'FILE'
 [tools]
 "aqua:jqlang/jq" = "1.7.1"
@@ -181,7 +195,7 @@ if [[ ${layout} == mono ]]; then projects; else sources src; fi
 # The steps of README.md for a new project.
 mise lock
 if [[ ${layout} == mono ]]; then mise install --monorepo; else mise install; fi
-mise x -- uv lock
+if [[ -f pyproject.toml ]]; then mise x -- uv lock; fi
 mise x -- bun install
 git config user.name kit
 git config user.email kit@localhost
@@ -204,6 +218,11 @@ if [[ ${layout} == mono ]]; then
   affected=$(mise run --affected --affected-uncommitted --affected-json test | jq -r '[.tasks[].name] | sort | join(" ")')
   if [[ ${affected} != "//packages/api:test //packages/lib:test" ]]; then
     echo "test:project: a change of packages/lib affects: ${affected}" >&2
+    exit 1
+  fi
+  images=$(MISE_AFFECTED_UNCOMMITTED=1 mise run --output interleave bake dev --affected --print | jq -r '.target | keys | map(select(endswith("-dev"))) | join(" ")')
+  if [[ ${images} != api-dev ]]; then
+    echo "test:project: a change of packages/lib affects the images: ${images}" >&2
     exit 1
   fi
 fi

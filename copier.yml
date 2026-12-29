@@ -30,6 +30,13 @@ _exclude:
   - "{% if meta is not defined or not meta %}/.config/mise/tasks/repos/claude-excludes.sh{% endif %}"
   # Without mono, no config of the projects; the same guard.
   - "{% if mono is not defined or not mono %}/.config/mise/conf.d/workspace.toml{% endif %}"
+  # Without bake, no targets and task of Bake; the same guard.
+  - "{% if bake is not defined or not bake %}/.config/bake{% endif %}"
+  - "{% if bake is not defined or not bake %}/.config/mise/conf.d/bake.toml{% endif %}"
+  - "{% if bake is not defined or not bake %}/docker-bake.hcl{% endif %}"
+  - "{% if bake is not defined or not bake %}/.dockerignore{% endif %}"
+  # A monorepo has a Dockerfile in each project instead.
+  - "{% if bake is not defined or not bake or mono %}/Dockerfile{% endif %}"
   # Only the files of the git host of the answer; the same guard.
   - "{% if git_host is not defined or git_host != 'gitlab' %}/.gitlab{% endif %}"
   - "{% if git_host is not defined or git_host != 'gitlab' %}/.gitlab-ci.yml{% endif %}"
@@ -80,6 +87,9 @@ _exclude:
   - "{% if _copier_operation == 'update' %}/.mcp.json{% endif %}"
   - "{% if _copier_operation == 'update' %}/.mise.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.yamllint.yml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.dockerignore{% endif %}"
+  - "{% if _copier_operation == 'update' %}/Dockerfile{% endif %}"
+  - "{% if _copier_operation == 'update' %}/docker-bake.hcl{% endif %}"
   - "{% if _copier_operation == 'update' %}/opencode.json{% endif %}"
   - "{% if _copier_operation == 'update' %}/.vale/styles/config/vocabularies/Project/accept.txt{% endif %}"
   - "{% if _copier_operation == 'update' %}/README.md{% endif %}"
@@ -170,6 +180,15 @@ mono:
   # take the locks out of the clones of a meta-repository.
   when: "{{ not meta }}"
   validator: "{% if mono and meta %}A meta-repository cannot be a monorepo: a clone in repos/ can{% endif %}"
+bake:
+  type: bool
+  help: >-
+    Container images with Docker Bake: docker-bake.hcl lists them, and
+    `mise run bake` builds each for development, tests and release
+  default: false  # --defaults adds no images to an existing project
+  # A clone in repos/ builds its own images.
+  when: "{{ not meta }}"
+  validator: "{% if bake and meta %}A meta-repository builds no images: a clone in repos/ can{% endif %}"
 git_host:
   type: str
   help: >-

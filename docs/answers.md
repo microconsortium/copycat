@@ -20,6 +20,7 @@ answers need one:
 
 - `adr=true`;
 - `mono=true`;
+- `bake=true`, for `docker-bake.hcl`;
 - `git_host=gitlab`, for `.gitlab-ci.yml`;
 - an agent that you add to `agents`;
 - a language that you add to `languages`.

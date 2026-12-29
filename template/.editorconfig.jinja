@@ -20,6 +20,12 @@ indent_size = 4
 # make requires tabs.
 [{Makefile,*.mk}]
 indent_style = tab
+{%- if bake %}
+
+# opa fmt requires tabs.
+[*.rego]
+indent_style = tab
+{%- endif %}
 
 # Two trailing spaces are a line break in Markdown.
 [*.md]
