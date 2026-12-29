@@ -16,6 +16,12 @@
 [env]
 BUILDX_BAKE_FILE = "{{ config_root }}/.config/bake/base.hcl:{{ config_root }}/docker-bake.hcl{% if (config_root ~ '/docker-bake.override.hcl') is exists %}:{{ config_root }}/docker-bake.override.hcl{% endif %}"
 
+# Every name of a Dockerfile, for git and for the sources of a task. The files
+# after ! only share the name.
+[vars]
+dockerfiles = "'*[Dd]ockerfile' '*[Cc]ontainerfile' '*Dockerfile.*' '*Containerfile.*' ':!*.rego' ':!*.dockerignore' ':!*.md' ':!*.j2' ':!*.jinja' ':!*.tmpl'"
+dockerfile_sources = "**/*[Dd]ockerfile,**/*[Cc]ontainerfile,**/*Dockerfile.*,**/*Containerfile.*"
+
 [doctor.checks.docker]
 description = "Docker runs, which builds the images"
 run = "docker info > /dev/null 2>&1"
@@ -51,44 +57,56 @@ echo "$targets" | jq -r '.[] | select(.group | not) | .name' \
 [tasks."lint:dockerfmt"]
 description = "Lint the layout of Dockerfiles with dockerfmt"
 extends = "cached"
-vars = { files = "'*Dockerfile'", cmd = "dockerfmt --check --indent 2 --newline", sources = "**/*Dockerfile" }
+vars.files = "{{ vars.dockerfiles }}"
+vars.cmd = "dockerfmt --check --indent 2 --newline"
+vars.sources = "{{ '{' ~ vars.dockerfile_sources ~ '}' }}"
 
 # After dockerfmt: hadolint then reports only what a formatter cannot fix.
 [tasks."lint:hadolint"]
 description = "Lint Dockerfiles with hadolint"
 extends = "cached"
 depends = ["lint:dockerfmt"]
-vars = { files = "'*Dockerfile'", cmd = "hadolint --failure-threshold style", sources = "{**/*Dockerfile,.hadolint.yaml}" }
+vars.files = "{{ vars.dockerfiles }}"
+vars.cmd = "hadolint --failure-threshold style"
+vars.sources = "{.hadolint.yaml,{{ vars.dockerfile_sources }}}"
+
+# Without the directive, a build only warns of what its checks find.
+[tasks."lint:dockerfile-check"]
+description = "Lint the check directive and the downloads of Dockerfiles with awk"
+extends = "cached"
+vars.files = "{{ vars.dockerfiles }}"
+vars.cmd = "awk -f .config/bake/dockerfile.awk"
+vars.sources = "{.config/bake/dockerfile.awk,{{ vars.dockerfile_sources }}}"
 
 # After the digests: both write the same files.
 [tasks."fmt:dockerfmt"]
 description = "Fix the layout of Dockerfiles with dockerfmt"
 extends = "tracked"
 wait_for = ["fmt:dockerfile-pin"]
-vars = { files = "'*Dockerfile'", cmd = "dockerfmt --write --indent 2 --newline" }
+vars = { files = "{{ vars.dockerfiles }}", cmd = "dockerfmt --write --indent 2 --newline" }
 
 # Only the rules that hadolint and the build checks lack: `droast --list-rules`
 # names them. The others would repeat hadolint.
 [tasks."lint:droast"]
 description = "Lint Dockerfiles with droast"
 extends = "cached"
-vars.files = "'*Dockerfile'"
-vars.cmd = "droast --no-roast --fail-on info --only DF020,DF021,DF034,DF070,DF092,DF093"
-vars.sources = "{**/*Dockerfile,droast.toml,.droast.toml}"
+vars.files = "{{ vars.dockerfiles }}"
+vars.cmd = "droast --no-roast --fail-on info --only DF020,DF021,DF026,DF034,DF035,DF069,DF070,DF092,DF093"
+vars.sources = "{droast.toml,.droast.toml,{{ vars.dockerfile_sources }}}"
 
 # The policy of the build says the same, but only once a build runs.
 [tasks."lint:dockerfile-pin"]
 description = "Lint the digests of the base images with dockerfile-pin"
 extends = "cached"
-vars.files = "'*Dockerfile'"
+vars.files = "{{ vars.dockerfiles }}"
 vars.cmd = "-n 1 dockerfile-pin check --syntax-only --file"
-vars.sources = "{**/*Dockerfile,.dockerfile-pin.yaml}"
+vars.sources = "{.dockerfile-pin.yaml,{{ vars.dockerfile_sources }}}"
 
 # Needs the network for an image without a digest, and leaves the others.
 [tasks."fmt:dockerfile-pin"]
 description = "Fix missing digests of the base images with dockerfile-pin"
 extends = "tracked"
-vars = { files = "'*Dockerfile'", cmd = "-n 1 dockerfile-pin run --write --file" }
+vars = { files = "{{ vars.dockerfiles }}", cmd = "-n 1 dockerfile-pin run --write --file" }
 
 # hcledit has no check, so diff compares. The first call shows a syntax error.
 [tasks."lint:hcledit"]

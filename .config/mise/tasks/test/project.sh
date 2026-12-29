@@ -19,6 +19,9 @@ fi
 unset CI
 # kit limits uv to the Python of mise, which a project may lack.
 unset UV_LINK_MODE UV_PYTHON_DOWNLOADS UV_PYTHON_PREFERENCE
+# GitLab Runner sets this flag to true. Its name looks like a secret, so mise
+# would mask every "true" in the output of the tasks.
+unset FF_SECRET_RESOLVING_FAILS_IF_MISSING
 
 work=$(mktemp -d)
 trap 'rm -rf "${work}"' EXIT
@@ -172,7 +175,7 @@ FILE
   mv web.json apps/web/package.json
 
   # Two images: only one of them has the library acme-lib.
-  echo "FROM scratch AS dev" | tee packages/api/Dockerfile > apps/web/Dockerfile
+  printf '# check=error=true\nFROM scratch AS dev\n' | tee packages/api/Dockerfile > apps/web/Dockerfile
   cat > docker-bake.hcl << 'FILE'
 images = {
   api = { path = "packages/api", purposes = ["dev"] }
@@ -233,4 +236,13 @@ if [[ ${layout} == mono ]]; then
     echo "test:project: lint:bake misses a misspelled field: ${found}" >&2
     exit 1
   fi
+  # Each linter reads every name of a Dockerfile.
+  printf 'FROM alpine\nCOPY . /\n' > apps/web/Dockerfile.prod
+  git add apps/web/Dockerfile.prod
+  for name in dockerfile-check dockerfile-pin droast hadolint; do
+    if mise run --no-deps "lint:${name}" > /dev/null 2>&1; then
+      echo "test:project: lint:${name} misses Dockerfile.prod" >&2
+      exit 1
+    fi
+  done
 fi

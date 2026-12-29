@@ -212,5 +212,6 @@ target "_images" {
   shm-size        = try(images[name].shm-size, null)
   ulimits         = try(images[name].ulimits, [])
   no-cache-filter = try(images[name].no-cache-filter, [])
-  policy          = [{ filename = ".config/bake/policy.rego" }]
+  # Without strict, an old BuildKit such as 0.25 ignores the policy in silence.
+  policy = [{ filename = ".config/bake/policy.rego", strict = true }]
 }

@@ -12,14 +12,15 @@ allow if input.image.isCanonical
 # BuildKit picks the scanner of the SBOM itself, by a tag.
 allow if input.image.fullRepo == "docker.io/docker/buildkit-syft-scanner"
 
-# A download with a checksum.
-allow if {
-	input.http.schema == "https"
-	input.http.checksum != ""
-}
+# buildx computes a missing checksum, so a rule here cannot see it.
+# lint:dockerfile-check does.
+allow if input.http.schema == "https"
 
-# A repository over HTTPS or SSH.
-allow if input.git.schema in ["https", "ssh"]
+# A repository at a full commit: a branch or a tag may move.
+allow if {
+	input.git.schema in ["https", "ssh"]
+	input.git.isCommitRef
+}
 
 deny_msg contains msg if {
 	not allow
@@ -27,9 +28,16 @@ deny_msg contains msg if {
 	msg := sprintf("%s needs a digest: docker buildx imagetools inspect %s", [input.image.ref, input.image.ref])
 }
 
-deny_msg contains "a download needs https and ADD --checksum" if {
+deny_msg contains msg if {
+	not allow
+	input.git
+	msg := sprintf("%s needs https or ssh and #<full hash of a commit>", [input.git.remote])
+}
+
+deny_msg contains "a download needs https" if {
 	not allow
 	not input.image
+	not input.git
 }
 
 decision := {"allow": allow, "deny_msg": deny_msg}

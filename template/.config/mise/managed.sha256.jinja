@@ -10,7 +10,7 @@
 {{ rendered('.agnix.toml') }}
 e0d70a17dfa8020ce2cb487386635dd1abf604b68a30b34299ef33e728d720db  .config/agents/forbidden
 59816db31e51d2ab40b7819d8e55f185865a199d6651e48947495892033de326  .config/betterleaks/base.toml
-e4348b0fd8d239a0417d11016d0839048b4ec61ed743885fd38a76ce052542b1  .config/lefthook/base.yml
+6e3da1ca20a4a99669c9fda662d464590c1d675d12ec75413b074c040a71b7e9  .config/lefthook/base.yml
 49279a512493eeeae96f402c138d6d42a8851f24e5f085d061d44fc7d0a7aec1  .config/mise/conf.d/base.toml
 {{ rendered('.config/mise/conf.d/release-age.toml') }}
 30eac2b2737c1add42c0125f9b4a4728d24c4ae9c331e800de57ccb2dd2e9c37  .config/mise/tasks/lint/betterleaks.sh
@@ -83,10 +83,11 @@ b59aa132ab9e6790fe50755be3e19d91fd29eec35060b6c9804585c9b47dd177  .claude/settin
 {%- endif %}
 {%- if bake %}
 1cc4dfd77c8d343f5a66308ea787381282122041f4a20b3592a29bced2efed9b  .config/bake/bake.sh
-1962fd07c1efbda867bab46357041905ee2c37b5bcc278295951e06a8406c72b  .config/bake/base.hcl
-67e7fc343386368c5cd51b898be4c09e1944a1ddf90a37b67680e6e27bbd8d65  .config/bake/policy.rego
-471bb05180e960c00d1035e756d667354401d83b2912506ce1d0f506b385ea57  .config/bake/scan.sh
-9ed84c3fbe865433e04ab2c9d822e886d78a6ff71e312a82fac86eceae4172a5  .config/mise/conf.d/bake.toml
+80ccb0ed6d99947312e55c2d26c3a4c0cd0ec9efac0c81d6a58a8cd3ef0ef0f2  .config/bake/base.hcl
+4c1eb9b5542e0563978405fbd878aaa293cbe446202fdc5916cb74e4d4033e85  .config/bake/dockerfile.awk
+f21a2ce1523cba342962f88f08445e3f56defa0e97ab5b165e3106763f81c6f2  .config/bake/policy.rego
+fa73a79ae0397ddd0392777f9d0f3645b3a8e7561ceb990aa2b95479b9eb89a8  .config/bake/scan.sh
+4853dec3c26b35a277cc6638b495320db7b63427d699b7d89ec37b791396dbbb  .config/mise/conf.d/bake.toml
 {%- endif %}
 {%- if has_python %}
 6eb49c6c3c75fb00fab7629079a192d1898e0c3f936a03d5c9832dec4ff5a302  .config/mise/conf.d/python.toml

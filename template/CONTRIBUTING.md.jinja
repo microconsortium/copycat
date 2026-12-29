@@ -616,22 +616,33 @@ other field and an unknown purpose fail the build and `lint:bake`.
 - **Your own changes** go to `docker-bake.override.hcl`, which git ignores.
 - **Release**: `REGISTRY` and `TAGS` name the image, and `mise run bake list`
   shows the other variables. With `--push`, `dist/bake.json` has the digests.
+- **Builder**: the builds need BuildKit 0.27 or newer, which knows policies.
 - **Digests**: a base image without one fails the build.
   `mise run fmt:dockerfile-pin` adds the missing ones to a `Dockerfile`.
   Renovate of kit adds and updates them there and in `docker-image://` of
   `docker-bake.hcl`. An image outside Docker Hub has no date, so its update
   waits for a person.
-- **Scan**: `mise run bake scan` fails on a secret in a layer, on an unsafe
-  setting such as the user root, and on a vulnerability with a fix. It counts
-  `HIGH` and `CRITICAL`; `TRIVY_SEVERITY` in `[env]` of `.mise.toml` changes
-  this. `.trivyignore` lists the exceptions. The first scan downloads
-  a database, about 2 GB on the disk.
+- **Git sources**: `ADD https://<host>/<repository>.git#<commit>` needs the full
+  hash of the commit. A branch or a tag fails the build.
+- **Downloads**: `ADD https://…` needs `--checksum=sha256:<hash>`.
+- **Scan**: `mise run bake scan` fails on any secret in a layer and on a system
+  out of support. It fails on an unsafe setting, such as the user root, and on
+  a vulnerability with a fix if they are `HIGH` or `CRITICAL`. The first scan
+  downloads a database, about 2 GB on the disk.
+- **Exceptions of the scan**: `.trivyignore` lists them. In `[env]` of
+  `.mise.toml`, `TRIVY_SEVERITY` changes the severities, but not for secrets,
+  and `TRIVY_EXIT_ON_EOL = "0"` lets an old system pass.
 - **Rules of one image**: `Dockerfile.rego` beside the `Dockerfile` adds to
   `.config/bake/policy.rego`.
 - **Lint**: `lint:bake` resolves every target, and `lint:hcledit` checks the
   layout of HCL. `lint:hadolint`, `lint:droast`, `lint:dockerfmt` and
-  `lint:dockerfile-pin` check each `Dockerfile`. `lint:droast` has only the
-  rules that `hadolint` lacks, such as a secret in `COPY`.
+  `lint:dockerfile-pin` check each `Dockerfile`, also `Dockerfile.dev` and
+  `Containerfile`. `lint:droast` has only the rules that `hadolint` lacks, such
+  as a secret in `COPY`.
+- **Build checks**: `lint:dockerfile-check` wants the downloads with a checksum
+  and `# check=error=true` at the top of each `Dockerfile`. A build then fails
+  on what its checks find. An exception goes to the same line, as in
+  `# check=skip=JSONArgsRecommended;error=true`.
 - **Exceptions**: a comment on the line before, `# hadolint ignore=DL3008` or
   `# droast ignore=DF034 reason="why"`. An image that is a name in `contexts`
   goes to `ignore-images` of `.dockerfile-pin.yaml`.
@@ -645,6 +656,7 @@ A `Dockerfile` of a project copies from the root, first the manifests and then
 the sources, so a change of the code keeps the layer with the packages:
 
 ```dockerfile
+# check=error=true
 FROM <image with uv or Bun>@sha256:<digest> AS base
 WORKDIR /repo
 {%- if has_typescript %}

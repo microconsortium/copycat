@@ -184,9 +184,10 @@ Docker Bake builds the images. `docker-bake.hcl` lists them, and
 
 The policy of kit allows a base image only with a digest, as in
 `alpine:3.25@sha256:…`. `mise run fmt:dockerfile-pin` adds it to a Dockerfile.
-Keep `.config/bake/policy.rego` as it is. Pass a secret with the field `secret`
-of the image, not through `ARG`, `ENV` or a layer. The fields of an image:
-[CONTRIBUTING.md](CONTRIBUTING.md#images).
+Start each Dockerfile with `# check=error=true`, and give a git source in `ADD`
+the full hash of its commit. Keep `.config/bake/policy.rego` as it is. Pass
+a secret with the field `secret` of the image, not through `ARG`, `ENV` or
+a layer. The fields of an image: [CONTRIBUTING.md](CONTRIBUTING.md#images).
 {%- endif %}
 {%- if git_host == 'gitlab' %}
 
