@@ -32,7 +32,7 @@ pre-commit:
     # The mise locks cover every tool and platform of both configs; offline.
     - name: mise-lock
       glob:
-        - .mise.toml
+        - "*mise.toml"
         - mise.lock
         - .config/mise/conf.d/*.toml
         - .config/mise/mise.lock
@@ -43,7 +43,7 @@ pre-commit:
       run: mise run --no-deps lint:lefthook
     # The tasks and config keys of mise.
     - name: mise
-      glob: [.mise.toml, mise.toml, .config/mise/conf.d/*.toml]
+      glob: ["*mise.toml", .config/mise/conf.d/*.toml]
       run: mise run --no-deps lint:mise
     # The rules of .rumdl.toml.
     - name: rumdl
@@ -107,13 +107,13 @@ pre-commit:
         - run: test ! -f .config/mise/conf.d/python.toml
     # The dependencies of pyproject.toml against the imports.
     - name: deptry
-      glob: ["*.py", pyproject.toml, uv.lock]
+      glob: ["*.py", "*pyproject.toml", uv.lock]
       run: mise run --no-deps lint:deptry
       skip:
         - run: test ! -f .config/mise/conf.d/python.toml
     # uv.lock against pyproject.toml and uv.toml.
     - name: uv
-      glob: [pyproject.toml, uv.toml, uv.lock]
+      glob: ["*pyproject.toml", uv.toml, uv.lock]
       run: mise run --no-deps lint:uv
       skip:
         - run: test ! -f .config/mise/conf.d/python.toml

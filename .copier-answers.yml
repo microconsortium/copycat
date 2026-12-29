@@ -1,5 +1,5 @@
 # Changed only by copier update.
-_commit: v0.3.4
+_commit: v0.3.6
 _src_path: git@gitlab.com:microconsortium/kit.git
 adr: true
 agents:
@@ -23,6 +23,7 @@ markdown_item_words: 25
 markdown_paragraph_words: 40
 markdown_sentence_words: 15
 meta: false
+mono: false
 owner_team: '@microconsortium'
 project_description: ''
 project_slug: kit
