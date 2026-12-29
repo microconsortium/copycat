@@ -68,6 +68,13 @@
       datasourceTemplate: "docker",
     },
     {
+      // The base images of new projects.
+      customType: "regex",
+      managerFilePatterns: ["/^template/Dockerfile\\.jinja$/"],
+      matchStrings: ["(?<depName>[a-z][a-z0-9/]+):(?<currentValue>[\\w.-]+)@(?<currentDigest>sha256:[a-f0-9]+)"],
+      datasourceTemplate: "docker",
+    },
+    {
       // Versions that the configs of the tools repeat.
       customType: "regex",
       managerFilePatterns: ["/^template/\\.config/lefthook/kit\\.yml$/"],
@@ -106,6 +113,12 @@
     },
   ],
   packageRules: [
+    {
+      // The regex above reads it: this manager sees only half of its images.
+      matchManagers: ["dockerfile"],
+      matchFileNames: ["template/Dockerfile.jinja"],
+      enabled: false,
+    },
     {
       // One request for all the tools of the template, one for their majors.
       matchFileNames: ["template/**", "pyproject.toml"],

@@ -570,6 +570,97 @@ Turn these rules off, with `null`, in an entry of `overrides` in
 `.stylelintrc.yml`, with `files` of the old folders only. New folders keep every
 rule. Delete the rules from the list one by one.
 {%- endif %}
+{%- if bake %}
+
+## Images
+
+`docker-bake.hcl` lists the images of this project. The key is the name of an
+image, and `path` is the folder of its `Dockerfile`:
+
+```hcl
+images = {
+{%- if mono %}
+  api = { path = "apps/api", purposes = ["dev", "release"] }
+  web = { path = "apps/web", platforms = ["linux/amd64", "linux/arm64"] }
+{%- else %}
+  app = { path = "." }
+{%- endif %}
+}
+```
+
+`mise run bake <purpose> [image]` builds them. A purpose is a stage of the
+`Dockerfile` with the same name:
+
+| Purpose | Result |
+| --- | --- |
+| `dev` | the image `<image>:dev` in Docker |
+| `test` | only the exit code: a failed `RUN` fails the build |
+| `release` | the image `<image>:local`, or the tags in `TAGS` |
+| `export` | the files of the stage in `dist/<image>` |
+| `check` | the build checks of Docker, without a build |
+| `scan` | the report of Trivy on the release image, built as `<image>:scan` |
+
+An image without `purposes` has `dev`, `test` and `release`. A purpose that no
+image has passes with a message. The build context is the root of the
+repository, also for an image in a folder.
+
+These fields of an image go to Bake as they are: `context`, `contexts`,
+`dockerfile`, `args`, `secret`, `ssh`, `network`, `extra-hosts`,
+`entitlements`, `resources`, `shm-size`, `ulimits` and `no-cache-filter`.
+`platforms` holds for `release`, and `description` goes to the labels. Any
+other field and an unknown purpose fail the build and `lint:bake`.
+
+- **More than fields**: a block of `docker-bake.hcl` with the name of a target,
+  as `target "app-dev"`, merges with the one of kit. New targets and groups work
+  too.
+- **Your own changes** go to `docker-bake.override.hcl`, which git ignores.
+- **Release**: `REGISTRY` and `TAGS` name the image, and `mise run bake list`
+  shows the other variables. With `--push`, `dist/bake.json` has the digests.
+- **Digests**: a base image without one fails the build.
+  `mise run fmt:dockerfile-pin` adds the missing ones to a `Dockerfile`.
+  Renovate of kit adds and updates them there and in `docker-image://` of
+  `docker-bake.hcl`. An image outside Docker Hub has no date, so its update
+  waits for a person.
+- **Scan**: `mise run bake scan` fails on a secret in a layer, on an unsafe
+  setting such as the user root, and on a vulnerability with a fix. It counts
+  `HIGH` and `CRITICAL`; `TRIVY_SEVERITY` in `[env]` of `.mise.toml` changes
+  this. `.trivyignore` lists the exceptions. The first scan downloads
+  a database, about 2 GB on the disk.
+- **Rules of one image**: `Dockerfile.rego` beside the `Dockerfile` adds to
+  `.config/bake/policy.rego`.
+- **Lint**: `lint:bake` resolves every target, and `lint:hcledit` checks the
+  layout of HCL. `lint:hadolint`, `lint:droast`, `lint:dockerfmt` and
+  `lint:dockerfile-pin` check each `Dockerfile`. `lint:droast` has only the
+  rules that `hadolint` lacks, such as a secret in `COPY`.
+- **Exceptions**: a comment on the line before, `# hadolint ignore=DL3008` or
+  `# droast ignore=DF034 reason="why"`. An image that is a name in `contexts`
+  goes to `ignore-images` of `.dockerfile-pin.yaml`.
+{%- if mono %}
+
+`mise run bake test --affected` builds only the images of the projects that a
+change reaches. An image in a folder that `mise tasks graph` does not list
+always builds.
+
+A `Dockerfile` of a project copies from the root, first the manifests and then
+the sources, so a change of the code keeps the layer with the packages:
+
+```dockerfile
+FROM <image with uv or Bun>@sha256:<digest> AS base
+WORKDIR /repo
+{%- if has_typescript %}
+COPY --parents package.json bun.lock bunfig.toml \
+  apps/*/package.json packages/*/package.json ./
+RUN bun install --frozen-lockfile --filter @acme/web
+COPY --parents packages apps/web ./
+{%- else %}
+COPY --parents pyproject.toml uv.lock uv.toml \
+  apps/*/pyproject.toml packages/*/pyproject.toml ./
+RUN uv sync --locked --no-install-workspace --package acme-api
+COPY --parents packages apps/api ./
+{%- endif %}
+```
+{%- endif %}
+{%- endif %}
 {%- if mono %}
 
 ## Projects

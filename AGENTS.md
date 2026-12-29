@@ -145,9 +145,10 @@ a change to either mise config, run `mise lock` and commit its locks.
 hooks and the linters of the languages. `mise run test:project` creates a
 project with every option that brings tools, then commits, pushes, lints and
 formats it. It is a meta-repository; `mise run test:project mono` creates
-a monorepo with projects and runs their tests too. Each takes about two minutes
-and needs the network and a commit of your changes. The `project` job of GitLab
-CI runs both for a change to the template.
+a monorepo with projects and runs their tests too, and `bake` a single
+project with a Dockerfile. Each takes about two minutes and needs the network
+and a commit of your changes. The `project` job of GitLab CI runs all of them
+for a change to the template.
 
 For another set of answers, create a trial project by hand. It takes
 `.config/mise/mise.lock` and `.config/mise/locks/` from here:

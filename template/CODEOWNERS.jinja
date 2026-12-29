@@ -14,12 +14,18 @@
 /.claude/settings.json @microconsortium
 {%- endif %}
 /.config/agents/forbidden @microconsortium
+{%- if bake %}
+/.config/bake/ @microconsortium
+{%- endif %}
 {%- if git_host == 'gitlab' %}
 /.config/gitlab/kit.yml @microconsortium
 {%- endif %}
 /.config/lefthook/kit.yml @microconsortium
 {%- if adr %}
 /.config/mise/conf.d/adrs.toml @microconsortium
+{%- endif %}
+{%- if bake %}
+/.config/mise/conf.d/bake.toml @microconsortium
 {%- endif %}
 {%- if git_host == 'github' %}
 /.config/mise/conf.d/github.toml @microconsortium

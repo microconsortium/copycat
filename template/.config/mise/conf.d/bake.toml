@@ -1,0 +1,108 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Managed by kit: change it there. Bake, which builds the images of
+# docker-bake.hcl.
+
+[tools]
+"aqua:docker/buildx" = "0.39.1"                # Bake, also without the plugins of Docker
+"aqua:hadolint/hadolint" = "2.18.0"            # Dockerfile lint
+"aqua:immanuwell/dockerfile-roast" = "1.10.0"  # droast, the rules hadolint lacks
+"github:reteps/dockerfmt" = "1.0.0"            # Dockerfile formatter; aqua lacks Intel macOS
+"aqua:azu/dockerfile-pin" = "1.7.0"            # digests of the base images
+"aqua:minamijoyo/hcledit" = "0.2.19"           # HCL formatter
+"aqua:aquasecurity/trivy" = "0.77.0"           # scanner of the release images
+
+# The base of kit, the images of the project, then your own changes. git
+# ignores the last file.
+[env]
+BUILDX_BAKE_FILE = "{{ config_root }}/.config/bake/kit.hcl:{{ config_root }}/docker-bake.hcl{% if (config_root ~ '/docker-bake.override.hcl') is exists %}:{{ config_root }}/docker-bake.override.hcl{% endif %}"
+
+[doctor.checks.docker]
+description = "Docker runs, which builds the images"
+run = "docker info > /dev/null 2>&1"
+hint = "start Docker"
+
+[tasks.bake]
+description = "Build the images of docker-bake.hcl with Bake"
+run = "bash .config/bake/bake.sh"
+usage = '''
+arg "[purpose]" default="dev" {
+  choices "dev" "test" "release" "export" "check" "scan" "list"
+}
+arg "[image]" var=#true help="Images of docker-bake.hcl; all without one"
+flag "--affected" help="In a monorepo, only the images that git changes reach"
+flag "--push" help="Push the release images"
+flag "--print" help="Show the build and run nothing"
+'''
+
+# Resolves every target without Docker and without the values of secrets. Your
+# docker-bake.override.hcl stays out.
+[tasks."lint:bake"]
+description = "Lint docker-bake.hcl with Bake"
+extends = "cached"
+vars = { sources = "{docker-bake.hcl,.config/bake/kit.hcl}" }
+env = { BUILDX_BAKE_FILE = "{{ config_root }}/.config/bake/kit.hcl:{{ config_root }}/docker-bake.hcl" }
+shell = "sh -o errexit -c"
+run = '''
+targets=$(docker-cli-plugin-docker-buildx bake --progress=quiet --list=type=targets,format=json)
+echo "$targets" | jq -r '.[] | select(.group | not) | .name' \
+  | xargs -r docker-cli-plugin-docker-buildx bake --progress=quiet --print --set '*.secret=' > /dev/null
+'''
+
+[tasks."lint:dockerfmt"]
+description = "Lint the layout of Dockerfiles with dockerfmt"
+extends = "cached"
+vars = { files = "'*Dockerfile'", cmd = "dockerfmt --check --indent 2 --newline", sources = "**/*Dockerfile" }
+
+# After dockerfmt: hadolint then reports only what a formatter cannot fix.
+[tasks."lint:hadolint"]
+description = "Lint Dockerfiles with hadolint"
+extends = "cached"
+depends = ["lint:dockerfmt"]
+vars = { files = "'*Dockerfile'", cmd = "hadolint --failure-threshold style", sources = "{**/*Dockerfile,.hadolint.yaml}" }
+
+# After the digests: both write the same files.
+[tasks."fmt:dockerfmt"]
+description = "Fix the layout of Dockerfiles with dockerfmt"
+extends = "tracked"
+wait_for = ["fmt:dockerfile-pin"]
+vars = { files = "'*Dockerfile'", cmd = "dockerfmt --write --indent 2 --newline" }
+
+# Only the rules that hadolint and the build checks lack: `droast --list-rules`
+# names them. The others would repeat hadolint.
+[tasks."lint:droast"]
+description = "Lint Dockerfiles with droast"
+extends = "cached"
+vars.files = "'*Dockerfile'"
+vars.cmd = "droast --no-roast --fail-on info --only DF020,DF021,DF034,DF070,DF092,DF093"
+vars.sources = "{**/*Dockerfile,droast.toml,.droast.toml}"
+
+# The policy of the build says the same, but only once a build runs.
+[tasks."lint:dockerfile-pin"]
+description = "Lint the digests of the base images with dockerfile-pin"
+extends = "cached"
+vars.files = "'*Dockerfile'"
+vars.cmd = "-n 1 dockerfile-pin check --syntax-only --file"
+vars.sources = "{**/*Dockerfile,.dockerfile-pin.yaml}"
+
+# Needs the network for an image without a digest, and leaves the others.
+[tasks."fmt:dockerfile-pin"]
+description = "Fix missing digests of the base images with dockerfile-pin"
+extends = "tracked"
+vars = { files = "'*Dockerfile'", cmd = "-n 1 dockerfile-pin run --write --file" }
+
+# hcledit has no check, so diff compares. The first call shows a syntax error.
+[tasks."lint:hcledit"]
+description = "Lint the layout of HCL with hcledit"
+extends = "cached"
+vars = { files = "'*.hcl'", sources = "**/*.hcl" }
+shell = "sh -o errexit -c"
+run = '''
+git ls-files -z -- {{ vars.files }} | xargs -0 -r -n 1 sh -c '
+  hcledit fmt --file "$1" > /dev/null && hcledit fmt --file "$1" | diff -u "$1" -
+' sh
+'''
+
+[tasks."fmt:hcledit"]
+description = "Fix the layout of HCL with hcledit"
+extends = "tracked"
+vars = { files = "'*.hcl'", cmd = "-n 1 hcledit fmt --update --file" }

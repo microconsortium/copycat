@@ -1,0 +1,82 @@
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+# check=error=true
+# The stages have the names of the purposes in docker-bake.hcl.
+{%- if has_python and not has_typescript %}
+{%- set python = {
+  '3.12': 'python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76',
+  '3.13': 'python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f',
+  '3.14': 'python:3.14-slim@sha256:6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0',
+  '3.15': 'python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a',
+}[python_version] %}
+FROM {{ python }} AS base
+WORKDIR /app
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
+COPY --from=astral/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f /uv /usr/local/bin/
+COPY pyproject.toml uv.lock uv.toml ./
+
+FROM base AS dev
+RUN --mount=type=cache,target=/root/.cache/uv \
+  uv sync --locked --no-install-project
+COPY . .
+CMD ["uv", "run", "python"]
+
+FROM base AS build
+RUN --mount=type=cache,target=/root/.cache/uv \
+  uv sync --locked --no-dev --no-install-project
+COPY . .
+RUN --mount=type=cache,target=/root/.cache/uv \
+  uv sync --locked --no-dev
+
+FROM {{ python }} AS release
+WORKDIR /app
+ENV PATH=/app/.venv/bin:$PATH PYTHONPATH=/app/src
+COPY --from=build /app /app
+USER 65532:65532
+CMD ["python", "-c", "print('Set CMD of the stage release')"]
+{%- elif has_typescript and not has_python %}
+{%- set bun = 'oven/bun:1.5-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d' %}
+FROM {{ bun }} AS base
+WORKDIR /app
+COPY package.json bun.lock bunfig.toml ./
+
+FROM base AS dev
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+  bun install --frozen-lockfile
+COPY . .
+CMD ["bun", "--watch", "src/index.ts"]
+
+FROM dev AS test
+RUN bun test --pass-with-no-tests
+
+FROM base AS build
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+  bun install --frozen-lockfile --production
+COPY . .
+
+FROM {{ bun }} AS release
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=build /app /app
+USER 65532:65532
+CMD ["bun", "src/index.ts"]
+{%- else %}
+{%- set alpine = 'alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e' %}
+FROM {{ alpine }} AS base
+WORKDIR /app
+
+# The tools for local work.
+FROM base AS dev
+COPY . .
+CMD ["sh"]
+
+# Build the application here.
+FROM base AS build
+COPY . .
+
+# Only what runs in production.
+FROM {{ alpine }} AS release
+WORKDIR /app
+COPY --from=build /app /app
+USER 65532:65532
+CMD ["sh"]
+{%- endif %}

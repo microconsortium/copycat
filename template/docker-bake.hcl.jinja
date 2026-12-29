@@ -1,0 +1,15 @@
+# The images of this project. Each gets the targets <image>-dev, -test, -release
+# and -check of .config/bake/kit.hcl; `mise run bake list` shows them.
+{%- if mono %}
+# An image of a project: `api = { path = "apps/api" }`.
+images = {}
+{%- else %}
+images = {
+{%- if has_typescript and not has_python %}
+  app = { path = "." }
+{%- else %}
+  # With tests, add "test" and the stage `test` of the Dockerfile.
+  app = { path = ".", purposes = ["dev", "release"] }
+{%- endif %}
+}
+{%- endif %}

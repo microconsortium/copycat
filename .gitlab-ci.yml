@@ -75,7 +75,7 @@ project:
   needs: []  # at once, and without the artifact of prepare in the checkout
   parallel:
     matrix:
-      - LAYOUT: [meta, mono]
+      - LAYOUT: [meta, mono, bake]
   before_script:
     - mise install --locked
   script:

@@ -10,7 +10,7 @@
 {{ rendered('.agnix.toml') }}
 cc503f7fc3cda1aa1cc98b1c08da6107eb4ff91d21d6b72bd55a779b1a26724a  .config/agents/forbidden
 4c5791a9d1792ccb3bb28dcf0ce641e42c734855afc1bc21669b4c102b296401  .config/betterleaks/kit.toml
-840a08acf227a240523984da3b4e9668bac94b604465ed7808551fc8ee7d427e  .config/lefthook/kit.yml
+a5d01a5cca4a2e124e2a57aaa9181af682b85d8bb41d297508caddbac6742f00  .config/lefthook/kit.yml
 3a9ace887a4b733f199cb048419b269b01c6d37c1b792424d11e0bfebab2f8f2  .config/mise/conf.d/kit.toml
 {{ rendered('.config/mise/conf.d/release-age.toml') }}
 909bb850f85fd3af048815abda7b2171c133e41ab256cb7a151588f649408a8d  .config/mise/tasks/lint/betterleaks.sh
@@ -25,7 +25,7 @@ fc9e9b81e123a3170ed64d19fd9755272bf0b01e8a1f5317aebe64c5e1243a8e  .config/mise/t
 {{ rendered('.rumdl.toml') }}
 {{ rendered('.ryl.toml') }}
 b90930f3ae8007335e65cb7ffd6ad92993719f9363b2f52a6286d74e1ebe83f8  .shellcheckrc
-b6b0543d1afabc450a2d54b075622baf5abdddd2edf2c5ca33e5efcc7227c742  .vale.ini
+b426195723c8449ea489be20dda5463b4b4f365e093a0d7c06e87d3f799cf607  .vale.ini
 befc3ed86e3fe899bafa33238983a219340c77d2029710bfd71ee2989da5d5fc  .vale/styles/Base/Banner.yml
 29223ea36e4d8e210078be6e9e6b225baaca2555483ebbd801d4e1f9377113c5  .vale/styles/Base/Chatbot.yml
 9a9f950c923f20a1f74bd1bdcee77df8539bdb04c260f21600d0c6306ce04820  .vale/styles/Base/CommentedCode.yml
@@ -80,6 +80,13 @@ f135da28771f07793f175c0cd79bda3ed9130df4e6a36de1bbf53cdb849bc480  repos/.gitigno
 {%- endif %}
 {%- if mono %}
 {{ rendered('.config/mise/conf.d/workspace.toml') }}
+{%- endif %}
+{%- if bake %}
+ca23d9f64ad934e59caa88aa5c3d817d6ad2bfb3c779cdbf665dfa6c5840a2a8  .config/bake/bake.sh
+92398bc5ecd49b0c38923cbe5740f87ea827b648237b4293c1342e59c2206842  .config/bake/kit.hcl
+675b3ac580bbf4b82157f34fb00ca502e35ab14ee479fbeb421bae533d984afe  .config/bake/policy.rego
+b2929b6ec03e6a7bde7fed17b70a90adffadc60f7f9d8ef96ea4b13a17e10c37  .config/bake/scan.sh
+57b5023c8aa46ddd4c6bfc7be730a1de08c515a409bedd37aa96c58e62ab85b5  .config/mise/conf.d/bake.toml
 {%- endif %}
 {%- if has_python %}
 c2dfe1cd28a7752f499a37d05792568f1c8caacaeae6960e32775db771ae306c  .config/mise/conf.d/python.toml

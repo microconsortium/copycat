@@ -15,6 +15,7 @@ that you already have, see [Change an answer](answers.md).
 | `adr` | `false` | records of architecture decisions in `docs/adr/` |
 | `meta` | `false` | a meta-repository, which clones other repositories |
 | `mono` | `false` | a monorepo, which holds several projects |
+| `bake` | `false` | container images, which Docker Bake builds |
 
 - **A meta-repository** clones the others into `repos/` and runs their tasks.
   Each keeps its own history, rules and releases.
@@ -24,6 +25,11 @@ that you already have, see [Change an answer](answers.md).
 Copier asks `mono` only without `meta`: mise has one lock layout for a root. The
 shared lock of a monorepo would take the locks out of the clones. A repository in
 `repos/` can be a monorepo.
+
+With `bake`, `docker-bake.hcl` lists the images, and `mise run bake` builds them
+for development. `mise run bake release` builds them for a registry. It needs
+Docker. Each base image needs a digest: Renovate adds and updates it. Copier asks
+`bake` only without `meta`.
 
 ## Git host and update bot
 

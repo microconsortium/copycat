@@ -76,6 +76,38 @@ pre-commit:
       run: mise run --no-deps lint:adrs
       skip:
         - run: test ! -f adrs.toml
+    # The images of the bake answer, skipped without it: every target of
+    # docker-bake.hcl resolves.
+    - name: bake
+      glob: [docker-bake.hcl, .config/bake/*.hcl]
+      run: mise run --no-deps lint:bake
+      skip:
+        - run: test ! -f .config/mise/conf.d/bake.toml
+    # The layout of HCL.
+    - name: hcledit
+      glob: "*.hcl"
+      run: mise run --no-deps lint:hcledit
+      skip:
+        - run: test ! -f .config/mise/conf.d/bake.toml
+    # The rules of hadolint and dockerfmt: lint:hadolint runs lint:dockerfmt
+    # first.
+    - name: hadolint
+      glob: ["*Dockerfile", .hadolint.yaml]
+      run: mise run --no-deps lint:hadolint
+      skip:
+        - run: test ! -f .config/mise/conf.d/bake.toml
+    # The rules that hadolint lacks.
+    - name: droast
+      glob: ["*Dockerfile", "*droast.toml"]
+      run: mise run --no-deps lint:droast
+      skip:
+        - run: test ! -f .config/mise/conf.d/bake.toml
+    # Every base image has a digest.
+    - name: dockerfile-pin
+      glob: ["*Dockerfile", .dockerfile-pin.yaml]
+      run: mise run --no-deps lint:dockerfile-pin
+      skip:
+        - run: test ! -f .config/mise/conf.d/bake.toml
     # Python of the languages answer, skipped without it. The rules of
     # .config/ruff/kit.toml, which .ruff.toml extends.
     - name: ruff

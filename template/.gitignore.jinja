@@ -20,9 +20,13 @@ __pycache__/
 *.tsbuildinfo
 coverage/
 {%- endif %}
-{%- if has_python or has_typescript %}
+{%- if has_python or has_typescript or bake %}
 # Builds.
 dist/
+{%- endif %}
+{%- if bake %}
+# Your own changes to the targets of Bake.
+docker-bake.override.hcl
 {%- endif %}
 # Local overrides of lefthook and of mise, such as mise.local.toml.
 *.local.toml
