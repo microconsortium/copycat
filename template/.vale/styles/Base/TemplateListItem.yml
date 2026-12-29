@@ -1,5 +1,5 @@
 ---
-# Managed by kit: change it there.
+# Managed by the template: change it there.
 # For the files with text of kit, such as AGENTS.md: a fixed limit.
 extends: occurrence
 message: "List item of %d words: keep it to 50 or make it a paragraph."
@@ -15,7 +15,7 @@ tests:
         word word word word word word word word word word word word
         word word word word word word word word word word word word
         word word word word word word word
-    contains: Base.KitListItem
+    contains: Base.TemplateListItem
   - name: short items are clean
     input: |
       - word word word word word word word word word word word word
@@ -24,9 +24,9 @@ tests:
       - word word word word word word word word word word word word
         word word word word word word word word word word word word
         word word word word word word
-    absent: Base.KitListItem
+    absent: Base.TemplateListItem
   - name: Cyrillic words count
     input: |
       - я я я я я я я я я я я я я я я я я я я я я я я я я
         я я я я я я я я я я я я я я я я я я я я я я я я я я
-    contains: Base.KitListItem
+    contains: Base.TemplateListItem

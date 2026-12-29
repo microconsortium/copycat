@@ -1,6 +1,6 @@
 ---
-# Managed by kit: change it there. The rules of Stylelint. No option turns on
-# all rules, so each stands here, off only with its reason.
+# Managed by the template: change it there. The rules of Stylelint. No option
+# turns on all, so each stands here, off only with its reason.
 
 # A disable comment names its rules, gives a reason and hides a real finding.
 reportDescriptionlessDisables: true

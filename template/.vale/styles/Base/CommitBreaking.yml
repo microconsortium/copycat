@@ -1,5 +1,5 @@
 ---
-# Managed by kit: change it there.
+# Managed by the template: change it there.
 # A breaking change has both a '!' in the header and a `BREAKING CHANGE:`
 # footer, or neither. Read raw, as the two parts are in different scopes;
 # one token for each way to miss one.

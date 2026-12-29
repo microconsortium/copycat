@@ -7,7 +7,7 @@ names of the `[env]` variables, and says what is missing. It only reads and
 never shows a value. What mise does here needs no other version manager,
 `.envrc` or Makefile.
 
-`mise` pins the base tools in `.config/mise/conf.d/kit.toml`; a project
+`mise` pins the base tools in `.config/mise/conf.d/base.toml`; a project
 configures its own in `.mise.toml`. {% if mono %}First-time setup is
 `mise install --monorepo`: it installs the tools of every project, the Vale
 packages and the git hooks; `mise doctor project` checks them and names the
@@ -169,7 +169,7 @@ and a task would write a new version to `mise.lock`.
 ## Images
 
 Docker Bake builds the images. `docker-bake.hcl` lists them, and
-`.config/bake/kit.hcl` gives each one a target for every purpose, such as
+`.config/bake/base.hcl` gives each one a target for every purpose, such as
 `<image>-dev`. A purpose has the name of its stage in the `Dockerfile`.
 
 - `mise run bake` builds the images for local work, `mise run bake dev <image>`
@@ -222,7 +222,7 @@ mise: raise it only by `Python version` in `CONTRIBUTING.md`.
 The lint of Python is strict: Ruff with every rule, ty with every rule as an
 error, complexipy, tach, deptry and `uv lock --check`. Fix the code, not the
 rules: never relax them in `.ruff.toml`, `ty.toml`, `.complexipy.toml`,
-`tach.toml` or `.config/ruff/kit.toml`. Each tool keeps its rules in its own
+`tach.toml` or `.config/ruff/base.toml`. Each tool keeps its rules in its own
 file, not in `pyproject.toml`. A lasting exception for every project goes to
 kit.
 
@@ -248,8 +248,8 @@ and Node.js are in `.mise.toml`, the one of TypeScript in `package.json`.
 The lint of TypeScript is strict: oxlint with every rule but the ones that kit
 turns off for a reason, tsc with its strict options, knip and a frozen
 `bun.lock`. Fix the code, not the rules: never relax them in
-`.oxlintrc.jsonc`, `tsconfig.json`, `.knip.jsonc`, `.config/oxlint/kit.jsonc`
-or `.config/typescript/kit.json`. A lasting exception for every project goes
+`.oxlintrc.jsonc`, `tsconfig.json`, `.knip.jsonc`, `.config/oxlint/base.jsonc`
+or `.config/typescript/base.json`. A lasting exception for every project goes
 to kit.
 
 An exception for one line names its rule and its reason:
@@ -275,8 +275,8 @@ versions of Bun and Node.js are in `.mise.toml`.
 
 The lint of CSS and SCSS is strict: Stylelint with every rule but the ones that
 kit turns off for a reason. Fix the code, not the rules: never relax them in
-`.stylelintrc.yml` or `.config/stylelint/kit.yml`. A lasting exception for every
-project goes to kit.
+`.stylelintrc.yml` or `.config/stylelint/base.yml`. A lasting exception for
+every project goes to kit.
 
 An exception for one line names its rule and its reason, in SCSS after `//`:
 `/* stylelint-disable-next-line <rule> -- <reason> */`.

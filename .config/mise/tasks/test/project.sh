@@ -154,7 +154,7 @@ FILE
     cat > "apps/${name}/tsconfig.json" << 'FILE'
 {
   "$schema": "https://www.schemastore.org/tsconfig.json",
-  "extends": "../../.config/typescript/kit.json",
+  "extends": "../../.config/typescript/base.json",
   "compilerOptions": {
     "paths": { "@/*": ["./src/*"] },
     "types": ["bun"]
@@ -227,7 +227,7 @@ if [[ ${layout} == mono ]]; then
     echo "test:project: a change of packages/lib affects the images: ${images}" >&2
     exit 1
   fi
-  # Without the check of kit.hcl, Bake ignores a misspelled field.
+  # Without the check of base.hcl, Bake ignores a misspelled field.
   sed -i.bak 's/purposes/purpose/' docker-bake.hcl
   if found=$(mise run --no-deps --output interleave lint:bake 2>&1) || [[ ${found} != *api.purpose* ]]; then
     echo "test:project: lint:bake misses a misspelled field: ${found}" >&2

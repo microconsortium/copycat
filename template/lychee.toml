@@ -1,5 +1,5 @@
-# Managed by kit: change it there.
-# Web links of the tracked Markdown; rumdl checks the local ones. Links that
+# Managed by the template: change it there.
+# Web links of tracked Markdown; rumdl checks the local ones. Links that
 # lychee cannot check go to .lycheeignore.
 scheme = ["https", "http"]
 # localhost and private networks are reachable from some machines only.

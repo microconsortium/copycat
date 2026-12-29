@@ -1,5 +1,5 @@
-# Managed by kit: change it there. The targets of every image in `images` of
-# docker-bake.hcl: <image>-dev, -test, -release, -export and -check.
+# Managed by the template: change it there. The targets of every image in
+# `images` of docker-bake.hcl: <image>-dev, -test, -release, -export and -check.
 
 # The environment sets the variables; `mise run bake list` shows them all.
 variable "REGISTRY" {

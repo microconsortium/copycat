@@ -2,11 +2,11 @@
 // first; never relax it here.
 {%- if mono %}
 // Only for the files outside the projects: each project has a tsconfig.json of
-// its own, which extends ../../.config/typescript/kit.json.
+// its own, which extends ../../.config/typescript/base.json.
 {%- endif %}
 {
   "$schema": "https://www.schemastore.org/tsconfig.json",
-  "extends": "./.config/typescript/kit.json",
+  "extends": "./.config/typescript/base.json",
   "compilerOptions": {
     // Imports of the project: the lint rejects `../`.
     "paths": { "@/*": ["./src/*"] },

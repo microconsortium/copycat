@@ -1,5 +1,5 @@
-# Managed by kit: change it there. What a build may load. An image adds rules
-# of its own in Dockerfile.rego beside its Dockerfile.
+# Managed by the template: change it there. What a build may load. An image adds
+# rules of its own in Dockerfile.rego beside its Dockerfile.
 package docker
 
 default allow := false

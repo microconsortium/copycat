@@ -1,7 +1,7 @@
 ---
 # Rules of Stylelint, owned by the project. The base rules of kit come first; a
 # lasting exception goes to kit, not here.
-extends: [./.config/stylelint/kit.yml]
+extends: [./.config/stylelint/base.yml]
 # The files that define custom properties, animations and custom media for the
 # others, such as src/styles/tokens.css. A pattern without a file fails.
 referenceFiles: []

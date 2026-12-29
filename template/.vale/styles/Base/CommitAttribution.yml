@@ -1,5 +1,5 @@
 ---
-# Managed by kit: change it there.
+# Managed by the template: change it there.
 # No links to a Claude session and no "Generated with Claude Code" lines.
 # Read raw, as the body skips links, up to the scissors of `commit -v`.
 extends: existence

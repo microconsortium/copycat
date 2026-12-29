@@ -1,7 +1,7 @@
 ---
 # Git hooks of this project. lint:lefthook rejects the job names of
-# .config/lefthook/kit.yml here. Local overrides go to .lefthook-local.yml.
+# .config/lefthook/base.yml here. Local overrides go to .lefthook-local.yml.
 extends:
-  - .config/lefthook/kit.yml
+  - .config/lefthook/base.yml
 # git runs a hook with any PATH, so mise picks the lefthook of this checkout.
 lefthook: mise exec -- lefthook

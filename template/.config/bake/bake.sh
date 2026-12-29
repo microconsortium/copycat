@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Managed by kit: change it there. The task bake of mise, whose arguments are in
-# .config/mise/conf.d/bake.toml.
+# Managed by the template: change it there. The task bake of mise, whose
+# arguments are in .config/mise/conf.d/bake.toml.
 set -euo pipefail
 
 buildx=docker-cli-plugin-docker-buildx

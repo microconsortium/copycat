@@ -43,7 +43,7 @@ before these rules, push once with `LEFTHOOK_EXCLUDE=commits`.
 ## Setup
 
 [mise](https://mise.jdx.dev) pins the base tools in
-`.config/mise/conf.d/kit.toml`, which comes from the template, and installs
+`.config/mise/conf.d/base.toml`, which comes from the template, and installs
 {%- if mono %}
 them only from `mise.lock`. Project tools and tasks go to `.mise.toml`. After
 a change to any config, `mise lock` in the root writes the locks.
@@ -97,7 +97,7 @@ Your own settings of mise go to `mise.local.toml`. git ignores every local
 config of mise, `*.local.toml`, such as `.config/mise/config.local.toml`.
 
 Tasks do not see the tools of your global config, by `project_tools_only` of
-`kit.toml`. A tool that a task needs goes to `[tools]` of `.mise.toml`, or only
+`base.toml`. A tool that a task needs goes to `[tools]` of `.mise.toml`, or only
 for you to `mise.local.toml`.
 
 `mise lsp` is a language server for the mise configs and no other TOML file.
@@ -107,18 +107,18 @@ tombi: `mise lsp` formats in the style of `mise fmt`, which differs from tombi
 and reorders keys.
 
 mise installs tools only through the backends in `enable_backends` of
-`kit.toml`. A project that needs another backend, such as `npm`, sets the
+`base.toml`. A project that needs another backend, such as `npm`, sets the
 whole list in `[settings]` of `.mise.toml`: its list replaces the base one.
 
 mise checks every download against the checksum in the lock. When the release
 of a tool, such as uv or rumdl, has attestations, mise checks them on every
-download too: `locked_verify_provenance` in `kit.toml`. Without it, mise
+download too: `locked_verify_provenance` in `base.toml`. Without it, mise
 trusts a lock entry that records them, and an edited lock could swap the tool.
 A tool without attestations has only its checksum: in a lock diff, check where
 its URL points.
 
 `mise run` and `mise x` download the Vale packages again when `.vale.ini` or
-`kit.toml` change: the `[deps]` provider `vale` of `kit.toml`, which
+`base.toml` change: the `[deps]` provider `vale` of `base.toml`, which
 `mise deps --list` shows. It runs in CI too; a job that does not need it passes
 `--no-deps`. A failed `vale sync` stops nothing, and the next mise command
 tries again.
@@ -175,7 +175,7 @@ git runs a hook with the `PATH` of its caller, such as an editor or an agent of
 another folder. So `lefthook: mise exec -- lefthook` in `.lefthook.yml` picks
 the lefthook of this checkout. lefthook reads this key from no extended file.
 
-lefthook merges `.config/lefthook/kit.yml` over `.lefthook.yml`, field by
+lefthook merges `.config/lefthook/base.yml` over `.lefthook.yml`, field by
 field. A job of `.lefthook.yml` named like a base job can add fields, such as
 `skip` or `exclude`, but the `glob` and `run` of the base win. Only
 `.lefthook-local.yml` overrides both. So the glob of a base job takes every
@@ -247,7 +247,7 @@ once; `mise run fmt` then rewraps the files, and long lines of YAML are by hand.
   `[skills]` of `.mise.toml`, on an entry with another path and on `[skills]`
   in another config.
 - **Git hooks**: lefthook merges a job of `.lefthook.yml` into the base job
-  of `.config/lefthook/kit.yml` with its name. `lint:lefthook` fails on such a
+  of `.config/lefthook/base.yml` with its name. `lint:lefthook` fails on such a
   job, on a setting that changes a base hook and without the key that runs the
   lefthook of mise; changes for one machine go to `.lefthook-local.yml`.
 - **Commit messages**: `lint:commits` checks the messages of the commits that
@@ -258,7 +258,7 @@ once; `mise run fmt` then rewraps the files, and long lines of YAML are by hand.
 {%- if has_python %}
 - **Python code**: Ruff formats and checks the tracked `*.py` and `*.pyi`
   files with every rule, the preview ones too. Its rules are in
-  `.config/ruff/kit.toml` of kit, which `.ruff.toml` extends; the rules that
+  `.config/ruff/base.toml` of kit, which `.ruff.toml` extends; the rules that
   kit turns off name their reasons there.
 - **Python types**: ty, with every rule as an error by `ty.toml`. Ruff and
   ty check for the Python of `requires-python` in `pyproject.toml`.
@@ -275,13 +275,13 @@ once; `mise run fmt` then rewraps the files, and long lines of YAML are by hand.
 {%- if has_typescript %}
 - **TypeScript code**: oxlint checks the tracked TypeScript and JavaScript
   files and the scripts of `.astro`, `.vue` and `.svelte` with every rule, the
-  nursery ones too. Its rules are in `.config/oxlint/kit.jsonc` of kit, which
+  nursery ones too. Its rules are in `.config/oxlint/base.jsonc` of kit, which
   `.oxlintrc.jsonc` extends; the rules that kit turns off name their reasons
   there. tsrs gives oxlint the types.
 - **TypeScript formatting**: oxfmt, by `.oxfmtrc.json`, on code, JSON, CSS,
   SCSS and Less. It does not format `.astro`, `.vue` and `.svelte`.
 - **TypeScript types**: tsc of `package.json`, by `tsconfig.json`, which
-  extends the strict options of `.config/typescript/kit.json`. See
+  extends the strict options of `.config/typescript/base.json`. See
   [Frameworks](#frameworks) for a framework with a check of its own.
 - **TypeScript structure**: oxlint fails on an import cycle, on `../` and on a
   function above the limits of size and complexity. The boundaries of the
@@ -293,7 +293,7 @@ once; `mise run fmt` then rewraps the files, and long lines of YAML are by hand.
 {%- endif %}
 {%- if has_css %}
 - **CSS and SCSS**: Stylelint checks the tracked `*.css` and `*.scss` files. Its
-  rules are in `.config/stylelint/kit.yml` of kit, which `.stylelintrc.yml`
+  rules are in `.config/stylelint/base.yml` of kit, which `.stylelintrc.yml`
   extends; the rules that kit turns off name their reasons there. `package.json`
   holds Stylelint and its plugins. See [Styles](#styles) for design tokens, BEM
   and frameworks.
@@ -333,7 +333,7 @@ outputs = []
 ```
 
 A lint task of the project that needs no network takes `tags = ["offline"]`;
-one that extends the `cached` template of `kit.toml` has the tag already.
+one that extends the `cached` template of `base.toml` has the tag already.
 
 ### Comments
 
@@ -426,7 +426,7 @@ A framework needs a few settings in the files of the project:
 
 - **Types**: a preset of the framework comes first in `extends` of
   `tsconfig.json`, so that the options of kit win:
-  `["astro/tsconfigs/strict", "./.config/typescript/kit.json"]`.
+  `["astro/tsconfigs/strict", "./.config/typescript/base.json"]`.
 
 - **Type check**: Astro and Next.js generate types first. Set their command in
   `.mise.toml`; for Next.js it is
@@ -708,7 +708,7 @@ run = "./build.sh"
 {%- if has_typescript %}
 - **TypeScript**: each project has a `package.json` with a `name` and a copy of
   the `tsconfig.json` in the root, without `files`, `apps` and `packages`. It
-  extends `../../.config/typescript/kit.json`. `bun install` in the root links
+  extends `../../.config/typescript/base.json`. `bun install` in the root links
   the projects: another one is a dependency with the version `workspace:*`.
 {%- endif %}
 
@@ -755,7 +755,7 @@ a monorepo.
 ## Template updates
 {%- if git_host == 'gitlab' %}
 
-The `lint` job of `.config/gitlab/kit.yml` runs `mise run -c lint` in every
+The `lint` job of `.config/gitlab/base.yml` runs `mise run -c lint` in every
 merge request. `.gitlab-ci.yml` includes it and belongs to the project.
 {%- if renovate and 'template' in renovate_updates %}
 
@@ -781,7 +781,7 @@ tracked or staged `.rej` files and conflict markers.
 
 `AGENTS.md` and this file end with a part of the project, under the comment of
 the `Project` heading. `CODEOWNERS` has the same rule between `# Project` and
-`# Managed by kit`.
+`# Managed by the template`.
 Project mise settings go to `.mise.toml`, lefthook jobs to `.lefthook.yml`,
 commit message rules to `.vale/styles/Project/`, and Vale words to the
 Project vocabulary. `README.md`, `DEVELOPMENT.md`,
@@ -851,7 +851,7 @@ new versions of the dependencies
 what it leaves open.
 {%- endif %}
 
-- Its rules are in `.config/renovate/kit.json5`, a managed file. A repository
+- Its rules are in `.config/renovate/base.json5`, a managed file. A repository
   adds its own `packageRules` in `.renovaterc.json5`.
 {%- if 'dependencies' in renovate_updates %}
 - It takes no version younger than {{ release_age_hours }} hours.
