@@ -17,6 +17,8 @@ fi
 
 # With CI set, mise installs no git hooks. The project is one of a developer.
 unset CI
+# kit limits uv to the Python of mise, which a project may lack.
+unset UV_LINK_MODE UV_PYTHON_DOWNLOADS UV_PYTHON_PREFERENCE
 
 work=$(mktemp -d)
 trap 'rm -rf "${work}"' EXIT
@@ -223,6 +225,12 @@ if [[ ${layout} == mono ]]; then
   images=$(MISE_AFFECTED_UNCOMMITTED=1 mise run --output interleave bake dev --affected --print | jq -r '.target | keys | map(select(endswith("-dev"))) | join(" ")')
   if [[ ${images} != api-dev ]]; then
     echo "test:project: a change of packages/lib affects the images: ${images}" >&2
+    exit 1
+  fi
+  # Without the check of kit.hcl, Bake ignores a misspelled field.
+  sed -i.bak 's/purposes/purpose/' docker-bake.hcl
+  if found=$(mise run --no-deps --output interleave lint:bake 2>&1) || [[ ${found} != *api.purpose* ]]; then
+    echo "test:project: lint:bake misses a misspelled field: ${found}" >&2
     exit 1
   fi
 fi
