@@ -114,7 +114,7 @@ one. `glab auth login` signs in: never put a token into a file or a command.
 
 ### Layout
 
-This repository is kit, a Copier template that generates projects and
+This repository is copycat, a Copier template that generates projects and
 a project of itself. [README.md](README.md) has the commands.
 
 | Path | Becomes |

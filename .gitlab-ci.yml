@@ -1,6 +1,6 @@
 ---
 # Releases, the config of the update bot, a trial project and the lint job of
-# kit in merge requests.
+# copycat in merge requests.
 stages: [prepare, test, release]
 
 include:

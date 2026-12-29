@@ -2,8 +2,9 @@
 #MISE description="Fix the hashes of the managed files with sha256sum"
 #MISE wait_for=["fmt:*"]
 
-# A task of kit only: writes the hash of each managed file in template/ to the
-# manifest. Files with an answer in them have no hash there: rendered() does it.
+# A task of copycat only: writes the hash of each managed file in template/ to
+# the manifest. Files with an answer in them have no hash there: rendered() does
+# it.
 set -euo pipefail
 
 manifest=template/.config/mise/managed.sha256.jinja

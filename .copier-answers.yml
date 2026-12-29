@@ -27,7 +27,7 @@ meta: false
 mono: false
 owner_team: '@microconsortium'
 project_description: ''
-project_slug: kit
-project_title: Kit
+project_slug: copycat
+project_title: copycat
 release_age_hours: 24
 renovate: false

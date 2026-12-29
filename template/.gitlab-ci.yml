@@ -1,5 +1,5 @@
 ---
-# The pipeline of this project. The lint job comes from kit; with a list of
+# The pipeline of this project. The lint job comes from copycat; with a list of
 # `stages`, keep `test` in it.
 include:
   - local: .config/gitlab/base.yml

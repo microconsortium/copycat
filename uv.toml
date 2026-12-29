@@ -1,4 +1,5 @@
-# Settings of uv for the lock of kit itself; a project gets template/uv.toml.
+# Settings of uv for the lock of copycat itself; a project gets
+# template/uv.toml.
 
 # uv takes no younger release: most malicious ones are gone by then.
 exclude-newer = "24 hours"

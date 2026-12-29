@@ -12,7 +12,7 @@ target-version = "py{{ python_version | replace('.', '') }}"
 force-exclude = true
 
 [lint]
-# kit pins Ruff, so the preview rules change only with its version.
+# copycat pins Ruff, so the preview rules change only with its version.
 preview = true
 select = ["ALL"]
 ignore = [
@@ -22,7 +22,7 @@ ignore = [
   "D213",         # D212 instead: the summary on the first docstring line
   "D413",         # no docstring convention asks for this blank line
 
-  # Rules against the conventions of kit.
+  # Rules against the conventions of copycat.
   # spellchecker:ignore-next-line
   "CPY001",       # LICENSE holds the license, not a notice per file
   "FIX002",       # a to-do with its issue may stay: TD rules and Vale check it

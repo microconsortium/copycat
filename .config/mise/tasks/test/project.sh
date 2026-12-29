@@ -4,8 +4,8 @@
 #USAGE   choices "meta" "mono" "bake"
 #USAGE }
 
-# A task of kit only: lint reads the template, this runs its hooks and tasks.
-# The answers bring in every tool but gh.
+# A task of copycat only: lint reads the template, this runs its hooks and
+# tasks. The answers bring in every tool but gh.
 set -euo pipefail
 
 layout=${usage_layout:?}
@@ -17,7 +17,7 @@ fi
 
 # With CI set, mise installs no git hooks. The project is one of a developer.
 unset CI
-# kit limits uv to the Python of mise, which a project may lack.
+# copycat limits uv to the Python of mise, which a project may lack.
 unset UV_LINK_MODE UV_PYTHON_DOWNLOADS UV_PYTHON_PREFERENCE
 # GitLab Runner sets this flag to true. Its name looks like a secret, so mise
 # would mask every "true" in the output of the tasks.
@@ -30,8 +30,8 @@ project=${work}/project
 
 # As from a release. Without a tag, the version in the project ends with a hash,
 # and typos may find a word in it.
-git clone --quiet . "${work}/kit"
-git -C "${work}/kit" tag v99.0.0
+git clone --quiet . "${work}/copycat"
+git -C "${work}/copycat" tag v99.0.0
 
 # A Dockerfile comes with its commands only for one language.
 languages='[python,typescript,css]'
@@ -41,8 +41,8 @@ if [[ ${layout} == meta ]]; then bake=false; fi
 copier copy --quiet --defaults --trust \
   --data "${layout}=true" --data adr=true --data git_host=gitlab \
   --data renovate=true --data "bake=${bake}" --data "languages=${languages}" \
-  "${work}/kit" "${project}"
-# Only what differs from the locks of kit is resolved anew. A monorepo keeps
+  "${work}/copycat" "${project}"
+# Only what differs from the locks of copycat is resolved anew. A monorepo keeps
 # one lock in its root, where the graphs have another path.
 if [[ ${layout} == mono ]]; then
   mkdir "${project}/.mise"
@@ -74,7 +74,7 @@ import { expect, test } from "bun:test";
 import { greet } from "./index";
 
 test("greets by name", () => {
-  expect(greet("kit")).toBe("Hello, kit");
+  expect(greet("copycat")).toBe("Hello, copycat");
 });
 FILE
   cat > "$1/app.css" << 'FILE'
@@ -202,10 +202,10 @@ mise lock
 if [[ ${layout} == mono ]]; then mise install --monorepo; else mise install; fi
 if [[ -f pyproject.toml ]]; then mise x -- uv lock; fi
 mise x -- bun install
-git config user.name kit
-git config user.email kit@localhost
+git config user.name copycat
+git config user.email copycat@localhost
 git add -A
-git commit --quiet -m "chore: create the project from kit"
+git commit --quiet -m "chore: create the project from copycat"
 git init --quiet --bare "${work}/origin.git"
 git remote add origin "${work}/origin.git"
 git push --quiet origin HEAD
@@ -217,7 +217,7 @@ git diff --exit-code
 if [[ ${layout} == mono ]]; then
   mise run '//...:test'
   # A change of the library reaches the project that uses it, and no other. In
-  # CI, mise would take the commits of kit from the variables of GitLab.
+  # CI, mise would take the commits of copycat from the variables of GitLab.
   export MISE_AFFECTED_BASE=HEAD MISE_AFFECTED_HEAD=HEAD
   echo >> packages/lib/src/acme_lib/app.py
   affected=$(mise run --affected --affected-uncommitted --affected-json test | jq -r '[.tasks[].name] | sort | join(" ")')

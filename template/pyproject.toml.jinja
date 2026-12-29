@@ -1,5 +1,5 @@
 {% if mono -%}
-# The uv workspace of the Python projects. kit created this file, and the
+# The uv workspace of the Python projects. copycat created this file, and the
 # project owns it. Each tool keeps its rules in its own file.
 
 # Packages for development only, such as pytest: `uv add --dev`.
@@ -13,7 +13,7 @@ dev = []
 # folder without a pyproject.toml.
 members = []
 {%- else -%}
-# The Python project: its metadata and dependencies. kit created this file,
+# The Python project: its metadata and dependencies. copycat created this file,
 # and the project owns it. Each tool keeps its rules in its own file.
 [project]
 name = "{{ project_slug }}"

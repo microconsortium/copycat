@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Lint .lefthook.yml: it keeps the base hooks of kit"
+#MISE description="Lint .lefthook.yml: it keeps the base hooks of copycat"
 #MISE tags=["offline"]
 
 # Managed by the template: change it there. A job of .lefthook.yml merges
@@ -56,11 +56,11 @@ fi
 jq -r --slurpfile base "${work}/base.json" '
   . as $merged
   | $base[0] | to_entries[] | select(.value | type == "object")
-  | .key as $hook | .value as $kit | ($merged[$hook] // {}) as $here
-  | (($kit | del(.jobs)) + ($here | del(.jobs)) | keys[]
-      | select($kit[.] != $here[.])
+  | .key as $hook | .value as $expected | ($merged[$hook] // {}) as $here
+  | (($expected | del(.jobs)) + ($here | del(.jobs)) | keys[]
+      | select($expected[.] != $here[.])
       | "\($hook): \(.) changes the base hook"),
-    ($kit.jobs[]? | . as $job
+    ($expected.jobs[]? | . as $job
       | select(([$here.jobs[]? | select(.name == $job.name)] | first) != $job)
       | "\($hook): the job \($job.name) changes the base job: rename it")
 ' "${work}/merged.json" > "${work}/changes"

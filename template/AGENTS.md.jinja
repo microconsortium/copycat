@@ -182,7 +182,7 @@ Docker Bake builds the images. `docker-bake.hcl` lists them, and
 - `mise run bake scan` builds the release images and scans them with Trivy for
   vulnerabilities, secrets and unsafe settings.
 
-The policy of kit allows a base image only with a digest, as in
+The policy of copycat allows a base image only with a digest, as in
 `alpine:3.25@sha256:…`. `mise run fmt:dockerfile-pin` adds it to a Dockerfile.
 Start each Dockerfile with `# check=error=true`, and give a git source in `ADD`
 the full hash of its commit. Keep `.config/bake/policy.rego` as it is. Pass
@@ -225,13 +225,13 @@ error, complexipy, tach, deptry and `uv lock --check`. Fix the code, not the
 rules: never relax them in `.ruff.toml`, `ty.toml`, `.complexipy.toml`,
 `tach.toml` or `.config/ruff/base.toml`. Each tool keeps its rules in its own
 file, not in `pyproject.toml`. A lasting exception for every project goes to
-kit.
+copycat.
 
 An exception for one line names its rule and, where the tool asks, its
 reason: `# ruff: ignore[<rule-name>]`, `# ty: ignore[<rule>]`,
 `# complexipy: ignore` on the `def` line, `# tach-ignore(<reason>) <module>`.
 Ruff rejects `# noqa` and rule codes. The `--add-ignore` flags and
-`complexipy --snapshot-create` are only for code from before kit.
+`complexipy --snapshot-create` are only for code from before copycat.
 A new module goes to `tach.toml` with `tach mod`, and `tach sync` writes its
 dependencies.
 {%- endif %}
@@ -246,12 +246,12 @@ Bun manages the packages, never npm, pnpm or Yarn: `bun add <package>`,
 `bun run <script>` runs a script, `bun test` the tests. The versions of Bun
 and Node.js are in `.mise.toml`, the one of TypeScript in `package.json`.
 
-The lint of TypeScript is strict: oxlint with every rule but the ones that kit
-turns off for a reason, tsc with its strict options, knip and a frozen
+The lint of TypeScript is strict: oxlint with every rule but the ones that
+copycat turns off for a reason, tsc with its strict options, knip and a frozen
 `bun.lock`. Fix the code, not the rules: never relax them in
 `.oxlintrc.jsonc`, `tsconfig.json`, `.knip.jsonc`, `.config/oxlint/base.jsonc`
 or `.config/typescript/base.json`. A lasting exception for every project goes
-to kit.
+to copycat.
 
 An exception for one line names its rule and its reason:
 `// oxlint-disable-next-line <plugin>/<rule> -- <reason>`. For a type it is
@@ -275,9 +275,9 @@ versions of Bun and Node.js are in `.mise.toml`.
 {%- endif %}
 
 The lint of CSS and SCSS is strict: Stylelint with every rule but the ones that
-kit turns off for a reason. Fix the code, not the rules: never relax them in
+copycat turns off for a reason. Fix the code, not the rules: never relax them in
 `.stylelintrc.yml` or `.config/stylelint/base.yml`. A lasting exception for
-every project goes to kit.
+every project goes to copycat.
 
 An exception for one line names its rule and its reason, in SCSS after `//`:
 `/* stylelint-disable-next-line <rule> -- <reason> */`.

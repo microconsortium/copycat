@@ -48,10 +48,10 @@ Copier asks `renovate` only with `gitlab`. The bot opens merge requests with new
 versions in this repository. With `meta`, it also does so in the repositories of
 `[bootstrap.repos]`.
 
-- `renovate_updates`: `template` follows the releases of kit, `dependencies`
+- `renovate_updates`: `template` follows the releases of copycat, `dependencies`
   those of the project.
 - `renovate_automerge`: the bot merges only once CI passes. `minor` includes the
-  patches and the weekly lock files. Both include the patches of kit.
+  patches and the weekly lock files. Both include the patches of copycat.
 - `renovate_major`: `false` keeps each major version in the Dependency Dashboard
   until a tick there.
 
@@ -109,7 +109,7 @@ Copier ask it, and `--ask 'comment_*'` all five.
 
 Everything else comes with a strict value already set. The configs that belong
 to you, such as `.ruff.toml` or `.oxlintrc.jsonc`, can override a rule. The rest
-changes only in kit.
+changes only in copycat.
 
 ## Create without questions
 
@@ -117,7 +117,7 @@ changes only in kit.
 answers that differ:
 
 ```bash
-uvx copier copy --trust --defaults --data 'languages=[python]' gl:microconsortium/kit my-project
+uvx copier copy --trust --defaults --data 'languages=[python]' gl:microconsortium/copycat my-project
 ```
 
 ## Keep your own defaults
@@ -134,4 +134,4 @@ defaults:
   git_host: gitlab
 ```
 
-They replace the defaults of kit in new projects.
+They replace the defaults of copycat in new projects.

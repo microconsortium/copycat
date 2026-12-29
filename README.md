@@ -1,20 +1,20 @@
-# kit
+# copycat
 
-![kit by microconsortium](docs/brand/svg/kit-readme-banner.svg)
+![copycat by microconsortium](docs/brand/svg/copycat-readme-banner.svg)
 
 AI-native project foundation by microconsortium: the harness for reliable coding
 agents. It brings AGENTS.md, skills, linters and git hooks to every stack.
 
-kit is a project template for any language. One command creates a repository
+copycat is a project template for any language. One command creates a repository
 with everything it needs before the first line of code. From then on, checks
-guard every commit. One more command brings in each new version of kit.
+guard every commit. One more command brings in each new version of copycat.
 
 ```mermaid
 flowchart LR
-    kit[kit] -- create --> project[Your project]
+    copycat[copycat] -- create --> project[Your project]
     project -- commit --> checks{Checks}
     checks -- pass --> history[(Git history)]
-    kit -. update .-> project
+    copycat -. update .-> project
 ```
 
 ## What you get
@@ -29,12 +29,12 @@ flowchart LR
   project pins, on every machine.
 - **Rules for people.** Contribution and security rules, code owners, a license
   and editor settings.
-- **Updates that keep your work.** A new version of kit changes only what
-  belongs to kit.
+- **Updates that keep your work.** A new version of copycat changes only what
+  belongs to copycat.
 
 ## Quick start
 
-kit runs on macOS and Linux; on Windows, use WSL.
+copycat runs on macOS and Linux; on Windows, use WSL.
 
 ### Install three programs
 
@@ -49,11 +49,11 @@ With [Homebrew](https://brew.sh): `brew install git uv mise`.
 ### Create the project
 
 ```bash
-uvx copier copy --trust gl:microconsortium/kit my-project
+uvx copier copy --trust gl:microconsortium/copycat my-project
 ```
 
 Copier asks the [questions](docs/questions.md) about the project: Enter keeps
-the default. `--trust` lets kit run `git init` in the new folder.
+the default. `--trust` lets copycat run `git init` in the new folder.
 
 ### Install the tools
 
@@ -76,7 +76,7 @@ If `mise lock` says that a dependency graph is unavailable, run it again after
 
 ```bash
 git add -A
-git commit -m "chore: create the project from kit"
+git commit -m "chore: create the project from copycat"
 ```
 
 The git hooks check the commit: once it passes, the project is ready. Every
@@ -102,9 +102,9 @@ mise lock
 mise install
 ```
 
-Copier brings in the new versions of kit and keeps your answers. `mise lock` and
+Copier brings in the new versions of copycat and keeps your answers. `mise lock` and
 `mise install` then set up the tools of the new version. What each version
-changes: [releases](https://gitlab.com/microconsortium/kit/-/releases).
+changes: [releases](https://gitlab.com/microconsortium/copycat/-/releases).
 
 A change that clashes with your edits goes to a `.rej` file beside its file.
 Apply it by hand and delete the `.rej` file. The hooks reject a commit while one
@@ -112,7 +112,7 @@ is left.
 
 | Files | Who changes them |
 | --- | --- |
-| with the line `Managed by kit: change it there` or in `.config/mise/managed.sha256` | only [kit](CONTRIBUTING.md): the hooks reject edits here |
+| with the line `Managed by the template: change it there` or in `.config/mise/managed.sha256` | only [copycat](CONTRIBUTING.md): the hooks reject edits here |
 | `AGENTS.md`, `CONTRIBUTING.md`, `CODEOWNERS` | both: you write only under the `Project` heading |
 | the rest, such as `README.md` and `.mise.toml` | you: an update never overwrites them |
 
@@ -131,12 +131,12 @@ and more:
 
 ## Learn more
 
-- [CONTRIBUTING.md](CONTRIBUTING.md): how to change kit and its checks.
-- [Releases](docs/releases.md): how kit numbers and publishes its versions.
-- [Architecture decisions](docs/adr/README.md): why kit works the way it does.
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to change copycat and its checks.
+- [Releases](docs/releases.md): how copycat numbers and publishes its versions.
+- [Architecture decisions](docs/adr/README.md): why copycat works the way it does.
 - [DEVELOPMENT.md](DEVELOPMENT.md): how to give the tools to other coding
   agents.
 - [SECURITY.md](SECURITY.md): how to report a vulnerability.
-- [Issues](https://gitlab.com/microconsortium/kit/-/issues): questions, bugs and
+- [Issues](https://gitlab.com/microconsortium/copycat/-/issues): questions, bugs and
   ideas.
-- [Apache-2.0](LICENSE): the license of kit.
+- [Apache-2.0](LICENSE): the license of copycat.

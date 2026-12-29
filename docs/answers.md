@@ -51,7 +51,7 @@ A Python project from before `uv.toml` creates it with one line,
 `exclude-newer = "24 hours"`.
 
 With more than 24 hours, the first `bun install` can refuse a fresh package of
-kit. Run it once with `--minimum-release-age 86400`: `bun.lock` keeps the
+copycat. Run it once with `--minimum-release-age 86400`: `bun.lock` keeps the
 version.
 
 ## Meta-repository
@@ -88,7 +88,7 @@ It also needs `meta=false`: a repository is one or the other.
 
 ### What the bot updates
 
-`renovate_updates=[dependencies]` stops the releases of kit. The lint tools and
+`renovate_updates=[dependencies]` stops the releases of copycat. The lint tools and
 the bot come with them, so update by hand. `[template]` stops the rest.
 
 The next run closes the untouched merge requests of what you turned off. With
@@ -100,12 +100,12 @@ The next run closes the untouched merge requests of what you turned off. With
 repository of the bot also needs two settings of GitLab. They are under
 `Update bot` in `CONTRIBUTING.md` of the project.
 
-Patches of kit merge too: they need no manual work. Its other releases and
+Patches of copycat merge too: they need no manual work. Its other releases and
 major versions always wait for a person. So do minor ones before 1.0.
 
 ## Agents
 
-`agents=[claude-code]` names every agent to keep. The update deletes what kit
+`agents=[claude-code]` names every agent to keep. The update deletes what copycat
 owns of the others, such as `.claude/settings.json`. The rest is yours, so
 delete it by hand:
 
@@ -134,7 +134,7 @@ mise x -- copier recopy --overwrite --defaults --trust --data 'languages=[typesc
 ```
 
 Do you have code already? `CONTRIBUTING.md` of the project has a section per
-language, such as `Python code from before kit`.
+language, such as `Python code from before copycat`.
 
 ### Python
 

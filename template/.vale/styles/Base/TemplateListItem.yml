@@ -1,6 +1,6 @@
 ---
 # Managed by the template: change it there.
-# For the files with text of kit, such as AGENTS.md: a fixed limit.
+# For the files with text of copycat, such as AGENTS.md: a fixed limit.
 extends: occurrence
 message: "List item of %d words: keep it to 50 or make it a paragraph."
 level: error

@@ -1,12 +1,12 @@
 # Options
 
-A new setting is a question, a config of kit or one of the project. How to add a
+A new setting is a question, a config of copycat or one of the project. How to add a
 question to `copier.yml`: [CONTRIBUTING.md](../CONTRIBUTING.md#options).
 
 ## Choose the place
 
 A question costs every user a decision. Its answer stays in the project, where a
-new default of kit cannot reach it. A change of a managed file does.
+new default of copycat cannot reach it. A change of a managed file does.
 
 Take the first place that fits:
 
@@ -35,16 +35,16 @@ a project may change, so the tools cannot disagree:
 | Markdown limits | the Vale rules, `CONTRIBUTING.md` | `markdown_*` |
 | age of a new release | `release-age.toml` of mise, `uv.toml`, `bunfig.toml`, `base.json5` of Renovate | `release_age_hours` |
 | Python version | `python-version.toml` of mise, `pyproject.toml`; from there Ruff, ty and uv | `python_version` |
-| indent of 2 spaces | `.editorconfig`, ryl, yamlfmt, tombi, oxfmt, shfmt | kit, fixed |
-| double quotes | ryl, tombi, Ruff, oxfmt | kit, fixed |
-| LF line ends | `.editorconfig`, `.gitattributes`, yamlfmt, tombi, oxfmt, Ruff | kit, fixed |
+| indent of 2 spaces | `.editorconfig`, ryl, yamlfmt, tombi, oxfmt, shfmt | copycat, fixed |
+| double quotes | ryl, tombi, Ruff, oxfmt | copycat, fixed |
+| LF line ends | `.editorconfig`, `.gitattributes`, yamlfmt, tombi, oxfmt, Ruff | copycat, fixed |
 
-Such a setting is a question only if kit passes lint with every allowed value.
+Such a setting is a question only if copycat passes lint with every allowed value.
 
 - `lint:manifest` checks both ends of `line_length` and `release_age_hours`;
 - `test:project` runs Vale at the least limits, which are the defaults.
 
-The fixed ones fail this. The YAML and TOML of kit fail with 4 spaces, single quotes
+The fixed ones fail this. The YAML and TOML of copycat fail with 4 spaces, single quotes
 or CRLF.
 
 ## Choose the value
@@ -55,6 +55,6 @@ own file.
 Rules and thresholds of a tool are never a visible question. Nor is a strict or
 a relaxed profile: it would double the renders to test.
 
-Code from before kit keeps the strict rules too. It records what fails today and
+Code from before copycat keeps the strict rules too. It records what fails today and
 fixes it over time. [The template](../template/CONTRIBUTING.md.jinja) has a
-section for each language, such as `Python code from before kit`.
+section for each language, such as `Python code from before copycat`.
