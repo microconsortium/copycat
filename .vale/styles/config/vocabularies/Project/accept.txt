@@ -9,4 +9,3 @@ microconsortium
 pipx
 Projen
 pyproject
-tpl
