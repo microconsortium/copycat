@@ -88,6 +88,29 @@ commit message follows the [rules](CONTRIBUTING.md#commit-messages), as in
 If a step fails, `mise doctor project` names what is missing and the command
 that fixes it.
 
+## Give a task to an agent
+
+copycat brings the rules, the tools and the checks. Skills add a way of work,
+here from [mattpocock/skills](https://github.com/mattpocock/skills). Read a skill
+before you add it: agents act on its instructions.
+
+```bash
+mise skills add github:mattpocock/skills \
+  skills/productivity/{grill-me,grilling} \
+  skills/engineering/{implement,tdd,code-review}
+mise run fmt
+git add .mise.toml mise.lock
+git commit -m "chore: add skills for the agents"
+```
+
+Then three messages finish a task, as in Claude Code:
+
+| You write | The agent | copycat gives |
+| --- | --- | --- |
+| `/grill-me Add a page with the list of orders` | asks until the task is clear | the rules in `AGENTS.md` |
+| `/implement What we agreed, on a new branch` | writes, tests, reviews and commits the code | the guard and the git hooks |
+| `Open a merge request` | pushes and describes the change | `glab` or `gh`, and the `lint` job of GitLab |
+
 ## Everyday commands
 
 | To | Run |
