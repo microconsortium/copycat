@@ -1,6 +1,6 @@
 ---
 # Managed by the template: change it there.
-# For the files with text of kit, such as AGENTS.md: a fixed limit.
+# For the files with text of copycat, such as AGENTS.md: a fixed limit.
 extends: existence
 message: "Heading over 60 characters: shorten it."
 level: error

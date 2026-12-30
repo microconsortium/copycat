@@ -202,7 +202,7 @@ run = [
   "! git grep --cached -n -E '^(<<<<<<< |>>>>>>> )' -- .",
 ]
 
-# The managed files against the hashes that kit renders for the answers of
+# The managed files against the hashes that copycat renders for the answers of
 # this project. macOS before sha256sum has only shasum.
 [tasks."lint:managed"]
 description = "Lint managed files offline against their hashes with sha256sum"

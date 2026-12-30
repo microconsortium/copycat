@@ -33,6 +33,6 @@ while IFS= read -r path; do
 done < "${work}/paths"
 
 if [[ ${different} -ne 0 ]]; then
-  echo "lint:template: managed files differ; change them in kit or update this project" >&2
+  echo "lint:template: managed files differ; change them in copycat or update this project" >&2
   exit 1
 fi

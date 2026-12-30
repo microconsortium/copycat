@@ -240,7 +240,7 @@ once; `mise run fmt` then rewraps the files, and long lines of YAML are by hand.
   does not read, warnings included.
 - **Managed files**: `lint:managed` checks the `managed` files offline in
   `pre-commit` with `sha256sum --check` against `.config/mise/managed.sha256`,
-  which kit renders for the answers of this project. `lint:template` renders
+  which copycat renders for the answers of this project. `lint:template` renders
   the template pinned in `.copier-answers.yml` with Copier and diffs them, the
   Vale rules without a hash included. It needs access to the template
   repository and does not run in the `pre-commit` hook.

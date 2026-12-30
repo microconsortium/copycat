@@ -92,19 +92,25 @@ pre-commit:
     # The rules of hadolint and dockerfmt: lint:hadolint runs lint:dockerfmt
     # first.
     - name: hadolint
-      glob: ["*Dockerfile", .hadolint.yaml]
+      glob: ["*[Dd]ockerfile*", "*[Cc]ontainerfile*", .hadolint.yaml]
       run: mise run --no-deps lint:hadolint
+      skip:
+        - run: test ! -f .config/mise/conf.d/bake.toml
+    # A build fails on what its checks find.
+    - name: dockerfile-check
+      glob: ["*[Dd]ockerfile*", "*[Cc]ontainerfile*"]
+      run: mise run --no-deps lint:dockerfile-check
       skip:
         - run: test ! -f .config/mise/conf.d/bake.toml
     # The rules that hadolint lacks.
     - name: droast
-      glob: ["*Dockerfile", "*droast.toml"]
+      glob: ["*[Dd]ockerfile*", "*[Cc]ontainerfile*", "*droast.toml"]
       run: mise run --no-deps lint:droast
       skip:
         - run: test ! -f .config/mise/conf.d/bake.toml
     # Every base image has a digest.
     - name: dockerfile-pin
-      glob: ["*Dockerfile", .dockerfile-pin.yaml]
+      glob: ["*[Dd]ockerfile*", "*[Cc]ontainerfile*", .dockerfile-pin.yaml]
       run: mise run --no-deps lint:dockerfile-pin
       skip:
         - run: test ! -f .config/mise/conf.d/bake.toml

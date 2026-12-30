@@ -8,7 +8,7 @@ lint:
   interruptible: true  # a newer pipeline may cancel it
   variables:
     GIT_DEPTH: "0"  # betterleaks scans the whole history
-    # lint:template clones kit: over HTTPS, as a job has no SSH key.
+    # lint:template clones copycat: over HTTPS, as a job has no SSH key.
     GIT_CONFIG_COUNT: "1"
     GIT_CONFIG_KEY_0: url.https://gitlab.com/.insteadOf
     GIT_CONFIG_VALUE_0: "git@gitlab.com:"
