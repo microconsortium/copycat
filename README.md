@@ -25,6 +25,8 @@ flowchart LR
   OpenCode: you choose which agents.
 - **A guard for coding agents.** It stops reads of secrets, edits of copycat's
   files and skipped git hooks.
+- **A process for coding agents, if you want one.** A larger change starts with
+  a spec and ends with a review.
 - **Checks before every commit.** Git hooks check the formatting, the spelling,
   secrets and the commit message. A push also checks the prose and the links.
 - **The same tools for everyone.** mise installs every tool in the version the

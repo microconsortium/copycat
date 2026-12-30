@@ -194,6 +194,32 @@ reminds an agent of the rules and stops no hostile one. Without jq, as before
 Codex runs the hooks of a project only after you trust them. Type `/hooks` there
 once, and again when `.codex/hooks.json` changes.
 {%- endif %}
+{%- if agent_workflow %}
+
+## Agent workflow
+
+A larger change starts with a spec and ends with a review. `AGENTS.md` tells the
+agents when to use each part:
+
+- **`spec`**: a skill that asks you about the task and writes the requirements
+  to `docs/specs/`. You confirm them.
+- **`pre-merge`**: a skill that runs the checks, gets a fresh review, simplifies
+  the change and tries the app.
+- **`mise run check`**: the offline lint and your tests.
+  `.config/agents/check.sh` runs it after each turn that changed files. A
+  failure goes back to the agent, at most three times in a turn.
+
+Name a skill to start it yourself, such as `/spec` in Claude Code. The template
+owns both: a skill of your own needs another name.
+
+The check delays the end of a turn, so give it only fast tests. Set their
+command in `.mise.toml`:
+
+```toml
+[tasks.check]
+vars.tests = "{% if mono %}mise run //...:test{% else %}mise run test{% endif %}"
+```
+{%- endif %}
 
 ## Lint
 
@@ -258,7 +284,7 @@ once; `mise run fmt` then rewraps the files, and long lines of YAML are by hand.
   or `AGENTS.override.md`, which hide `AGENTS.md` too.
 - **Skills**: `lint:skills` fails on an own skill without its entry in
   `[skills]` of `.mise.toml`, on an entry with another path and on `[skills]`
-  in another config.
+  in another config of the project.
 - **Git hooks**: lefthook merges a job of `.lefthook.yml` into the base job
   of `.config/lefthook/base.yml` with its name. `lint:lefthook` fails on such a
   job, on a setting that changes a base hook and without the key that runs the

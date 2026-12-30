@@ -12,7 +12,10 @@ pre-commit:
     - name: manifest
       glob: [copier.yml, template/**]
       run: mise run --no-deps lint:manifest
-    # The cases of the guard of the agents.
+    # The cases of the hooks of the agents.
     - name: guard
-      glob: [template/.config/agents/guard.*, "template/.{agents,claude,codex}/*.json"]
+      glob: &hooks [template/.config/agents/*, "template/.{agents,claude,codex}/*.json.jinja"]
       run: mise run --no-deps lint:guard
+    - name: check
+      glob: *hooks
+      run: mise run --no-deps lint:check

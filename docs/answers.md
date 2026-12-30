@@ -120,6 +120,19 @@ A new agent needs a recopy, which also adds the lines of Claude Code to
 mise x -- copier recopy --overwrite --defaults --trust --data 'agents=[claude-code,codex]'
 ```
 
+## Agent workflow
+
+`agent_workflow=true` needs only an update. Then `mise install` links the skills,
+and `Agent workflow` in `CONTRIBUTING.md` of the project shows how to add your
+tests. With Codex, type `/hooks` and trust the new hook.
+
+These skills of [mattpocock/skills](https://github.com/mattpocock/skills) go well
+with it: `tdd`, `diagnosing-bugs` and `domain-modeling`. Read a skill first, then
+add it with `mise skills add`.
+
+`agent_workflow=false` deletes the skills and the check. Your specs in
+`docs/specs/` stay.
+
 ## Python version
 
 `python_version=3.15` reaches only mise by itself. `requires-python` and the

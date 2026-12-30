@@ -449,8 +449,9 @@ The lint here does not see what only a project gets, such as `.jinja` files:
 - **Renders**: `lint:manifest`, of copycat only, gives every question each value
   and checks the hashes and both ends of `line_length` and
   `release_age_hours`.
-- **Guard**: `lint:guard`, of copycat only, runs the guard of the agents on the
-  events in it. A bypass that you found becomes a case there.
+- **Hooks of the agents**: `lint:guard` and `lint:check`, of copycat only, run
+  the scripts of `.config/agents/` on the events in them. A bypass that you found
+  becomes a case there.
 
 ### Linters
 

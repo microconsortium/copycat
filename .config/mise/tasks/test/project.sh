@@ -40,7 +40,8 @@ bake=true
 if [[ ${layout} == meta ]]; then bake=false; fi
 copier copy --quiet --defaults --trust \
   --data "${layout}=true" --data adr=true --data git_host=gitlab \
-  --data renovate=true --data "bake=${bake}" --data "languages=${languages}" \
+  --data renovate=true --data agent_workflow=true \
+  --data "bake=${bake}" --data "languages=${languages}" \
   "${work}/copycat" "${project}"
 # Only what differs from the locks of copycat is resolved anew. A monorepo keeps
 # one lock in its root, where the graphs have another path.

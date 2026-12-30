@@ -1,0 +1,20 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Managed by the template: change it there. The skills of the template and the
+# check of an agent, for the answer `agent_workflow`.
+
+[skills]
+spec = { source = "path:.agents/skills/spec" }
+pre-merge = { source = "path:.agents/skills/pre-merge" }
+
+# .config/agents/check.sh runs it at the end of a turn. A project adds its fast
+# tests in .mise.toml: `vars.tests = "bun test"` under [tasks.check].
+[tasks.check]
+description = "Check a change with the offline lint and the tests"
+vars.tests = "true"
+# Both run, so that an agent sees all failures at once.
+run = '''
+failed=0
+mise run -c --tag offline || failed=1
+{ {{ vars.tests }}; } || failed=1
+exit $failed
+'''

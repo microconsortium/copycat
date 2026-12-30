@@ -11,6 +11,10 @@
 {%- if has_antigravity %}
 /.agents/hooks.json @microconsortium
 {%- endif %}
+{%- if agent_workflow %}
+/.agents/skills/pre-merge/ @microconsortium
+/.agents/skills/spec/ @microconsortium
+{%- endif %}
 /.agnix.toml @microconsortium
 {%- if has_claude %}
 /.claude/hooks/mise-env.sh @microconsortium
@@ -18,6 +22,9 @@
 {%- endif %}
 {%- if has_codex %}
 /.codex/hooks.json @microconsortium
+{%- endif %}
+{%- if agent_workflow %}
+/.config/agents/check.sh @microconsortium
 {%- endif %}
 /.config/agents/forbidden @microconsortium
 {%- if agents %}
@@ -60,6 +67,9 @@
 {%- if has_typescript %}
 /.config/mise/conf.d/typescript.toml @microconsortium
 {%- endif %}
+{%- if agent_workflow %}
+/.config/mise/conf.d/workflow.toml @microconsortium
+{%- endif %}
 {%- if mono %}
 /.config/mise/conf.d/workspace.toml @microconsortium
 {%- endif %}
@@ -98,6 +108,9 @@
 /.miserc.toml @microconsortium
 {%- endif %}
 {%- if has_opencode %}
+{%- if agent_workflow %}
+/.opencode/plugins/check.js @microconsortium
+{%- endif %}
 /.opencode/plugins/guard.js @microconsortium
 {%- endif %}
 /.oxfmtrc.json @microconsortium
@@ -115,6 +128,9 @@
 /SECURITY.md @microconsortium
 {%- if adr %}
 /adrs.toml @microconsortium
+{%- endif %}
+{%- if agent_workflow %}
+/docs/specs/README.md @microconsortium
 {%- endif %}
 /lychee.toml @microconsortium
 {%- if meta %}

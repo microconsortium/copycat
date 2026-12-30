@@ -62,12 +62,23 @@ The last two come up only when the bot updates the dependencies.
 | Question | Default | Gives the project |
 | --- | --- | --- |
 | `agents` | all four | the config of each coding agent |
+| `agent_workflow` | `false` | a process for the coding agents |
 | `languages` | none | strict tools for each language |
 | `python_version` | `3.14` | the Python of mise, `3.12` to `3.15` |
 
 The agents are `claude-code`, `codex`, `opencode` and `antigravity`. Each one
 gets a guard. It stops reads of secrets, edits of copycat's files and skipped git
 hooks. `AGENTS.md` and the skills come with every answer.
+
+With `agent_workflow`, a larger change starts with a spec and ends with a review:
+
+- the `spec` skill asks about the task and writes the requirements to
+  `docs/specs/`;
+- the `pre-merge` skill runs the checks, gets a fresh review and tries the app;
+- `mise run check` runs after each turn that changed files. A failure goes back to
+  the agent, at most three times in a turn.
+
+Say no when the team has a process of its own. Copier asks it only with an agent.
 
 | Language | Tools |
 | --- | --- |

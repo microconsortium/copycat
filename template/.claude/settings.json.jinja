@@ -34,6 +34,20 @@
         ]
       }
     ],
+{%- if agent_workflow %}
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f \"$CLAUDE_PROJECT_DIR/.config/agents/check.sh\" ] || sh \"$CLAUDE_PROJECT_DIR/.config/agents/check.sh\" claude",
+            "timeout": 300,
+            "statusMessage": "mise run check"
+          }
+        ]
+      }
+    ],
+{%- endif %}
     "SessionStart": [
       {
         "hooks": [

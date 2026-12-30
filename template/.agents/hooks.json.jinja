@@ -1,4 +1,15 @@
 {
+{%- if agent_workflow %}
+  "check": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "for dir in .. .; do check=$dir/.config/agents/check.sh; [ ! -f $check ] || { sh $check antigravity; exit 0; }; done; echo '{}'",
+        "timeout": 300
+      }
+    ]
+  },
+{%- endif %}
   "guard": {
     "PreToolUse": [
       {

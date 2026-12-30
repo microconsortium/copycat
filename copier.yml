@@ -60,6 +60,12 @@ _exclude:
   - "{% if agents is defined and 'antigravity' not in agents %}/.agents/hooks.json{% endif %}"
   # Without agents, no guard of their tool calls.
   - "{% if agents is defined and not agents %}/.config/agents/guard.*{% endif %}"
+  # Without the process of agents, no skills, specs or check; the guard of adr.
+  - "{% if agent_workflow is not defined or not agent_workflow %}/.agents/skills{% endif %}"
+  - "{% if agent_workflow is not defined or not agent_workflow %}/docs/specs{% endif %}"
+  - "{% if agent_workflow is not defined or not agent_workflow %}/.config/agents/check.sh{% endif %}"
+  - "{% if agent_workflow is not defined or not agent_workflow %}/.config/mise/conf.d/workflow.toml{% endif %}"
+  - "{% if agent_workflow is not defined or not agent_workflow %}/.opencode/plugins/check.js{% endif %}"
   # Only the files of the languages of the answer; the same guard as adr. Not
   # has_python: an old version may not compute it.
   - "{% if languages is not defined or 'python' not in languages %}/.config/mise/conf.d/python.toml{% endif %}"
@@ -282,6 +288,13 @@ has_antigravity:
   type: bool
   default: "{{ 'antigravity' in agents }}"
   when: false
+agent_workflow:
+  type: bool
+  help: >-
+    A process for the coding agents: skills that write a spec and check a change
+    before its merge, and a check at the end of each turn
+  default: false  # --defaults changes no process of an existing project
+  when: "{{ agents | length > 0 }}"
 languages:
   type: str
   help: >-

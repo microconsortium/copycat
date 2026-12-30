@@ -17,7 +17,7 @@ b8f4ccf77700924e7842030ab9874ea98e7d31420f348e467d4cac58248e7fb6  .config/better
 0211fc80c97b345de1086cd652bf1d92cd57f345e8a8f97f271142094b346360  .config/mise/tasks/lint/commits.sh
 9077155e113904f46441d7b4594a8c5e98d7069d88a061f2975227693628e0c7  .config/mise/tasks/lint/lefthook.sh
 a1dd19cb14ea502ca2f5f16f68bd638ae45780647ee6446a6ae6e50214eab5bf  .config/mise/tasks/lint/mise.sh
-e3a4019b171fa83d10f3d6f7d20a8f882d9f063363478c63bc5931f9a1bda552  .config/mise/tasks/lint/skills.sh
+1a1aab85e6bf20d794e9796a5a4bdfff006d85aa0cddb6c7941ee18391eb8fd1  .config/mise/tasks/lint/skills.sh
 d7d3494092568905ccc898065c15fd1e8c32df85c830a022cc43a3f61cd531de  .config/mise/tasks/lint/template.sh
 {{ rendered('.editorconfig') }}
 6a20fe6d434dc1f1031bc5086741cd4c4d21efaecab1c7c54e88741f679745ed  .gitattributes
@@ -67,18 +67,28 @@ cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE
 6bcdde08eb8b40ac807790c0c6017ae16ee3c3fa61eb45ad70bd157c742f4829  .config/agents/guard.jq
 8c88a0d3f20bdc995a93e5967e6ee7e1f80c8c26f563165459759a66bb5e3a65  .config/agents/guard.sh
 {%- endif %}
+{%- if agent_workflow %}
+8003a101be2789d8f78099ff8d3c365d1968fcaf6eeaf27fd6e5c8322cf9b8dc  .agents/skills/pre-merge/SKILL.md
+e8b3dd93db1ea545bac48a2d239cde667902a622fa4f595b266c7118705ce3bb  .agents/skills/spec/SKILL.md
+d6713899ee38af8a456156f0270cb23d0e8927c8a1a1fbe6759ee45f28752f1e  .config/agents/check.sh
+4a66ed486aa4a5edf98eff63fa9fa463b1987573b77784aed8f2745e160dd014  .config/mise/conf.d/workflow.toml
+6e6ddb1d5b5551493d936dfee49a0a8ca3775b590ce672a245317a2fe6ed7612  docs/specs/README.md
+{%- endif %}
 {%- if has_antigravity %}
-f63f4c866a6ecbcfbab51a0742920ce56ebfc8d44629ba78a5b63f26679ddc9c  .agents/hooks.json
+{{ rendered('.agents/hooks.json') }}
 {%- endif %}
 {%- if has_codex %}
-99f1ef57dee28cd9949328199b78683425f6b7f5794080dda8127609c853edb2  .codex/hooks.json
+{{ rendered('.codex/hooks.json') }}
 {%- endif %}
 {%- if has_opencode %}
+{%- if agent_workflow %}
+1f70250cfddefb5d1a03bc4e1f29dda1f4459cf250042f34a1410dd18fb03ae7  .opencode/plugins/check.js
+{%- endif %}
 961a53e6143c739a9b101fbc86ee56bbe3fa22c430c9c5365726fd88087a19e2  .opencode/plugins/guard.js
 {%- endif %}
 {%- if has_claude %}
 cc7026ea59e344c48c3ca52a2472d689e7bf9db09eb4bcf751cd9219abb90ab9  .claude/hooks/mise-env.sh
-8442e8ddc92b2981700c6477c32e64a9648f96869678e8c43269c3861d4261c2  .claude/settings.json
+{{ rendered('.claude/settings.json') }}
 7ff541bcdf3376dd57c034dccbe7c2a14d255ef6ed013e6311523bf5221300ff  .config/mise/conf.d/skills-claude.toml
 {%- endif %}
 {%- if meta or has_claude %}
@@ -109,7 +119,7 @@ fa73a79ae0397ddd0392777f9d0f3645b3a8e7561ceb990aa2b95479b9eb89a8  .config/bake/s
 {%- endif %}
 {%- if has_typescript %}
 395289a3e63a3d70391b1e86acf50e1ebffe56ecedbbc63f65ad717209da7ec6  .config/mise/conf.d/typescript.toml
-41b91adcaedd0af52e316a3807b1950c4948a0b24b35c9840d3995e582bef1eb  .config/oxlint/base.jsonc
+15e0590b748794ddcf83e0de66f47a76b6494a2579f092bcdbaf1b5e2e42e6d4  .config/oxlint/base.jsonc
 4fd077ec8260cfd31c112fc7f64f001b1d6aded1cf6e04626d3dd8deea86fc45  .config/typescript/base.json
 {%- endif %}
 {%- if has_css %}

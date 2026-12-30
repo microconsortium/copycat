@@ -1,6 +1,20 @@
 {
   "description": "Managed by the template: change it there. The guard of the agents.",
   "hooks": {
+{%- if agent_workflow %}
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "check=\"$(git rev-parse --show-toplevel)/.config/agents/check.sh\"; [ ! -f \"$check\" ] || sh \"$check\" codex",
+            "timeout": 300,
+            "statusMessage": "mise run check"
+          }
+        ]
+      }
+    ],
+{%- endif %}
     "PreToolUse": [
       {
         "matcher": "^(Bash|apply_patch)$",

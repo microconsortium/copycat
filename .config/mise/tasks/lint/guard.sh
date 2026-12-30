@@ -13,7 +13,6 @@ set -euo pipefail
 git_vars=$(git rev-parse --local-env-vars)
 while IFS= read -r name; do unset "${name}"; done <<< "${git_vars}"
 
-root=${PWD}
 project=$(mktemp -d)
 trap 'rm -rf "${project}"' EXIT
 mkdir -p "${project}"/{.agents,.config/{agents,mise,lefthook},sub}
@@ -22,13 +21,19 @@ printf '%064d  %s\n' 0 .vale.ini 0 .rumdl.toml 0 .config/lefthook/base.yml 0 "do
 git -C "${project}" init --quiet
 failed=0
 
+# The configs without the lines of Jinja.
+mkdir "${project}/configs"
+for config in .claude/settings .codex/hooks .agents/hooks; do
+  sed '/{%/d' "template/${config}.json.jinja" > "${project}/configs/${config%/*}.json"
+done
+
 # expect <deny|pass> <agent> <event>: a hook runs in the folder of the session.
 expect() {
   local want=$1 agent=$2 event=$3 got=pass out decision code=0 command dir=${project}
   case ${agent} in
-    claude) command=$(jq -r '.hooks.PreToolUse[].hooks[].command' "${root}/template/.claude/settings.json") ;;
-    codex) command=$(jq -r '.hooks.PreToolUse[].hooks[].command' "${root}/template/.codex/hooks.json") dir=${project}/sub ;;
-    antigravity) command=$(jq -r '.guard.PreToolUse[].hooks[].command' "${root}/template/.agents/hooks.json") dir=${project}/.agents ;;
+    claude) command=$(jq -r '.hooks.PreToolUse[].hooks[].command' "${project}/configs/.claude.json") ;;
+    codex) command=$(jq -r '.hooks.PreToolUse[].hooks[].command' "${project}/configs/.codex.json") dir=${project}/sub ;;
+    antigravity) command=$(jq -r '.guard.PreToolUse[].hooks[].command' "${project}/configs/.agents.json") dir=${project}/.agents ;;
     *) command="sh .config/agents/guard.sh ${agent}" ;;
   esac
   out=$(cd "${dir}" && CLAUDE_PROJECT_DIR=${project} sh -c "${command}" <<< "${event}" 2> "${project}/log") || code=$?

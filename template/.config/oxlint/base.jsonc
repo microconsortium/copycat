@@ -214,10 +214,10 @@
     "react/jsx-max-depth": ["error", { "max": 5 }],
   },
   "overrides": [
-    // The plugin of OpenCode: it reads the default export. The types are in a
+    // The plugins of OpenCode: it reads the default export. The types are in a
     // package that a project does not need.
     {
-      "files": ["**/.opencode/plugins/guard.js"],
+      "files": ["**/.opencode/plugins/{check,guard}.js"],
       "rules": {
         "import/no-default-export": "off",
         "node/no-sync": "off",
@@ -225,6 +225,7 @@
         "typescript/no-unsafe-assignment": "off",
         "typescript/no-unsafe-call": "off",
         "typescript/no-unsafe-member-access": "off",
+        "typescript/no-unsafe-return": "off",
         "typescript/strict-boolean-expressions": "off",
       },
     },

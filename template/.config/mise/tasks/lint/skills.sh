@@ -2,12 +2,13 @@
 #MISE description="Lint skills: each one declared in [skills] of .mise.toml"
 #MISE tags=["offline"]
 
-# Managed by the template: change it there. Lint the skills: every own skill has
-# its entry in [skills] of .mise.toml.
+# Managed by the template: change it there. Every own skill has an entry in
+# [skills] of .mise.toml. The template has its own config for that.
 set -euo pipefail
 
 dir=.agents/skills
 config=.mise.toml
+managed=.config/mise/managed.sha256
 work=$(mktemp -d)
 trap 'rm -rf "${work}"' EXIT
 root=$(pwd -P)/
@@ -34,37 +35,47 @@ awk -F '\t' '$1 == "::" { print $2 }' "${work}/checked" > "${work}/configs"
 # The own skills: a tracked SKILL.md one level below .agents/skills.
 git ls-files -z -- ":(glob)${dir}/*/SKILL.md" | tr '\0' '\n' | cut -d / -f 3 > "${work}/own"
 
-while IFS= read -r rel; do
-  [[ ${rel} != "${config}" ]] || continue
-  entries "${rel}" "${work}/names"
-  [[ ! -s "${work}/names" ]] || fail "${rel}: [skills] belongs to ${config}"
-done < "${work}/configs"
-
-# Each entry of .mise.toml with its source: a string, or `source` of a table.
-: > "${work}/declared"
-if [[ -f ${config} ]]; then
-  entries "${config}" "${work}/names"
+# declare_skills <config>: adds each entry with its source and config. The
+# source is a string or `source` of a table.
+declare_skills() {
+  entries "$1" "${work}/names"
   while IFS= read -r name; do
     key=$(jq -rn --arg name "${name}" 'if $name | test("^[A-Za-z0-9_-]+$") then $name else $name | tojson end')
     if jq -e --arg name "${name}" 'any(.[]; .path == ["skills", $name, "source"])' "${work}/keys.json" > /dev/null; then
-      from=$(mise config get "skills.${key}.source" --file "${config}" < /dev/null)
+      from=$(mise config get "skills.${key}.source" --file "$1" < /dev/null)
     elif jq -e --arg name "${name}" 'any(.[]; .path[0:2] == ["skills", $name] and (.path | length) > 2)' "${work}/keys.json" > /dev/null; then
       from=
     else
-      from=$(mise config get "skills.${key}" --file "${config}" < /dev/null)
+      from=$(mise config get "skills.${key}" --file "$1" < /dev/null)
     fi
-    printf '%s\t%s\n' "${name}" "${from}" >> "${work}/declared"
+    if awk -F '\t' -v name="${name}" '$1 == name { found = 1 } END { exit !found }' "${work}/declared"; then
+      fail "$1: skill ${name}: the template has a skill of this name; rename yours"
+    fi
+    printf '%s\t%s\t%s\n' "${name}" "${from}" "$1" >> "${work}/declared"
   done < "${work}/names"
-fi
+}
 
-while IFS=$'\t' read -r name from; do
+# The configs of the template come first: a project takes none of their names.
+: > "${work}/declared"
+while IFS= read -r rel; do
+  [[ ${rel} != "${config}" ]] || continue
+  if grep -Fqs -- "  ${rel}" "${managed}"; then
+    declare_skills "${rel}"
+  else
+    entries "${rel}" "${work}/names"
+    [[ ! -s "${work}/names" ]] || fail "${rel}: [skills] belongs to ${config}"
+  fi
+done < "${work}/configs"
+if [[ -f ${config} ]]; then declare_skills "${config}"; fi
+
+while IFS=$'\t' read -r name from file; do
   [[ ${from} == path:* ]] || continue
   want=${dir}/${name}
   path=$(printf '%s\n' "${from#path:}" | sed -e 's#/\./#/#g' -e 's#//*#/#g' -e 's#^\./##')
   if [[ ${path} != "${want}" ]]; then
-    fail "${config}: skill ${name}: an own skill lives in ${want}; use source = \"path:${want}\""
+    fail "${file}: skill ${name}: an own skill lives in ${want}; use source = \"path:${want}\""
   elif ! grep -Fqx -- "${name}" "${work}/own"; then
-    fail "${config}: skill ${name}: ${want}/SKILL.md is not in git"
+    fail "${file}: skill ${name}: ${want}/SKILL.md is not in git"
   fi
 done < "${work}/declared"
 

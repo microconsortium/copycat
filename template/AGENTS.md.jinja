@@ -106,6 +106,21 @@ see them. Declare `[secrets.fnox]` and grant keys per task with
 Change requests, commit messages and the lint rules: `CONTRIBUTING.md`. How
 to run and operate the project: `DEVELOPMENT.md`.
 
+{% if agent_workflow -%}
+## Process
+
+Judge the size of a task first. Do a small and clear one at once. Use the `spec`
+skill for a new feature, a change across modules or an unclear goal. It writes
+the requirements to `docs/specs/`, and a new session implements them.
+
+A change of behavior comes with a test that failed before it. When you fix the
+same mistake a second time, propose a line for this file or a lint rule.
+
+At the end of a turn that changed files, `.config/agents/check.sh` runs
+`mise run check`. A failure comes back to you, at most three times in a turn.
+Before a change request, use the `pre-merge` skill.
+
+{% endif -%}
 ## Template files
 
 Copier generates the project from the template in `_src_path` of
