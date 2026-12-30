@@ -1,32 +1,33 @@
 # Brand
 
-The kit logo: a kitten peeks out from behind three tiles. kit means a set of tools, and a kitten.
+The copycat logo: a kitten peeks out from behind three tiles. A copycat repeats what others do, as each project repeats
+the template.
 
 The logo follows version 3.0 of the microconsortium design system. It has tiles on a grid, square corners and a 45° cut.
 
-The name is always lowercase, "kit", like microconsortium. This holds in titles and at the start of a sentence too. With
-the organization, it is "kit by microconsortium". The titles, alt text and metadata of these files carry it.
+The name is always one lowercase word: "copycat". Titles and the start of a sentence are no exception. With the
+organization, it is "copycat by microconsortium". The titles, alt text and metadata of these files carry it.
 
 ## Files
 
 | File | Use |
 | --- | --- |
-| `svg/kit-logo.svg`, `svg/kit-logo-dark.svg` | The logo: the mark with the wordmark, for light and dark grounds |
-| `svg/kit-logo-mono.svg`, `svg/kit-mark-mono.svg` | One color, from `currentColor`; the eyes are cut out |
-| `svg/kit-mark.svg`, `svg/kit-mark-dark.svg` | The mark alone |
-| `svg/kit-mark-square*.svg` | The mark on two tiles, for a square under 48 px |
-| `svg/kit-glass.svg`, `svg/kit-glass-dark.svg` | The kitten behind glass tiles, from 48 px |
-| `svg/kit-glass-avatar.svg` | The same on an `ink` plate, for the avatar and app icons |
-| `svg/kit-mark-20.svg`, `-24`, `-32` and their `-dark` | The mark redrawn on whole pixels for 20, 24 and 32 px |
-| `svg/kit-favicon.svg`, `favicon.ico` | The favicon on a 16 px grid |
-| `svg/kit-mark-animated.svg` and its `-dark` | The reveal; it stands still under `prefers-reduced-motion` |
-| `svg/kit-readme-banner.svg` | The README banner, for light and dark themes |
-| `svg/kit-construction.svg` | The grid of the mark |
+| `svg/copycat-logo.svg`, `svg/copycat-logo-dark.svg` | The logo: the mark with the wordmark, for light and dark grounds |
+| `svg/copycat-logo-mono.svg`, `svg/copycat-mark-mono.svg` | One color, from `currentColor`; the eyes are cut out |
+| `svg/copycat-mark.svg`, `svg/copycat-mark-dark.svg` | The mark alone |
+| `svg/copycat-mark-square*.svg` | The mark on two tiles, for a square under 48 px |
+| `svg/copycat-glass.svg`, `svg/copycat-glass-dark.svg` | The kitten behind glass tiles, from 48 px |
+| `svg/copycat-glass-avatar.svg` | The same on an `ink` plate, for the avatar and app icons |
+| `svg/copycat-mark-20.svg`, `-24`, `-32` and their `-dark` | The mark redrawn on whole pixels for 20, 24 and 32 px |
+| `svg/copycat-favicon.svg`, `favicon.ico` | The favicon on a 16 px grid |
+| `svg/copycat-mark-animated.svg` and its `-dark` | The reveal; it stands still under `prefers-reduced-motion` |
+| `svg/copycat-readme-banner.svg` | The README banner, for light and dark themes |
+| `svg/copycat-construction.svg` | The grid of the mark |
 | `png/apple-touch-icon.png` | iOS home screen, 180 px |
 | `png/icon-192.png`, `png/icon-512.png`, `png/icon-maskable-512.png` | Web app icons, the glass kitten on a plate |
 | `png/gitlab-avatar-192.png` | The project avatar on GitLab, the glass kitten |
 | `png/social-1280x640.png`, `png/og-1200x630.png` | Social and Open Graph cards, with the kitten in tiles |
-| `png/kit-logo*.png`, `png/kit-mark*-512.png` | For places that take no SVG |
+| `png/copycat-logo*.png`, `png/copycat-mark*-512.png` | For places that take no SVG |
 
 The SVG favicon turns light in a dark browser theme. The banner has its own dark ground, the kitten in tiles and the
 member band.
@@ -58,8 +59,7 @@ mark.
 
 ## Logo
 
-- **Wordmark**: `kit` in Onest 650, as outlines. The tracking is −3 %, and the pair `ki` has 16 more units.
-- **Dot**: the dot of the `i` is a square tile.
+- **Wordmark**: `copycat` in Onest 650, as outlines. The tracking is −3 %.
 - **Size**: the mark is 1.2 times the font size. The gap is 0.4 of the mark.
 - **Header**: it never shows the wordmark without the mark.
 

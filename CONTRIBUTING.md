@@ -1,4 +1,4 @@
-# Contributing to kit
+# Contributing to copycat
 
 ## Change requests
 
@@ -359,7 +359,7 @@ project owns them, and template changes arrive only through migrations.
 | `/` | the template and a project of itself: `copier.yml`, the docs, the release CI |
 | `template/` | a generated project |
 
-The root is a project of a released kit. Its managed files and the text above
+The root is a project of a released copycat. Its managed files and the text above
 a `Project` marker change only with the update after a release
 ([Publishing](docs/releases.md#publishing)), so a new rule goes to `template/`
 alone. `copier.yml`, `copier/`, `pyproject.toml`, `uv.toml`, `uv.lock`, `.cliff.toml`
@@ -396,7 +396,7 @@ a template of its own. Why:
 Every rendered path but `.copier-answers.yml`, which only Copier changes, has
 one class ([ADR 0004](docs/adr/0004-manifest.md)):
 
-| Class | Who changes it | In kit |
+| Class | Who changes it | In copycat |
 | --- | --- | --- |
 | [managed](docs/adr/0005-managed.md) | the template, on every update | a hash in `managed.sha256.jinja`, a line in `CODEOWNERS.jinja`, the header `Managed by the template: change it there` |
 | [composite](docs/adr/0007-composite.md) | the template above the `Project` marker, the project below | `AGENTS.md`, `CONTRIBUTING.md`, `CODEOWNERS` |
@@ -410,8 +410,8 @@ one class ([ADR 0004](docs/adr/0004-manifest.md)):
 - **Includes before markers**: when a tool can extend a config, the base is a
   managed `.config/<tool>/base.*` and the root config is migrated. Template text
   next to a marker can conflict with the part of the project.
-- **Names**: no managed path holds the name of kit, so a new name changes no project.
-- **Locks**: kit ships none; `mise lock` writes them in the project.
+- **Names**: no managed path holds the name of copycat, so a new name changes no project.
+- **Locks**: copycat ships none; `mise lock` writes them in the project.
 - **CI**: a project on GitLab gets the `lint` job, a managed `.config/gitlab/base.yml`, and `.gitlab-ci.yml`, which
   includes it. With `renovate`, the same file has the job of the bot. Other hosts get no CI config. What belongs to one
   git host comes only with its `git_host` answer.
@@ -446,7 +446,7 @@ The lint here does not see what only a project gets, such as `.jinja` files:
   network.
 - **Hooks**: a job has the name of its tool. In `pre-commit` the jobs run at
   once, so they call `mise run --no-deps`.
-- **Renders**: `lint:manifest`, of kit only, gives every question each value
+- **Renders**: `lint:manifest`, of copycat only, gives every question each value
   and checks the hashes and both ends of `line_length` and
   `release_age_hours`.
 
@@ -462,7 +462,7 @@ details. Beyond them:
 - **Rules of Renovate**: those of every project are in
   `template/.config/renovate/base.json5.jinja`, by the
   `renovate_*` answers; `renovate-config` of GitLab CI validates each render.
-  Those of kit alone, for the versions in `template/`, are in
+  Those of copycat alone, for the versions in `template/`, are in
   `.renovaterc.json5`. The bot runs in the meta-repository, so a new rule for
   all works there after its update.
 - **Bumps by hand**: Renovate does not see the Python of Copier in `base.toml`.
@@ -484,7 +484,7 @@ details. Beyond them:
 - **Vale**: each rule of `Base/` has test cases, and `lint:vale` fails on a
   rule that fires in none. A new file type goes to the comment section of
   `.vale.ini` and to a view: without a view, Vale reads every line as prose.
-- **Text of kit**: a Markdown file with it goes to the section of the `Template*`
+- **Text of copycat**: a Markdown file with it goes to the section of the `Template*`
   rules, whose limits no answer changes.
 
 ### Merge requests

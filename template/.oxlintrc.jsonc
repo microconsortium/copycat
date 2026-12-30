@@ -1,9 +1,10 @@
-// Rules of oxlint, owned by the project. The base rules of kit come first; a
-// lasting exception goes to kit, not here.
+// Rules of oxlint, owned by the project. The base rules of copycat come first;
+// a lasting exception goes to copycat, not here.
 {
   "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/refs/tags/oxlint_v1.99.0/npm/oxlint/configuration_schema.json",
   "extends": ["./.config/oxlint/base.jsonc"],
-  // Plugins of a framework join those of kit, such as react, jsx-a11y or vue.
+  // Plugins of a framework join those of copycat, such as react, jsx-a11y or
+  // vue.
   "plugins": [],
   // Generated code.
   "ignorePatterns": [],

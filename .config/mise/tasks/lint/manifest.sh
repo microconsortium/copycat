@@ -5,7 +5,7 @@
 #MISE outputs=[]
 #MISE cache={ enabled = true }
 
-# A task of kit only: each render of the working tree must pass lint:managed
+# A task of copycat only: each render of the working tree must pass lint:managed
 # and the linters that read line_length.
 set -euo pipefail
 
@@ -51,7 +51,7 @@ while read -r -a answers; do
     failed=1
   fi
   # The linters that read line_length, by the configs of the render. Ruff
-  # stays out: kit renders no Python file.
+  # stays out: copycat renders no Python file.
   check '*.md' rumdl check --deny-config-warnings --no-cache --fail-on any
   check '*.y*ml' uv run --quiet --locked --project "${root}" ryl check --strict
   check '*.toml' tombi format --check

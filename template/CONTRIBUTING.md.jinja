@@ -258,8 +258,8 @@ once; `mise run fmt` then rewraps the files, and long lines of YAML are by hand.
 {%- if has_python %}
 - **Python code**: Ruff formats and checks the tracked `*.py` and `*.pyi`
   files with every rule, the preview ones too. Its rules are in
-  `.config/ruff/base.toml` of kit, which `.ruff.toml` extends; the rules that
-  kit turns off name their reasons there.
+  `.config/ruff/base.toml` of copycat, which `.ruff.toml` extends; the rules
+  that copycat turns off name their reasons there.
 - **Python types**: ty, with every rule as an error by `ty.toml`. Ruff and
   ty check for the Python of `requires-python` in `pyproject.toml`.
   `lint:ty` first syncs `.venv` with `uv.lock` by
@@ -275,9 +275,9 @@ once; `mise run fmt` then rewraps the files, and long lines of YAML are by hand.
 {%- if has_typescript %}
 - **TypeScript code**: oxlint checks the tracked TypeScript and JavaScript
   files and the scripts of `.astro`, `.vue` and `.svelte` with every rule, the
-  nursery ones too. Its rules are in `.config/oxlint/base.jsonc` of kit, which
-  `.oxlintrc.jsonc` extends; the rules that kit turns off name their reasons
-  there. tsrs gives oxlint the types.
+  nursery ones too. Its rules are in `.config/oxlint/base.jsonc` of copycat,
+  which `.oxlintrc.jsonc` extends; the rules that copycat turns off name their
+  reasons there. tsrs gives oxlint the types.
 - **TypeScript formatting**: oxfmt, by `.oxfmtrc.json`, on code, JSON, CSS,
   SCSS and Less. It does not format `.astro`, `.vue` and `.svelte`.
 - **TypeScript types**: tsc of `package.json`, by `tsconfig.json`, which
@@ -293,10 +293,10 @@ once; `mise run fmt` then rewraps the files, and long lines of YAML are by hand.
 {%- endif %}
 {%- if has_css %}
 - **CSS and SCSS**: Stylelint checks the tracked `*.css` and `*.scss` files. Its
-  rules are in `.config/stylelint/base.yml` of kit, which `.stylelintrc.yml`
-  extends; the rules that kit turns off name their reasons there. `package.json`
-  holds Stylelint and its plugins. See [Styles](#styles) for design tokens, BEM
-  and frameworks.
+  rules are in `.config/stylelint/base.yml` of copycat, which `.stylelintrc.yml`
+  extends; the rules that copycat turns off name their reasons there.
+  `package.json` holds Stylelint and its plugins. See [Styles](#styles) for
+  design tokens, BEM and frameworks.
 {%- if not has_typescript %}
 - **CSS formatting**: oxfmt, by `.oxfmtrc.json`, on CSS, SCSS, Less and JSON.
 - **CSS dependencies**: `lint:bun` checks that `bun.lock` matches
@@ -309,7 +309,7 @@ once; `mise run fmt` then rewraps the files, and long lines of YAML are by hand.
   does not read, warnings included.
 - **Managed files**: `lint:managed` checks the `managed` files offline in
   `pre-commit` with `sha256sum --check` against `.config/mise/managed.sha256`,
-  which kit renders for the answers of this project. `lint:template` renders
+  which copycat renders for the answers of this project. `lint:template` renders
   the template pinned in `.copier-answers.yml` with Copier and diffs them, the
   Vale rules without a hash included. It needs access to the template
   repository and does not run in the `pre-commit` hook.
@@ -386,7 +386,7 @@ changes one, for the whole project. The first `vale sync` downloads the code
 grammars of this Vale version from its release.
 {%- if has_python %}
 
-### Python code from before kit
+### Python code from before copycat
 
 Such code fails the strict rules at once. Keep the rules and record
 what fails today, once, in a commit of its own:
@@ -418,14 +418,14 @@ A framework needs a few settings in the files of the project:
 
 - **Rules**: add its plugins to `plugins` of `.oxlintrc.jsonc`: `react`,
   `react-perf` and `jsx-a11y` for React, `nextjs` for Next.js too. They join
-  the plugins of kit, with every rule on.
+  the plugins of copycat, with every rule on.
 
-- **Default exports**: kit rejects them outside `*.config.*`. Where a framework
-  asks for one, as for a page of Next.js, turn `import/no-default-export` off in
-  `overrides` for these files only.
+- **Default exports**: copycat rejects them outside `*.config.*`. Where a
+  framework asks for one, as for a page of Next.js, turn
+  `import/no-default-export` off in `overrides` for these files only.
 
 - **Types**: a preset of the framework comes first in `extends` of
-  `tsconfig.json`, so that the options of kit win:
+  `tsconfig.json`, so that the options of copycat win:
   `["astro/tsconfigs/strict", "./.config/typescript/base.json"]`.
 
 - **Type check**: Astro and Next.js generate types first. Set their command in
@@ -455,7 +455,7 @@ A framework needs a few settings in the files of the project:
 A project that sets its own `enable_backends` of mise keeps `npm` in the list:
 tsrs and knip come from there.
 
-### TypeScript code from before kit
+### TypeScript code from before copycat
 
 Such code fails the strict rules at once, and oxlint has no record of old
 findings. Fix what the tools can fix, in a commit of its own, then list the
@@ -506,7 +506,7 @@ The rules that depend on the project go to `.stylelintrc.yml`:
           - ignoreFunctions: [space]
   ```
 
-- **Class names**: kit takes kebab-case and every form of BEM. Narrow the
+- **Class names**: copycat takes kebab-case and every form of BEM. Narrow the
   pattern to the form of the project. This one starts every name with `root`, as
   in `root__item_active`; `selector-class-pattern` does the same for CSS:
 
@@ -552,7 +552,7 @@ The rules that depend on the project go to `.stylelintrc.yml`:
   vars.files = "'*.css' '*.scss' '*.astro'"
   ```
 
-### CSS code from before kit
+### CSS code from before copycat
 
 Such code fails the strict rules at once, and Stylelint has no record of old
 findings. Fix what the tools can fix, in a commit of its own, then list the
@@ -611,15 +611,15 @@ These fields of an image go to Bake as they are: `context`, `contexts`,
 other field and an unknown purpose fail the build and `lint:bake`.
 
 - **More than fields**: a block of `docker-bake.hcl` with the name of a target,
-  as `target "app-dev"`, merges with the one of kit. New targets and groups work
-  too.
+  as `target "app-dev"`, merges with the one of copycat. New targets and groups
+  work too.
 - **Your own changes** go to `docker-bake.override.hcl`, which git ignores.
 - **Release**: `REGISTRY` and `TAGS` name the image, and `mise run bake list`
   shows the other variables. With `--push`, `dist/bake.json` has the digests.
 - **Builder**: the builds need BuildKit 0.27 or newer, which knows policies.
 - **Digests**: a base image without one fails the build.
   `mise run fmt:dockerfile-pin` adds the missing ones to a `Dockerfile`.
-  Renovate of kit adds and updates them there and in `docker-image://` of
+  Renovate of copycat adds and updates them there and in `docker-image://` of
   `docker-bake.hcl`. An image outside Docker Hub has no date, so its update
   waits for a person.
 - **Git sources**: `ADD https://<host>/<repository>.git#<commit>` needs the full
@@ -702,9 +702,9 @@ run = "./build.sh"
   writes the tools of every project to one `mise.lock`. With `[tools]`, a
   project needs `locked = true`: the policy of the root does not reach it, and a
   task would write a new version to the lock.
-- **Tasks**: the lint of kit checks every tracked file from the root. A project
-  adds only what is its own; its `lint` and `fmt` run with those of the root.
-  Give the same task the same name everywhere, so `//...:test` finds it.
+- **Tasks**: the lint of copycat checks every tracked file from the root. A
+  project adds only what is its own; its `lint` and `fmt` run with those of the
+  root. Give the same task the same name everywhere, so `//...:test` finds it.
 - **Another folder**, such as `services/`: add `services/*` to `config_roots`.
   For its `lint` and `fmt`, copy `lint:projects` and `fmt:projects` from
   `.config/mise/conf.d/workspace.toml` to `.mise.toml` and add
@@ -771,8 +771,8 @@ The `lint` job of `.config/gitlab/base.yml` runs `mise run -c lint` in every
 merge request. `.gitlab-ci.yml` includes it and belongs to the project.
 {%- if renovate and 'template' in renovate_updates %}
 
-Renovate opens a merge request for each release of kit, with fresh locks: see
-[Update bot](#update-bot). The same update by hand:
+Renovate opens a merge request for each release of copycat, with fresh locks:
+see [Update bot](#update-bot). The same update by hand:
 {%- endif %}
 {%- endif %}
 
@@ -819,8 +819,8 @@ Renovate brings new patches, but never a new minor version.
 {%- endif %}
 A new minor version goes to every file in one change request:
 
-1. Set the answer. It takes the versions that this release of kit knows; for a
-   newer one, update from kit first:
+1. Set the answer. It takes the versions that this release of copycat knows; for
+   a newer one, update from copycat first:
 
    ```bash
    mise x -- copier update --vcs-ref :current: --defaults --trust \
@@ -850,10 +850,10 @@ project needs a version of its own.
 
 [Renovate](https://docs.renovatebot.com) runs in the pipelines of this
 repository every night. It opens merge requests with
-{%- if renovate_updates | length == 2 %} new releases of kit and
+{%- if renovate_updates | length == 2 %} new releases of copycat and
 new versions of the dependencies
 {%- elif 'template' in renovate_updates %}
-new releases of kit
+new releases of copycat
 {%- else %}
 new versions of the dependencies
 {%- endif %}{% if meta %}, here and in the repositories of
@@ -868,7 +868,7 @@ what it leaves open.
 {%- if 'dependencies' in renovate_updates %}
 - It takes no version younger than {{ release_age_hours }} hours.
 {%- if 'template' in renovate_updates %} A release of
-  kit does not wait.
+  copycat does not wait.
 {%- endif %}
 - It raises no minor version of Python
 {%- if has_python %}:
@@ -884,8 +884,8 @@ what it leaves open.
   from 1.0 on and the weekly lock files
 {%- endif %}.
 {%- if 'template' in renovate_updates %}
-- So do the patches of kit: they need no manual work. A person merges its other
-  releases.
+- So do the patches of copycat: they need no manual work. A person merges its
+  other releases.
 {%- endif %}
 - Such a merge needs tests in the pipeline: the lint does not see a version
   that breaks the project. `automerge: false` in the `packageRules` of a
@@ -901,14 +901,14 @@ what it leaves open.
 - The answer `renovate_updates` of Copier turns off one of the two.
 {%- if meta %} It holds
   for every repository. A single one sets it in its `.renovaterc.json5`:
-  `enabledManagers: ["copier"]` keeps only the releases of kit,
+  `enabledManagers: ["copier"]` keeps only the releases of copycat,
   `copier: { enabled: false }` only the dependencies.
 {%- endif %}
 {%- elif 'template' in renovate_updates %}
 - It leaves the dependencies alone, by the answer `renovate_updates` of Copier:
   update them yourself.
 {%- else %}
-- It leaves the releases of kit alone, by the answer `renovate_updates` of
+- It leaves the releases of copycat alone, by the answer `renovate_updates` of
   Copier. They also bring the versions of the lint tools, of mise in CI and of
   Renovate itself: run the [update by hand](#template-updates) regularly.
 {%- endif %}

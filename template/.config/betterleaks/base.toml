@@ -1,7 +1,7 @@
 # Managed by the template: change it there. Base secret rules of betterleaks.
 # Project allowlists and custom rules go to .betterleaks.toml.
 
-title = "kit betterleaks config"
+title = "copycat betterleaks config"
 minVersion = "v2.0.3"
 
 [extend]

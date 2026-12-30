@@ -1,5 +1,5 @@
 ---
-# kit: the questions and settings of every project. Every question
+# copycat: the questions and settings of every project. Every question
 # needs a default, so projects update with --defaults.
 
 # Copier settings.
@@ -117,6 +117,9 @@ _migrations:
   - version: v0.4.0
     when: "{{ _stage == 'after' }}"
     command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/neutral_base_names.py"
+  - version: v0.5.1
+    when: "{{ _stage == 'after' }}"
+    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/copycat_address.py"
 
 # A new project gets its own git repository: the hooks and the lint need one.
 # Not inside another repository. Tasks need --trust; lint:template skips them.
@@ -212,20 +215,21 @@ renovate:
 renovate_updates:
   type: str
   help: >-
-    What Renovate updates; without the template, the tools of kit and the bot
-    itself stay as they are until you run copier update
+    What Renovate updates; without the template, the tools of copycat and the
+    bot itself stay as they are until you run copier update
   multiselect: true
   default: [template, dependencies]  # --defaults keeps both for a running bot
   choices:
-    The template, by the releases of kit: template
+    The template, by the releases of copycat: template
     The dependencies of the project: dependencies
   when: "{{ git_host == 'gitlab' and renovate }}"
   validator: "{% if not renovate_updates %}At least one, or no Renovate{% endif %}"
 renovate_automerge:
   type: str
   help: >-
-    New versions that merge by themselves once CI passes, patches of kit too;
-    its other releases, major versions and minor ones before 1.0 wait for you
+    New versions that merge by themselves once CI passes, patches of copycat
+    too; its other releases, major versions and minor ones before 1.0 wait for
+    you
   default: none  # --defaults merges nothing in a project with a bot
   choices:
     None, a person merges everything: none
@@ -310,7 +314,7 @@ line_length:
     Markdown, YAML, TOML and JSON
   default: 120
   ask: false
-  # The files of kit fit into 80; lint:manifest checks both ends.
+  # The files of copycat fit into 80; lint:manifest checks both ends.
   validator: "{% if not 80 <= line_length <= 200 %}From 80 to 200{% endif %}"
 release_age_hours:
   type: int
@@ -319,11 +323,11 @@ release_age_hours:
     ones are gone by then; 0 is no wait
   default: 24
   ask: false
-  # At most a week: Bun holds back the fresh packages of kit for as long.
+  # At most a week: Bun holds back the fresh packages of copycat for as long.
   validator: "{% if not 0 <= release_age_hours <= 168 %}From 0 to 168{% endif %}"
 
 # The limits of Vale, hidden for the same reason. The defaults are the least
-# values that the files of kit pass.
+# values that the files of copycat pass.
 comment_width:
   type: int
   help: Most characters in a comment line

@@ -1,4 +1,4 @@
-# The paths that git ignores, from kit; the project owns this file.
+# The paths that git ignores, from copycat; the project owns this file.
 # Local secrets; .env.example is the committed sample.
 # SOPS-encrypted files use .env.sops.* (for example .env.sops.yaml).
 .env

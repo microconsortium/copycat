@@ -16,7 +16,7 @@ if [[ ${purpose} == scan ]]; then
   scan=true
 fi
 
-# An update of kit never creates this file: it belongs to the project.
+# An update of copycat never creates this file: it belongs to the project.
 if [[ ! -f docker-bake.hcl ]]; then
   echo "bake: no docker-bake.hcl: create it with images = {}" >&2
   exit 1

@@ -1,3 +1,3 @@
-# Rules of Ruff, owned by the project. The base rules of kit come first; a
-# lasting exception goes to kit, not here.
+# Rules of Ruff, owned by the project. The base rules of copycat come first; a
+# lasting exception goes to copycat, not here.
 extend = ".config/ruff/base.toml"

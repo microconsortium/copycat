@@ -9,16 +9,17 @@
   requireConfig: "optional",
   repositoryCache: "enabled", // the job keeps it between the runs
 {%- if 'template' in renovate_updates %}
-  // Scripts stay off, as ignoreScripts is on: only the rule of kit runs them.
+  // Scripts stay off, as ignoreScripts is on: only the rule of copycat runs
+  // them.
   allowScripts: true,
 {%- endif %}
 {%- if 'dependencies' in renovate_updates %}
-  // The safe mode of mise ignores [vars], which the config of kit needs.
+  // The safe mode of mise ignores [vars], which the config of copycat needs.
   allowedUnsafeExecutions: ["mise"],
 {%- endif %}
   allowedCommands: [
 {%- if 'template' in renovate_updates %}
-    // The locks after a release of kit.
+    // The locks after a release of copycat.
     "^mise lock( aqua:astral-sh/uv)?$",
     "^mise install aqua:astral-sh/uv$",
 {%- endif %}
@@ -29,11 +30,11 @@
   ],
 {%- if 'template' not in renovate_updates %}
 
-  // The answer renovate_updates of Copier: no releases of kit.
+  // The answer renovate_updates of Copier: no releases of copycat.
   copier: { enabled: false },
 {%- elif 'dependencies' not in renovate_updates %}
 
-  // The answer renovate_updates of Copier: only releases of kit.
+  // The answer renovate_updates of Copier: only releases of copycat.
   enabledManagers: ["copier"],
 {%- endif %}
 
@@ -88,7 +89,7 @@
 
   semanticCommits: "enabled",
   commitMessageTopic: "{% raw %}{{depName}}{% endraw %}",
-  commitBody: "The new versions are older than the release age of kit.",
+  commitBody: "The new versions are older than the release age of copycat.",
   ignorePaths: [
     "**/node_modules/**",
     // Lock files.
@@ -139,7 +140,7 @@
     },
 {%- endif %}
     {
-      // Only a release of kit changes these files. ignorePaths is too weak:
+      // Only a release of copycat changes these files. ignorePaths is too weak:
       // Renovate follows the include of .gitlab-ci.yml.
       matchFileNames: [
         ".config/gitlab/base.yml",
@@ -203,16 +204,16 @@
     },
 {%- endfor %}
     {
-      // A release of kit with fresh locks: mise lock needs uv for the PyPI
+      // A release of copycat with fresh locks: mise lock needs uv for the PyPI
       // tools. Git tags have no date to wait for.
       matchManagers: ["copier"],
       matchDepNames: ["/[/:]microconsortium/(kit|copycat)(\\.git)?$/"],
       minimumReleaseAge: null,
-      // A person reads a release of kit that may need manual work.
+      // A person reads a release of copycat that may need manual work.
       automerge: false,
       dependencyDashboardApproval: false,
       // Last: an error of Copier on a fresh release ends the run. No
-      // limits, also of a repository: other requests do not hold kit back.
+      // limits, also of a repository: other requests do not hold copycat back.
       prPriority: -1,
       prConcurrentLimit: 0,
       branchConcurrentLimit: 0,
@@ -223,7 +224,7 @@
       semanticCommitType: "chore",
       semanticCommitScope: null,
       commitMessageAction: "update",
-      commitMessageTopic: "from kit",
+      commitMessageTopic: "from copycat",
       commitMessageExtra: "{% raw %}{{newValue}}{% endraw %}",
       commitBody: "The template has a new release.",
       postUpgradeTasks: {
@@ -245,8 +246,8 @@
     },
 {%- if renovate_automerge != 'none' %}
     {
-      // The answer renovate_automerge of Copier. No patch of kit breaks: before
-      // 1.0, a breaking release is a minor version.
+      // The answer renovate_automerge of Copier. No patch of copycat breaks:
+      // before 1.0, a breaking release is a minor version.
       matchManagers: ["copier"],
       matchDepNames: ["/[/:]microconsortium/(kit|copycat)(\\.git)?$/"],
       matchUpdateTypes: ["patch"],

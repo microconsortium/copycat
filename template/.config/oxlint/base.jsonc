@@ -14,7 +14,7 @@
     "node",
     "jsdoc",
   ],
-  // kit pins oxlint, so the nursery rules change only with its version.
+  // copycat pins oxlint, so the nursery rules change only with its version.
   "categories": {
     "correctness": "error",
     "suspicious": "error",
@@ -67,7 +67,7 @@
     "typescript/consistent-return": "off",
     "unicorn/no-useless-undefined": "off",
 
-    // Rules against the conventions of kit: comments say only what the code
+    // Rules against the conventions of copycat: comments say only what the code
     // cannot.
     "eslint/capitalized-comments": "off", // a name in lowercase may start it
     "eslint/no-inline-comments": "off", // a short reason ends its line

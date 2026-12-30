@@ -11,7 +11,7 @@
 "aqua:minamijoyo/hcledit" = "0.2.19"           # HCL formatter
 "aqua:aquasecurity/trivy" = "0.77.0"           # scanner of the release images
 
-# The base of kit, the images of the project, then your own changes. git
+# The base of copycat, the images of the project, then your own changes. git
 # ignores the last file.
 [env]
 BUILDX_BAKE_FILE = "{{ config_root }}/.config/bake/base.hcl:{{ config_root }}/docker-bake.hcl{% if (config_root ~ '/docker-bake.override.hcl') is exists %}:{{ config_root }}/docker-bake.override.hcl{% endif %}"

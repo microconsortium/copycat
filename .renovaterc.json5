@@ -1,5 +1,5 @@
-// The rules of Renovate for kit alone: the versions in template/. The bot and
-// its rules for every repository are in base.json5.jinja of
+// The rules of Renovate for copycat alone: the versions in template/. The bot
+// and its rules for every repository are in base.json5.jinja of
 // template/.config/renovate/.
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
@@ -139,7 +139,7 @@
       automerge: false,
     },
     {
-      // The tools of kit itself make no release.
+      // The tools of copycat itself make no release.
       matchFileNames: ["pyproject.toml"],
       semanticCommitType: "chore",
     },
