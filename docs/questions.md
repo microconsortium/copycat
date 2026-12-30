@@ -65,9 +65,9 @@ The last two come up only when the bot updates the dependencies.
 | `languages` | none | strict tools for each language |
 | `python_version` | `3.14` | the Python of mise, `3.12` to `3.15` |
 
-The agents are `claude-code`, `codex`, `opencode` and `antigravity`. The last one
-has no config and adds only the checks of its files. `AGENTS.md` and the skills
-come with every answer.
+The agents are `claude-code`, `codex`, `opencode` and `antigravity`. Each one but
+OpenCode gets a guard of its tool calls. `AGENTS.md` and the skills come with
+every answer.
 
 | Language | Tools |
 | --- | --- |

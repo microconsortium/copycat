@@ -1,0 +1,18 @@
+{
+  "description": "Managed by the template: change it there. The guard of the agents.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|apply_patch)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "guard=\"$(git rev-parse --show-toplevel)/.config/agents/guard.sh\"; [ ! -f \"$guard\" ] || sh \"$guard\" codex",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}

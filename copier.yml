@@ -56,6 +56,8 @@ _exclude:
   - "{% if agents is defined and 'claude-code' not in agents and not meta %}/.miserc.toml{% endif %}"
   - "{% if agents is defined and 'codex' not in agents %}/.codex{% endif %}"
   - "{% if agents is defined and 'opencode' not in agents %}/opencode.json{% endif %}"
+  - "{% if agents is defined and 'antigravity' not in agents %}/.agents/hooks.json{% endif %}"
+  - "{% if has_guard is defined and not has_guard %}/.config/agents/guard.*{% endif %}"
   # Only the files of the languages of the answer; the same guard as adr. Not
   # has_python: an old version may not compute it.
   - "{% if languages is not defined or 'python' not in languages %}/.config/mise/conf.d/python.toml{% endif %}"
@@ -256,7 +258,7 @@ agents:
     Claude Code: claude-code
     Codex: codex
     OpenCode: opencode
-    Antigravity, which has no config of its own here: antigravity
+    Antigravity: antigravity
 # Computed for the conditions of the files: `when: false` never asks it and
 # keeps it out of .copier-answers.yml.
 has_claude:
@@ -270,6 +272,15 @@ has_codex:
 has_opencode:
   type: bool
   default: "{{ 'opencode' in agents }}"
+  when: false
+has_antigravity:
+  type: bool
+  default: "{{ 'antigravity' in agents }}"
+  when: false
+# OpenCode has no hooks for the guard.
+has_guard:
+  type: bool
+  default: "{{ has_claude or has_codex or has_antigravity }}"
   when: false
 languages:
   type: str

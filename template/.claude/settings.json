@@ -7,6 +7,8 @@
     "deny": [
       "Read(.env)",
       "Read(.env.*)",
+      "Read(!.env.example)",
+      "Read(!.env.sops.*)",
       "Read(*.local.toml)",
       "Bash(git commit *--no-verify*)",
       "Bash(git * commit *--no-verify*)",
@@ -19,6 +21,19 @@
     ]
   },
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f \"$CLAUDE_PROJECT_DIR/.config/agents/guard.sh\" ] || sh \"$CLAUDE_PROJECT_DIR/.config/agents/guard.sh\" claude",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
     "SessionStart": [
       {
         "hooks": [

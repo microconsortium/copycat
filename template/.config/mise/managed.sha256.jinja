@@ -63,9 +63,19 @@ cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE
 6cd14223b6ddf38cccb4ed76ff446d484f92f2e8436959ffd32e7632f9858908  .config/mise/conf.d/adrs.toml
 63cca22bb16c0415f45440169422d9a413370617308d35c7be8fb5c4ff851135  adrs.toml
 {%- endif %}
+{%- if has_guard %}
+26738c7d72d7d09939ad6cbc40b3608ae00044ec88c7cdce5f2f706b61f44309  .config/agents/guard.jq
+e09739e81ab6f2a99b9025bc9fb7213dd1d232fa9676a55f390f1e8e86fc69d8  .config/agents/guard.sh
+{%- endif %}
+{%- if has_antigravity %}
+f63f4c866a6ecbcfbab51a0742920ce56ebfc8d44629ba78a5b63f26679ddc9c  .agents/hooks.json
+{%- endif %}
+{%- if has_codex %}
+99f1ef57dee28cd9949328199b78683425f6b7f5794080dda8127609c853edb2  .codex/hooks.json
+{%- endif %}
 {%- if has_claude %}
 cc7026ea59e344c48c3ca52a2472d689e7bf9db09eb4bcf751cd9219abb90ab9  .claude/hooks/mise-env.sh
-b59aa132ab9e6790fe50755be3e19d91fd29eec35060b6c9804585c9b47dd177  .claude/settings.json
+43ff888dc5a88493087b10dde34eabec64f60160c4d3d522e1797f6480c8b432  .claude/settings.json
 7ff541bcdf3376dd57c034dccbe7c2a14d255ef6ed013e6311523bf5221300ff  .config/mise/conf.d/skills-claude.toml
 {%- endif %}
 {%- if meta or has_claude %}

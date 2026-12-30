@@ -23,6 +23,8 @@ flowchart LR
   work in the project.
 - **Tools for coding agents.** A config gives them to Claude Code, Codex and
   OpenCode: you choose which agents.
+- **A guard for coding agents.** It stops reads of secrets, edits of copycat's
+  files and skipped git hooks.
 - **Checks before every commit.** Git hooks check the formatting, the spelling,
   secrets and the commit message. A push also checks the prose and the links.
 - **The same tools for everyone.** mise installs every tool in the version the
