@@ -1,9 +1,9 @@
 # Brand
 
-The copycat logo: a kitten peeks out from behind three tiles. A copycat repeats what others do, as each project repeats
-the template.
+The copycat logo: a kitten and its three copies. The copies are tiles with ears, and they peek at the original. The
+kitten is the template, the copies are its projects.
 
-The logo follows version 3.0 of the microconsortium design system. It has tiles on a grid, square corners and a 45° cut.
+The logo follows version 3.1 of the microconsortium design system. It has tiles on a grid, square corners and 45° cuts.
 
 The name is always one lowercase word: "copycat". Titles and the start of a sentence are no exception. With the
 organization, it is "copycat by microconsortium". The titles, alt text and metadata of these files carry it.
@@ -13,10 +13,10 @@ organization, it is "copycat by microconsortium". The titles, alt text and metad
 | File | Use |
 | --- | --- |
 | `svg/copycat-logo.svg`, `svg/copycat-logo-dark.svg` | The logo: the mark with the wordmark, for light and dark grounds |
-| `svg/copycat-logo-mono.svg`, `svg/copycat-mark-mono.svg` | One color, from `currentColor`; the eyes are cut out |
+| `svg/copycat-logo-mono.svg`, `svg/copycat-mark-mono.svg` | One color, from `currentColor`; all eyes are cut out |
 | `svg/copycat-mark.svg`, `svg/copycat-mark-dark.svg` | The mark alone |
-| `svg/copycat-mark-square*.svg` | The mark on two tiles, for a square under 48 px |
-| `svg/copycat-glass.svg`, `svg/copycat-glass-dark.svg` | The kitten behind glass tiles, from 48 px |
+| `svg/copycat-mark-square*.svg` | The kitten with two copies, for a square under 48 px |
+| `svg/copycat-glass.svg`, `svg/copycat-glass-dark.svg` | The kitten behind glass copies, from 48 px |
 | `svg/copycat-glass-avatar.svg` | The same on an `ink` plate, for the avatar and app icons |
 | `svg/copycat-mark-20.svg`, `-24`, `-32` and their `-dark` | The mark redrawn on whole pixels for 20, 24 and 32 px |
 | `svg/copycat-favicon.svg`, `favicon.ico` | The favicon on a 16 px grid |
@@ -35,10 +35,12 @@ member band.
 ## Mark
 
 - **Grid**: the tile is 20 units, the gap 0.2 of a tile.
-- **Cut**: only the last tile has one, 45° and 0.3 of a tile.
 - **Head**: two tiles and a gap wide, 1.4 tiles tall. 45° cuts make its ears.
+- **Copies**: each fills a tile. Its ears are a quarter of a tile, cut like those of the head.
+- **Gaze**: the copies look up at the kitten, and it looks at you. The side ones turn their eyes to the middle.
 - **Space**: keep one tile clear around the mark. The mark takes at most a fifth of the frame height.
-- **Never**: outline, shadow, rotate or stretch the mark. No tile takes a color outside the palette.
+- **Never**: outline, shadow, rotate or stretch the mark. No copy takes a color outside the palette, looks away or
+  loses its ears.
 
 ## Colors
 
@@ -49,10 +51,11 @@ member band.
 | `teal` | `#3dc2b3` |
 | `cobalt` | `#2f5bff` |
 
-The tiles are three of the five equal members of the system. `ochre` and `berry` stay out of the mark. There is no
+The copies are three of the five equal members of the system. `ochre` and `berry` stay out of the mark. There is no
 gradient inside it.
 
-On a dark ground, the kitten is light. Its eyes take the color of the ground.
+On a dark ground, the kitten is light. Its eyes take the color of the ground. The copies look the same on both grounds:
+their eyes are `ink`, and white on `cobalt`.
 
 In color, the mark reads on white and on `bg`, since lime holds by hue. In grayscale and in print, use the one-color
 mark.
@@ -69,26 +72,28 @@ Onest is under the SIL Open Font License 1.1.
 
 | Size | Use |
 | --- | --- |
-| 16 px | the favicon, and only there |
-| 20 to 32 px | the pixel marks |
+| 16 px | the favicon, and only there: the copies keep their ears without eyes |
+| 20 to 32 px | the pixel marks, eyes included |
 | avatars and app icons under 48 px | the flat square mark on an `ink` plate |
 | avatars and app icons from 48 px | the glass kitten |
 
 ## Glass
 
-Only the tiles are glass: the kitten behind them stays matte. Glass never replaces the logo.
+Only the copies are glass. The kitten behind them and all eyes stay matte. Glass never replaces the logo.
 
 The cast scene, `KitScene` of the design system, is for presentations. No file here has it.
 
 ## Motion
 
-The tiles grow from left to right in 600 ms, the `duration-reveal` of the system. Then the kitten peeks out and blinks
-once. The curve is `ease-out`, with no overshoot. The reveal is the one staged motion of a page.
+The copies grow from left to right in 600 ms, the `duration-reveal` of the system. Then the kitten peeks out and blinks
+once. The copies repeat the blink one by one.
+
+The curve is `ease-out`, with no overshoot. The reveal is the one staged motion of a page.
 
 ## Banner and cards
 
 - **Ground**: `#0c0c0b`, the dark `bg` of the system, with no texture.
-- **Picture**: the kitten in tiles stands on the right, as on the site. Its tiles are the grid of the mark.
+- **Picture**: the kitten and its copies stand on the right, in tiles.
 - **Member band**: five members in hard steps from left to right, never a smooth gradient. It runs along the foot alone.
 - **Command**: a bar with a radius of 20 px and no band under it.
 - **Titles of the cards**: Onest 450. The facts above them are in Onest too, with no capitals.
