@@ -15,7 +15,8 @@ explicit customization points for real project differences.
 ## Decision
 
 The template owns every managed file as a whole. Where the format allows
-comments, the file carries the header `Managed by kit: change it there`.
+comments, the file carries the header
+`Managed by the template: change it there`.
 Customization uses a question or a project-owned override file, not a local edit.
 
 - `lint:managed` checks the hashes of `.config/mise/managed.sha256` offline in
