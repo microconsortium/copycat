@@ -8,12 +8,22 @@
 # Project
 
 # Managed by the template: requires template maintainer approval.
+{%- if has_antigravity %}
+/.agents/hooks.json @microconsortium
+{%- endif %}
 /.agnix.toml @microconsortium
 {%- if has_claude %}
 /.claude/hooks/mise-env.sh @microconsortium
 /.claude/settings.json @microconsortium
 {%- endif %}
+{%- if has_codex %}
+/.codex/hooks.json @microconsortium
+{%- endif %}
 /.config/agents/forbidden @microconsortium
+{%- if agents %}
+/.config/agents/guard.jq @microconsortium
+/.config/agents/guard.sh @microconsortium
+{%- endif %}
 {%- if bake %}
 /.config/bake/ @microconsortium
 {%- endif %}
@@ -86,6 +96,9 @@
 {%- endif %}
 {%- if meta or has_claude %}
 /.miserc.toml @microconsortium
+{%- endif %}
+{%- if has_opencode %}
+/.opencode/plugins/guard.js @microconsortium
 {%- endif %}
 /.oxfmtrc.json @microconsortium
 /.rumdl.toml @microconsortium

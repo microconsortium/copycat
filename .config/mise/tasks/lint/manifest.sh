@@ -55,7 +55,7 @@ while read -r -a answers; do
   check '*.md' rumdl check --deny-config-warnings --no-cache --fail-on any
   check '*.y*ml' uv run --quiet --locked --project "${root}" ryl check --strict
   check '*.toml' tombi format --check
-  check '*.json*' oxfmt --check
+  check '*.js*' oxfmt --check
 done << 'SETS'
 license=Apache-2.0 adr=true meta=false mono=false bake=true git_host=gitlab renovate=true renovate_updates=[dependencies] renovate_automerge=patch renovate_major=false agents=[claude-code,codex,opencode,antigravity] languages=[python] python_version=3.12 line_length=80 release_age_hours=0
 license=MIT adr=false meta=true git_host=github agents=[codex,antigravity] languages=[python,typescript,css] python_version=3.15 line_length=80 release_age_hours=168

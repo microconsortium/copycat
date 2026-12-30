@@ -36,8 +36,14 @@ bypass a hook with `--no-verify`,
 The hooks may be the only check of a commit: the template brings no CI. When
 one fails, fix the cause. Never bypass a hook with `--no-verify`,
 {%- endif %}
-`git commit -n` or `LEFTHOOK=0`. Stage your files by path, never with
-`git add -A`, `git add .` or `git commit -a`: they take the files of others too.
+`git commit -n` or `LEFTHOOK=0`. Commit only what belongs to your change: a
+person or another agent may work in the same folder.
+{%- if agents %}
+
+`.config/agents/guard.sh` checks the tool calls of coding agents. It denies one
+that reads secrets, edits a file of the template or bypasses a git hook. Do what
+its message says, and never look for a way around it.
+{%- endif %}
 
 Valid words of the project go to
 `.vale/styles/config/vocabularies/Project/accept.txt`; Base belongs to the

@@ -181,6 +181,19 @@ field. A job of `.lefthook.yml` named like a base job can add fields, such as
 `.lefthook-local.yml` overrides both. So the glob of a base job takes every
 file type of its task: to check more files, widen the task in `.mise.toml`, as
 in [Lint](#lint).
+{%- if agents %}
+
+Each coding agent asks `.config/agents/guard.sh` before a tool call. This guard
+denies a read of secrets, an edit of a template file and a bypass of a git hook.
+It only reads the text of a command, and a script can hide such a call. So it
+reminds an agent of the rules and stops no hostile one. Without jq, as before
+`mise trust` and `mise install`, it is off.
+{%- endif %}
+{%- if has_codex %}
+
+Codex runs the hooks of a project only after you trust them. Type `/hooks` there
+once, and again when `.codex/hooks.json` changes.
+{%- endif %}
 
 ## Lint
 

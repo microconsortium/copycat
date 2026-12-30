@@ -109,7 +109,7 @@ major versions always wait for a person. So do minor ones before 1.0.
 owns of the others, such as `.claude/settings.json`. The rest is yours, so
 delete it by hand:
 
-- `.codex/` of Codex;
+- `.codex/config.toml` of Codex;
 - `opencode.json` of OpenCode;
 - `.mcp.json` and what is left in `.claude/` of Claude Code.
 

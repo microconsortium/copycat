@@ -107,7 +107,7 @@
     },
     {
       customType: "regex",
-      managerFilePatterns: ["/^template/\\.knip\\.jsonc$/"],
+      managerFilePatterns: ["/^template/\\.knip\\.jsonc\\.jinja$/"],
       matchStrings: ["unpkg\\.com/(?<depName>knip)@(?<currentValue>[^/]+)/"],
       datasourceTemplate: "npm",
     },

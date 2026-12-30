@@ -214,6 +214,20 @@
     "react/jsx-max-depth": ["error", { "max": 5 }],
   },
   "overrides": [
+    // The plugin of OpenCode: it reads the default export. The types are in a
+    // package that a project does not need.
+    {
+      "files": ["**/.opencode/plugins/guard.js"],
+      "rules": {
+        "import/no-default-export": "off",
+        "node/no-sync": "off",
+        "typescript/no-unsafe-argument": "off",
+        "typescript/no-unsafe-assignment": "off",
+        "typescript/no-unsafe-call": "off",
+        "typescript/no-unsafe-member-access": "off",
+        "typescript/strict-boolean-expressions": "off",
+      },
+    },
     // Tests: their data are literal values, and a suite is one long function.
     {
       "files": ["**/*.{test,spec}.{js,mjs,cjs,jsx,ts,mts,cts,tsx}"],

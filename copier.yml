@@ -56,6 +56,10 @@ _exclude:
   - "{% if agents is defined and 'claude-code' not in agents and not meta %}/.miserc.toml{% endif %}"
   - "{% if agents is defined and 'codex' not in agents %}/.codex{% endif %}"
   - "{% if agents is defined and 'opencode' not in agents %}/opencode.json{% endif %}"
+  - "{% if agents is defined and 'opencode' not in agents %}/.opencode{% endif %}"
+  - "{% if agents is defined and 'antigravity' not in agents %}/.agents/hooks.json{% endif %}"
+  # Without agents, no guard of their tool calls.
+  - "{% if agents is defined and not agents %}/.config/agents/guard.*{% endif %}"
   # Only the files of the languages of the answer; the same guard as adr. Not
   # has_python: an old version may not compute it.
   - "{% if languages is not defined or 'python' not in languages %}/.config/mise/conf.d/python.toml{% endif %}"
@@ -120,6 +124,9 @@ _migrations:
   - version: v0.5.1
     when: "{{ _stage == 'after' }}"
     command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/copycat_address.py"
+  - version: v0.5.2
+    when: "{{ _stage == 'after' }}"
+    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/knip_opencode.py"
 
 # A new project gets its own git repository: the hooks and the lint need one.
 # Not inside another repository. Tasks need --trust; lint:template skips them.
@@ -256,7 +263,7 @@ agents:
     Claude Code: claude-code
     Codex: codex
     OpenCode: opencode
-    Antigravity, which has no config of its own here: antigravity
+    Antigravity: antigravity
 # Computed for the conditions of the files: `when: false` never asks it and
 # keeps it out of .copier-answers.yml.
 has_claude:
@@ -270,6 +277,10 @@ has_codex:
 has_opencode:
   type: bool
   default: "{{ 'opencode' in agents }}"
+  when: false
+has_antigravity:
+  type: bool
+  default: "{{ 'antigravity' in agents }}"
   when: false
 languages:
   type: str

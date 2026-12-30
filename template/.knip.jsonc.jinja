@@ -4,6 +4,10 @@
   // A private package: nothing outside imports its entry files. A library that
   // publishes them turns this off.
   "includeEntryExports": true,
+{%- if has_opencode %}
+  // OpenCode loads its plugins, and no code imports them.
+  "ignoreFiles": [".opencode/plugins/*.js"],
+{%- endif %}
   // A setting here that knip does not need fails.
   "treatConfigHintsAsErrors": true,
   "treatTagHintsAsErrors": true,
