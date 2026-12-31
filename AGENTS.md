@@ -25,8 +25,11 @@ files with Vale and their web links with lychee.
 The `lint` job of GitLab CI checks every merge request again: commits of a bot
 or of the web editor run no hooks. When a check fails, fix the cause. Never
 bypass a hook with `--no-verify`,
-`git commit -n` or `LEFTHOOK=0`. Stage your files by path, never with
-`git add -A`, `git add .` or `git commit -a`: they take the files of others too.
+`git commit -n` or `LEFTHOOK=0`. Commit only what belongs to your change: a
+person or another agent may work in the same folder.
+
+When `.config/agents/guard.sh` denies a tool call, do what its message says
+instead of looking for a way around it.
 
 Valid words of the project go to
 `.vale/styles/config/vocabularies/Project/accept.txt`; Base belongs to the

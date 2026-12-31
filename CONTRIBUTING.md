@@ -161,6 +161,15 @@ field. A job of `.lefthook.yml` named like a base job can add fields, such as
 file type of its task: to check more files, widen the task in `.mise.toml`, as
 in [Lint](#lint).
 
+A coding agent with hooks asks `.config/agents/guard.sh` before a tool call. The
+guard denies a read of secrets, an edit of a template file and a bypass of a git
+hook. It reminds an agent of the rules and stops no hostile one. It misses an
+edit by a shell command: `pre-commit` finds that. Without jq, as before
+`mise install`, it is off.
+
+Codex runs the hooks of a project only after you trust them. Type `/hooks` there
+once, and again when `.codex/hooks.json` changes.
+
 ## Lint
 
 `lint` checks the tracked files, `fmt` fixes what the tools can fix by

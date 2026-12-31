@@ -1,5 +1,5 @@
 # Changed only by copier update.
-_commit: v0.5.1
+_commit: v0.5.2
 _src_path: git@gitlab.com:microconsortium/copycat.git
 adr: true
 agents:

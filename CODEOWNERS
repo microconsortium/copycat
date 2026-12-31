@@ -8,10 +8,14 @@
 # Project
 
 # Managed by the template: requires template maintainer approval.
+/.agents/hooks.json @microconsortium
 /.agnix.toml @microconsortium
 /.claude/hooks/mise-env.sh @microconsortium
 /.claude/settings.json @microconsortium
+/.codex/hooks.json @microconsortium
 /.config/agents/forbidden @microconsortium
+/.config/agents/guard.jq @microconsortium
+/.config/agents/guard.sh @microconsortium
 /.config/gitlab/base.yml @microconsortium
 /.config/lefthook/base.yml @microconsortium
 /.config/mise/conf.d/adrs.toml @microconsortium

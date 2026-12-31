@@ -1,0 +1,16 @@
+{
+  "guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|read_file|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for dir in .. .; do guard=$dir/.config/agents/guard.sh; [ ! -f $guard ] || { sh $guard antigravity || echo '{\"decision\":\"deny\",\"reason\":\"guard: the script failed\"}'; exit 0; }; done; echo '{}'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
