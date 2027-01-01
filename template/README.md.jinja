@@ -11,11 +11,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the change request and commit rules.
 
 This meta-repository lists its repositories in `[bootstrap.repos]` of
 `.mise.toml`. `repos:sync` clones them into `repos/`, fast-forwards the clean
-ones and runs `mise install` in each:
+ones and runs `mise install` in each.
+
+`mise run sync` updates everything at once. It pulls this repository, installs
+its tools and runs `repos:sync`:
 
 ```bash
 mise trust && mise install
-mise run repos:sync
+mise run sync
 ```
 
 Trusting this repository trusts the mise configs of the clones too. A clone gets

@@ -24,6 +24,12 @@ run = [
   "mise bootstrap repos exec --continue-on-error -- mise install",
 ]
 
+# This repository as well. A new mise runs repos:sync: the pull can change the
+# configs that this one has already read.
+[tasks.sync]
+description = "Update this repository, its tools and every clone"
+run = ["git pull --ff-only", "mise install", "mise run repos:sync"]
+
 # One task graph of all clones, so -c and -j work across them. Without a clone,
 # it runs nothing.
 [tasks."repos:lint"]
