@@ -134,12 +134,16 @@ git ignores here. Each clone is a repository of its own, with its own
 change of it there, never here. Inside a clone this file does not apply.
 `.miserc.toml` stops mise at `repos/`: a clone loads only its own config.
 
-`mise run repos:status` shows the clones that differ from the config, and
-`mise run repos:sync` clones and updates the clean ones.
+`mise run repos:status` shows the clones that differ from the config.
+`mise run sync` pulls this repository, installs its tools and runs
+`repos:sync`, which clones the missing repositories and updates the clean ones.
 `mise run //repos/<name>:<task>` runs a task of a clone with its own tools
 and `[env]`. `mise run repos:audit` checks the tools here and in every clone
-for known vulnerabilities. A clone on a branch missing on origin stops
-`repos:sync`: push the branch or switch the clone. git ignores `repos/` here,
+for known vulnerabilities.
+
+A clone on a branch missing on origin stops `repos:sync`: push the branch or
+switch the clone. This repository on such a branch stops `sync` at the pull:
+`mise run repos:sync` updates the clones alone. git ignores `repos/` here,
 so search a clone by its path. Keep the linked worktrees of a clone outside
 `repos/`. Do not run `mise bootstrap` alone: it also applies the global config
 of the machine.
