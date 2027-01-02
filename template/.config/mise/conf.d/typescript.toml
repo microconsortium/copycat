@@ -16,9 +16,9 @@ enable_backends = [
 
 # Exact versions. The npm tools run on Node.js, outside node_modules.
 [tools]
-"aqua:oxc-project/oxc/oxlint" = "1.99.0"  # lint; oxfmt of base.toml formats
-"npm:tsrs" = "7.1.0"                      # the types for oxlint
-"npm:knip" = "6.58.0"                     # unused code and dependencies
+"aqua:oxc-project/oxc/oxlint" = "1.100.0"  # lint; oxfmt of base.toml formats
+"npm:tsrs" = "7.1.1"                       # the types for oxlint
+"npm:knip" = "6.59.0"                      # unused code and dependencies
 
 # node_modules follows bun.lock before a task: tsc, oxlint and knip read the
 # packages there. Without bun.lock it does nothing: run `bun install`.

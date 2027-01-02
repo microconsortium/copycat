@@ -11,7 +11,7 @@
 e0d70a17dfa8020ce2cb487386635dd1abf604b68a30b34299ef33e728d720db  .config/agents/forbidden
 b8f4ccf77700924e7842030ab9874ea98e7d31420f348e467d4cac58248e7fb6  .config/betterleaks/base.toml
 6e3da1ca20a4a99669c9fda662d464590c1d675d12ec75413b074c040a71b7e9  .config/lefthook/base.yml
-7528ac46395dd68bbf30b3e40ae72a0b4dea8435f7b364ceba170da36720fbe4  .config/mise/conf.d/base.toml
+67cbf8eb013c73a1484e2cb771f89d47e61137fbc23e001c3c00ac30c58977ae  .config/mise/conf.d/base.toml
 {{ rendered('.config/mise/conf.d/release-age.toml') }}
 30eac2b2737c1add42c0125f9b4a4728d24c4ae9c331e800de57ccb2dd2e9c37  .config/mise/tasks/lint/betterleaks.sh
 0211fc80c97b345de1086cd652bf1d92cd57f345e8a8f97f271142094b346360  .config/mise/tasks/lint/commits.sh
@@ -60,7 +60,7 @@ cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE
 4981462251b94ce521a11f93fbece7dd609562aaa03bb58d08bc82056efd50c1  LICENSE
 {%- endif %}
 {%- if adr %}
-6cd14223b6ddf38cccb4ed76ff446d484f92f2e8436959ffd32e7632f9858908  .config/mise/conf.d/adrs.toml
+70e5baa4052943ec5d6b9fc6aed506fda60aaea3cad5719d038d7c0eba05c353  .config/mise/conf.d/adrs.toml
 63cca22bb16c0415f45440169422d9a413370617308d35c7be8fb5c4ff851135  adrs.toml
 {%- endif %}
 {%- if has_guard %}
@@ -97,7 +97,7 @@ cc7026ea59e344c48c3ca52a2472d689e7bf9db09eb4bcf751cd9219abb90ab9  .claude/hooks/
 4c1eb9b5542e0563978405fbd878aaa293cbe446202fdc5916cb74e4d4033e85  .config/bake/dockerfile.awk
 f21a2ce1523cba342962f88f08445e3f56defa0e97ab5b165e3106763f81c6f2  .config/bake/policy.rego
 fa73a79ae0397ddd0392777f9d0f3645b3a8e7561ceb990aa2b95479b9eb89a8  .config/bake/scan.sh
-42e019c2661f93f996ea3e0b3cc762cee23aaad4659bb0ff32c710beaabdd29b  .config/mise/conf.d/bake.toml
+8329c96419706eddf7577577b616ccf7901532d23c7a5ef334a8a1fdad007bb6  .config/mise/conf.d/bake.toml
 {%- endif %}
 {%- if has_python %}
 6eb49c6c3c75fb00fab7629079a192d1898e0c3f936a03d5c9832dec4ff5a302  .config/mise/conf.d/python.toml
@@ -105,8 +105,8 @@ fa73a79ae0397ddd0392777f9d0f3645b3a8e7561ceb990aa2b95479b9eb89a8  .config/bake/s
 {{ rendered('.config/ruff/base.toml') }}
 {%- endif %}
 {%- if has_typescript %}
-395289a3e63a3d70391b1e86acf50e1ebffe56ecedbbc63f65ad717209da7ec6  .config/mise/conf.d/typescript.toml
-6c2d090e8c68fc1f30a51772f4c0c12adfd0ab0bd54dc7d90eaa800a0466d295  .config/oxlint/base.jsonc
+8415f9f588e1c5dcc70cb5c6124fcc2fc9308d8a136bcbf199e2c6154e305c98  .config/mise/conf.d/typescript.toml
+ed37c3316f1964cd900ff2617b6f30d452cbd872312474b1f28d978652b7d3a3  .config/oxlint/base.jsonc
 4fd077ec8260cfd31c112fc7f64f001b1d6aded1cf6e04626d3dd8deea86fc45  .config/typescript/base.json
 {%- endif %}
 {%- if has_css %}

@@ -4,8 +4,8 @@
 
 [tools]
 "aqua:docker/buildx" = "0.39.1"                # Bake, also without the plugins of Docker
-"aqua:hadolint/hadolint" = "2.18.0"            # Dockerfile lint
-"aqua:immanuwell/dockerfile-roast" = "1.10.0"  # droast, the rules hadolint lacks
+"aqua:hadolint/hadolint" = "2.20.0"            # Dockerfile lint
+"aqua:immanuwell/dockerfile-roast" = "1.12.0"  # droast, the rules hadolint lacks
 "github:reteps/dockerfmt" = "1.0.0"            # Dockerfile formatter; aqua lacks Intel macOS
 "aqua:azu/dockerfile-pin" = "1.7.0"            # digests of the base images
 "aqua:minamijoyo/hcledit" = "0.2.19"           # HCL formatter
